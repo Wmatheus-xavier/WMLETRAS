@@ -52,7 +52,7 @@ VASO
 SINO
 AVISO
 SAIO
-VIOSA
+NAVIOS
 NOIVA
 OVAIS
 -
@@ -75,28 +75,28 @@ PUMA
 PULAM
 LIMA
 MULA
-PALMA
+LUPA
 PULA
-MALHA
+LUA
 -
 
 # ── FASE 8 — Médio ──────────────────────────────────────────────
 ESTOPA
 7
-PASTA
+ESTOPA
 POSTA
+POETA
+PATOS
 TOPA
 SAPO
-TAPAS
-PATOS
-TAPAS
+SOPA
 -
 
 # ── FASE 9 — Médio ──────────────────────────────────────────────
 CRAVIO
 6
 CAIRO
-COIVA
+CRAVO
 RICO
 VIRA
 CRIA
@@ -106,7 +106,7 @@ CARO
 # ── FASE 10 — Médio ─────────────────────────────────────────────
 FLAUTA
 6
-FLAT
+FLAUTA
 FALA
 LUTA
 TUFA
@@ -117,48 +117,48 @@ ATUAL
 # ── FASE 11 — Difícil ───────────────────────────────────────────
 TRAMBOS
 7
-BARTOS
-BOSTA
-RATOS
-TRAMO
-BARRO
 MOSTRA
-TORBA
+RATOS
+BOTAS
+SOMAR
+TOMAR
+BOSTA
+TRAMO
 -
 
 # ── FASE 12 — Difícil ───────────────────────────────────────────
 CENOURA
 7
-CERO
-ROCA
+CENOURA
+CARNE
+ACENO
 CURA
-URANO
-COROA
-CRANE
-NAURO
+ROCA
+ARCO
+CENA
 -
 
 # ── FASE 13 — Difícil ───────────────────────────────────────────
 PINTADO
 7
-PINTO
-TANDO
+PINTADO
 PIANO
-TAPINO
-PONTI
-DANTO
 PATIO
+PONTA
+PINTA
+PINTO
+ONDA
 -
 
 # ── FASE 14 — Difícil ───────────────────────────────────────────
 VERMELHO
 6
-MOLHE
-VELHO
-VELMO
 VERMELHO
+MELHOR
+VELHO
+MOLHE
 OLHEM
-VELHOS
+VERME
 -
 
 # ── FASE 15 — Desafio ───────────────────────────────────────────
