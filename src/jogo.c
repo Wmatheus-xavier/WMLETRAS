@@ -58,8 +58,8 @@ static int calcular_bonus(int restantes, int tempo_total) {
 
 static void exibir_fase(const EstadoJogo *estado, int fase_idx,
                         int palavras_restantes, int segundos_restantes) {
-    int    largura = estado->largura_tela;
-    Fase  *fase    = (Fase *)&estado->fases[fase_idx];
+    int         largura = estado->largura_tela;
+    const Fase *fase    = &estado->fases[fase_idx];
 
     clear();
     attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
@@ -157,9 +157,11 @@ static void tick_hud(int segundos_restantes, void *dados) {
     getyx(stdscr, row_atual, col_atual);
 
     /* Atualiza o campo [TEMPO: xxx s] na linha do HUD */
-    attron(COLOR_PAIR(par) | A_BOLD);
-    mvprintw(ctx->row_hud, ctx->col_timer, "[TEMPO: %3d s]", segundos_restantes);
-    attroff(A_BOLD);
+    if (ctx->col_timer >= 0 && ctx->col_timer < COLS) {
+        attron(COLOR_PAIR(par) | A_BOLD);
+        mvprintw(ctx->row_hud, ctx->col_timer, "[TEMPO: %3d s]", segundos_restantes);
+        attroff(A_BOLD);
+    }
 
     /* Restaura posição do cursor */
     move(row_atual, col_atual);
@@ -276,6 +278,9 @@ void jogo_jogar(EstadoJogo *estado,
                 ctx_tick.tempo_total       = tempo_fase;
                 ctx_tick.row_hud           = 1; /* HUD fica na 2ª linha (idx 1) */
                 ctx_tick.col_timer         = (int)strlen(hud_tmp);
+                int max_col = (COLS > 14) ? (COLS - 14) : 0;
+                if (ctx_tick.col_timer > max_col) ctx_tick.col_timer = max_col;
+                if (ctx_tick.col_timer < 0) ctx_tick.col_timer = 0;
             }
 
             /* Calcula tempo restante para o timeout */

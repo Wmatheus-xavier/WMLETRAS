@@ -71,13 +71,13 @@ static void tela_modo_desafio(EstadoJogo *estado) {
 
         /* Status atual */
         {
-            char linha[42];
+            char linha[64];
             snprintf(linha, sizeof(linha), "| Cronometro: %-22s|",
                      estado->modo_desafio ? "ATIVO" : "inativo");
             printw("%*s%s\n", marg, "", linha);
         }
         {
-            char linha[42];
+            char linha[64];
             snprintf(linha, sizeof(linha), "| Tempo/fase: %-3d s               |",
                      estado->modo_desafio
                      ? (estado->tempo_por_fase > 0 ? estado->tempo_por_fase : TEMPO_PADRAO_FASE)
@@ -85,7 +85,7 @@ static void tela_modo_desafio(EstadoJogo *estado) {
             printw("%*s%s\n", marg, "", linha);
         }
         {
-            char linha[42];
+            char linha[64];
             snprintf(linha, sizeof(linha), "| Dicionario: %-22s|",
                      estado->usar_dicionario ? "ATIVO" : "inativo");
             printw("%*s%s\n", marg, "", linha);
@@ -151,7 +151,7 @@ static void tela_configuracoes(EstadoJogo *estado) {
 
         /* Lê até 2 chars para detectar easter egg "67" */
         buf[0] = '\0';
-        ui_ler_linha(buf, 2);
+        if (!ui_ler_linha(buf, 2)) return;
 
         /* Easter egg */
         if (buf[0] == EASTER_EGG_CODIGO[0] && buf[1] == EASTER_EGG_CODIGO[1]) {
