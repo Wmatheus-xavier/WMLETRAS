@@ -1,6 +1,6 @@
 # WMLETRAS 🟩
 
-> Jogo de anagramas para o terminal, escrito em C11, estilo Matrix/hacker.
+> Jogo de anagramas com **interface gráfica C++17 (X11 + Cairo/Software AA)** e **modo terminal ncurses (C11)**, estilo Matrix/hacker, com **banco de dados PT-BR de 2,61+ milhões de palavras**.
 
 **Autor:** Washington Matheus Almeida Xavier — matrícula 252024622  
 **Disciplina:** Algoritmos e Programação de Computadores (APC)  
@@ -57,10 +57,23 @@ Cada fase apresenta um conjunto de letras embaralhadas. Forme palavras usando **
 - Tempo esgotado: a fase encerra automaticamente sem bônus de conclusão.
 - Configure em **"Configurar desafio"** no menu principal.
 
-### Dicionário embutido 📖
+### Interface Gráfica C++17 & Roda Circular de Letras 🎯
 
+Além do modo terminal (`wmletras_cli`), o projeto conta com uma interface gráfica nativa em **X11** (`wmletras`) com renderização via **Cairo** (carregado dinamicamente via `dlopen`) e fallback **Software Anti-Aliased**:
+
+- **Roda Circular de Letras (`RodaLetras`):** letras dispostas em círculo com **arrasto contínuo do mouse** (conectando letras com linha luminosa e suporte a *backtrack* para desfazer a última letra) ou entrada por teclado (`A–Z`, `Backspace`, `Enter`, `Espaço` para embaralhar).
+- **4 Modos de Jogo:**
+  - **Campanha:** 15 fases geradas proceduralmente com progressão de dificuldade.
+  - **Infinito:** fases contínuas sem repetição de sementes.
+  - **Modo Desafio:** cronômetro regressivo configurável e bônus de velocidade.
+  - **Clássico:** fases originais de `data/entrada.txt`.
+- **Palavras Bônus:** palavras válidas no banco PT-BR que não estão na lista alvo concedem **+25 pts** extras.
+
+### Dicionário PT-BR (`.wmdb`) 📖
+
+- O antigo dicionário estático foi substituído pelo banco binário comprimido `data/dicionario_ptbr.wmdb` (**2 612 260 palavras** na Camada 1 para validação O(log N) + **467 448 palavras comuns** na Camada 2 para geração de fases e exibição com acentos UTF-8).
 - As tentativas são primeiro comparadas com as respostas válidas da fase. **Se a tentativa acerta, ela é aceita imediatamente**, independentemente do dicionário.
-- Apenas tentativas que **não são respostas da fase** são verificadas no dicionário de **1 536 palavras** do português (sem acento). Palavras desconhecidas (ex.: "AAAA", "ZZZX") são rejeitadas **sem perda de pontos**.
+- Tentativas que **não são respostas da fase** são verificadas no banco PT-BR; palavras desconhecidas são rejeitadas **sem perda de pontos** no modo CLI (ou penalidade configurada na GUI).
 - O dicionário pode ser desligado na tela **"Configurar desafio"**.
 
 ---
@@ -68,15 +81,15 @@ Cada fase apresenta um conjunto de letras embaralhadas. Forme palavras usando **
 ## Instalação e compilação
 
 ### Pré-requisitos
-- GCC ≥ 9 (ou clang ≥ 11)
+- GCC ≥ 9 e G++ ≥ 9 (C11 + C++17)
 - make
-- **libncurses-dev** (ou equivalente)
+- **libncurses-dev**, **zlib1g-dev** e **libx11-dev** (para GUI X11; sem X11, compila apenas a versão CLI)
 - Linux, macOS ou Windows com MinGW/MSYS2 + PDCurses
 
-### Instalar ncurses (Debian/Ubuntu)
+### Instalar dependências (Debian/Ubuntu)
 
 ```bash
-sudo apt-get install libncurses-dev
+sudo apt-get install libncurses-dev zlib1g-dev libx11-dev
 ```
 
 Caso não tenha sudo, o Makefile detecta automaticamente a ausência do header
@@ -100,14 +113,19 @@ make run    # compila e executa
 
 ### Outros targets do Makefile
 
-| Comando        | O que faz                                      |
-|----------------|------------------------------------------------|
-| `make all`     | Compila com `-Wall -Wextra -Wpedantic -Werror` |
-| `make run`     | Compila e executa                              |
-| `make debug`   | Compila com `-g -O0` para usar com gdb         |
-| `make asan`    | Compila com AddressSanitizer + UBSanitizer     |
-| `make test`    | Roda os testes unitários em `tests/`           |
-| `make clean`   | Remove binários e artefatos de build           |
+| Comando          | O que faz                                                        |
+|------------------|------------------------------------------------------------------|
+| `make all`       | Compila GUI (`wmletras`) e CLI (`wmletras_cli`) com `-Werror`    |
+| `make gui`       | Compila apenas a interface gráfica (`wmletras`)                  |
+| `make cli`       | Compila apenas a interface de terminal (`wmletras_cli`)          |
+| `make run`       | Compila e executa a GUI (`./wmletras`)                           |
+| `make run-cli`   | Compila e executa o terminal (`./wmletras_cli`)                  |
+| `make banco`     | Regera `data/dicionario_ptbr.wmdb` via `tools/gerar_banco_ptbr.py`|
+| `make debug`     | Compila com `-g -O0` (`wmletras_debug`)                          |
+| `make asan`      | Compila com AddressSanitizer + UBSan (`*_asan`)                  |
+| `make test`      | Compila e executa todos os 7 binários de teste em `tests/`       |
+| `make test_asan` | Compila e executa todos os 7 testes com ASan + UBSan             |
+| `make clean`     | Remove binários e artefatos de build (`build/`)                  |
 
 ---
 
@@ -116,26 +134,44 @@ make run    # compila e executa
 ```
 wmletras/
 ├── data/
-│   └── entrada.txt       # Fases do jogo (editável)
+│   ├── dicionario_ptbr.wmdb # Banco binário PT-BR (2,61M+ palavras)
+│   └── entrada.txt          # Fases clássicas do jogo (editável)
 ├── include/
-│   ├── tipos.h           # Structs, constantes compartilhadas
-│   ├── ui.h              # UI ncurses (menus, cronômetro, entrada sem ENTER)
-│   ├── fases.h           # Carregamento e validação de fases
-│   ├── ranking.h         # Leitura/escrita do ranking
-│   ├── jogo.h            # Lógica da partida
-│   └── dict.h            # Dicionário embutido de palavras PT-BR
+│   ├── banco_formato.h      # Especificação binária WMDB v1
+│   ├── canvas2d.hpp         # Canvas 2D ARGB32 (Cairo + Software AA)
+│   ├── dict.h               # Ponte extern "C" para o dicionário PT-BR
+│   ├── dicionario.hpp       # Motor DicionarioPTBR (C++17)
+│   ├── fases.h              # Carregamento e validação de fases
+│   ├── gerador_fases.hpp    # Gerador procedural de fases e campanha
+│   ├── gui_app.hpp          # Aplicação gráfica X11 (GuiApp)
+│   ├── jogo.h               # Lógica da partida CLI
+│   ├── ranking.h            # Persistência portátil do ranking
+│   ├── roda_letras.hpp      # Roda circular de letras com arrasto
+│   ├── tipos.h              # Structs e constantes compartilhadas
+│   └── ui.h                 # UI ncurses (menus, cronômetro, ranking_exibir)
 ├── src/
-│   ├── main.c            # Ponto de entrada, modo desafio, fluxo principal
-│   ├── ui.c              # Implementação ncurses da UI
-│   ├── fases.c           # Implementação do carregador de fases
-│   ├── ranking.c         # Implementação do ranking
-│   ├── jogo.c            # Lógica da partida + cronômetro + dicionário
-│   └── dict.c            # 1536 palavras PT-BR em tabela hash (DICT_SIZE=3307)
+│   ├── canvas2d.cpp         # Implementação Cairo (dlopen) + Software AA
+│   ├── dicionario.cpp       # Implementação DicionarioPTBR + ponte extern "C"
+│   ├── fases.c              # Implementação do carregador de fases
+│   ├── gerador_fases.cpp    # Implementação do gerador de fases
+│   ├── gui_app.cpp          # Interface gráfica X11 + loop de eventos
+│   ├── jogo.c               # Lógica da partida CLI + cronômetro
+│   ├── main.c               # Ponto de entrada CLI (ncurses)
+│   ├── main_gui.cpp         # Ponto de entrada GUI + --headless-demo
+│   ├── ranking.c            # Persistência binária do ranking (desacoplada da UI)
+│   ├── roda_letras.cpp      # Física e interação da roda de letras
+│   └── ui.c                 # Implementação ncurses da UI e ranking_exibir
 ├── tests/
-│   ├── test_framework.h  # Micro-framework de testes (sem dependências)
-│   ├── test_dict.c       # 24 testes para o dicionário e regressão das fases
-│   ├── test_fases.c      # 12 testes para o módulo de fases
-│   └── test_ranking.c    #  4 testes para o módulo de ranking
+│   ├── test_framework.h
+│   ├── test_dict.c
+│   ├── test_fases.c
+│   ├── test_ranking.c
+│   ├── test_roda_letras.cpp
+│   ├── test_dicionario_novo.cpp
+│   ├── test_gerador_fases.cpp
+│   └── test_gui_render.cpp
+├── tools/
+│   └── gerar_banco_ptbr.py  # Gerador do banco .wmdb
 ├── Makefile
 ├── LICENSE
 └── README.md

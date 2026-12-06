@@ -20,9 +20,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install ncurses (Linux)
+      - name: Install dependencies (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get install -y libncurses-dev
+        run: sudo apt-get update && sudo apt-get install -y libncurses-dev zlib1g-dev libx11-dev
 
       - name: Install ncurses (macOS)
         if: runner.os == 'macOS'
@@ -34,9 +34,11 @@ jobs:
       - name: Run tests
         run: make test
 
-      - name: Build with AddressSanitizer (Linux only)
+      - name: Build and test with AddressSanitizer/UBSan (Linux only)
         if: runner.os == 'Linux'
-        run: make asan
+        run: |
+          make asan
+          make test_asan
 
       - name: Smoke test — binary exists and is executable
         run: |
