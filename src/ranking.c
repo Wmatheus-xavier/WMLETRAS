@@ -13,12 +13,8 @@
  */
 #include "ranking.h"
 
-#include <ncurses.h>
 #include <stdio.h>
 #include <string.h>
-
-#define ARQUIVO_RANKING "ranking.bin"
-#define TOP_EXIBIR      10
 
 /* ── Helpers de I/O portátil ─────────────────────────────────────────────── */
 
@@ -44,10 +40,15 @@ static int ler_int(FILE *f, int *v) {
 
 /* ── Leitura do arquivo ──────────────────────────────────────────────────── */
 
-static int ranking_ler(const char *caminho, ArquivoRanking *out) {
+int ranking_carregar(const char *caminho, ArquivoRanking *out) {
+    if (!out) return 0;
+    out->magia  = RANKING_MAGIA;
+    out->versao = RANKING_VERSAO;
+    out->qtd    = 0;
+    if (!caminho) return 0;
+
     FILE *f = fopen(caminho, "rb");
     if (!f) {
-        out->qtd = 0;
         return 0;
     }
 
@@ -56,7 +57,6 @@ static int ranking_ler(const char *caminho, ArquivoRanking *out) {
         !ler_int(f, &versao) || versao != RANKING_VERSAO ||
         !ler_int(f, &qtd)) {
         fclose(f);
-        out->qtd = 0;
         return 0;
     }
     if (qtd < 0 || qtd > MAX_RANKING) qtd = 0;
@@ -116,54 +116,30 @@ static void ranking_ordenar(ArquivoRanking *r) {
 
 void ranking_salvar(const char *caminho, const char *nome, int pontos) {
     /* Não salva partidas sem nenhum ponto */
-    if (pontos <= 0) return;
+    if (pontos <= 0 || !caminho) return;
 
     ArquivoRanking r;
-    ranking_ler(caminho, &r);
+    ranking_carregar(caminho, &r);
 
+    const char *nome_seguro = nome ? nome : "";
     if (r.qtd < MAX_RANKING) {
-        strncpy(r.entradas[r.qtd].nome, nome, MAX_NOME - 1);
+        strncpy(r.entradas[r.qtd].nome, nome_seguro, MAX_NOME - 1);
         r.entradas[r.qtd].nome[MAX_NOME - 1] = '\0';
         r.entradas[r.qtd].pontos = pontos;
         r.qtd++;
+    } else {
+        ranking_ordenar(&r);
+        if (pontos > r.entradas[MAX_RANKING - 1].pontos) {
+            strncpy(r.entradas[MAX_RANKING - 1].nome, nome_seguro, MAX_NOME - 1);
+            r.entradas[MAX_RANKING - 1].nome[MAX_NOME - 1] = '\0';
+            r.entradas[MAX_RANKING - 1].pontos = pontos;
+        } else {
+            return;
+        }
     }
 
     ranking_ordenar(&r);
     ranking_escrever(caminho, &r);
-}
-
-void ranking_exibir(const char *caminho, int largura) {
-    ArquivoRanking r;
-    int ok = ranking_ler(caminho, &r);
-
-    /* ncurses: clear + cor verde */
-    clear();
-    attron(COLOR_PAIR(1) | A_BOLD); /* PAR_VERDE = 1 */
-
-    int marg = (largura - 37) / 2;
-    if (marg < 0) marg = 0;
-
-    printw("%*s%s\n", marg, "", "+-----------------------------------+");
-    printw("%*s%s\n", marg, "", "|      RANKING  (TOP 10)            |");
-    printw("%*s%s\n", marg, "", "+-----------------------------------+");
-
-    if (!ok || r.qtd == 0) {
-        printw("%*s%s\n", marg, "", "|  Nenhum registro encontrado.      |");
-    } else {
-        int exibir = r.qtd < TOP_EXIBIR ? r.qtd : TOP_EXIBIR;
-        for (int i = 0; i < exibir; i++) {
-            char linha[48];
-            snprintf(linha, sizeof(linha), "| %2d. %-15.15s %8d pts |",
-                     i + 1,
-                     r.entradas[i].nome,
-                     r.entradas[i].pontos);
-            printw("%*s%s\n", marg, "", linha);
-        }
-    }
-
-    printw("%*s%s\n", marg, "", "+-----------------------------------+");
-    attroff(COLOR_PAIR(1) | A_BOLD);
-    refresh();
 }
 
 void ranking_apagar(const char *caminho) {

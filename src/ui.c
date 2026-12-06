@@ -8,8 +8,10 @@
  * exibindo eco manual.
  */
 #include "ui.h"
+#include "ranking.h"
 
 #include <ncurses.h>
+#include <stdio.h>
 #include <string.h>
 #include <ctype.h>
 #include <time.h>
@@ -363,4 +365,37 @@ void ui_tela_inicio_jogo(int largura) {
     refresh();
 
     ui_pausar(largura);
+}
+
+void ranking_exibir(const char *caminho, int largura) {
+    ArquivoRanking r;
+    int ok = ranking_carregar(caminho, &r);
+
+    clear();
+    attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+
+    int marg = (largura - 37) / 2;
+    if (marg < 0) marg = 0;
+
+    printw("%*s%s\n", marg, "", "+-----------------------------------+");
+    printw("%*s%s\n", marg, "", "|      RANKING  (TOP 10)            |");
+    printw("%*s%s\n", marg, "", "+-----------------------------------+");
+
+    if (!ok || r.qtd == 0) {
+        printw("%*s%s\n", marg, "", "|  Nenhum registro encontrado.      |");
+    } else {
+        int exibir = r.qtd < 10 ? r.qtd : 10;
+        for (int i = 0; i < exibir; i++) {
+            char linha[48];
+            snprintf(linha, sizeof(linha), "| %2d. %-15.15s %8d pts |",
+                     i + 1,
+                     r.entradas[i].nome,
+                     r.entradas[i].pontos);
+            printw("%*s%s\n", marg, "", linha);
+        }
+    }
+
+    printw("%*s%s\n", marg, "", "+-----------------------------------+");
+    attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+    refresh();
 }

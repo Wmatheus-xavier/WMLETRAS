@@ -7,6 +7,19 @@
 
 #include "tipos.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * @brief Carrega o arquivo de ranking para @p out.
+ *
+ * @param caminho  Caminho do arquivo (ex: "ranking.bin").
+ * @param out      Struct ArquivoRanking de destino.
+ * @return 1 se o arquivo foi lido com cabeçalho válido, 0 caso contrário.
+ */
+int ranking_carregar(const char *caminho, ArquivoRanking *out);
+
 /**
  * @brief Salva a pontuação do jogador no arquivo de ranking.
  *
@@ -35,5 +48,9 @@ void ranking_exibir(const char *caminho, int largura);
  * @param caminho  Caminho do arquivo de ranking.
  */
 void ranking_apagar(const char *caminho);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* RANKING_H */
