@@ -5,6 +5,10 @@
 #ifndef TIPOS_H
 #define TIPOS_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* ── Limites ────────────────────────────────────────────────────────────── */
 #define MAX_FASES          50
 #define MAX_RESPOSTAS      20
@@ -69,5 +73,9 @@ typedef struct {
     int          qtd;
     EntradaRanking entradas[MAX_RANKING];
 } ArquivoRanking;
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* TIPOS_H */

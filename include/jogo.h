@@ -7,6 +7,10 @@
 
 #include "tipos.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Executa uma partida completa do WMLETRAS.
  *
@@ -51,5 +55,9 @@ typedef enum {
 ResultadoTentativa avaliar_tentativa(Fase       *fase,
                                      const char *tentativa,
                                      int         usar_dicionario);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* JOGO_H */

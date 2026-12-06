@@ -7,6 +7,10 @@
 
 #include "tipos.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Carrega as fases de @p caminho para o estado do jogo.
  *
@@ -29,5 +33,9 @@ int fases_carregar(const char *caminho, EstadoJogo *estado);
  * @param estado Ponteiro para o EstadoJogo.
  */
 void fases_reiniciar_acertos(EstadoJogo *estado);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FASES_H */
