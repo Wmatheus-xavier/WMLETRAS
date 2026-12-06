@@ -1,5 +1,6 @@
 # Binários compilados
 wmletras
+wmletras_cli
 wmletras.exe
 *.o
 *.out
@@ -25,6 +26,7 @@ vgcore.*
 build/
 wmletras_debug
 wmletras_asan
+wmletras_cli_asan
 
 # Dependências locais extraídas (geradas por: apt-get download + dpkg-deb -x)
 deps/
