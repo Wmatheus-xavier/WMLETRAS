@@ -57,17 +57,19 @@ int fases_carregar(const char *caminho, EstadoJogo *estado) {
                 (char)toupper((unsigned char)estado->fases[i].letras[k]);
 
         /* Número de respostas */
-        int total;
-        if (fscanf(arq, "%d", &total) != 1) break;
-        if (total < 0)        total = 0;
-        if (total > MAX_RESPOSTAS) total = MAX_RESPOSTAS;
-        estado->fases[i].total = total;
+        int total_declarado;
+        if (fscanf(arq, "%d", &total_declarado) != 1) break;
+        if (total_declarado < 0) total_declarado = 0;
 
-        /* Respostas */
+        /* Respostas: consome todos os total_declarado tokens para não dessincronizar fases seguintes */
         int validas = 0;
-        for (int j = 0; j < total; j++) {
+        for (int j = 0; j < total_declarado; j++) {
             char resp_tmp[MAX_PALAVRA];
             if (fscanf(arq, "%49s", resp_tmp) != 1) break;
+
+            if (validas >= MAX_RESPOSTAS) {
+                continue;
+            }
 
             /* Converte para maiúsculas */
             for (int k = 0; resp_tmp[k]; k++)
@@ -81,6 +83,19 @@ int fases_carregar(const char *caminho, EstadoJogo *estado) {
                     i + 1, resp_tmp, estado->fases[i].letras);
                 continue;
             }
+
+            /* Rejeita duplicadas na mesma fase */
+            int duplicada = 0;
+            for (int d = 0; d < validas; d++) {
+                if (strcmp(estado->fases[i].respostas[d], resp_tmp) == 0) {
+                    fprintf(stderr,
+                        "[AVISO] Fase %d: resposta duplicada '%s'. Ignorada.\n",
+                        i + 1, resp_tmp);
+                    duplicada = 1;
+                    break;
+                }
+            }
+            if (duplicada) continue;
 
             strncpy(estado->fases[i].respostas[validas], resp_tmp, MAX_PALAVRA - 1);
             estado->fases[i].respostas[validas][MAX_PALAVRA - 1] = '\0';
