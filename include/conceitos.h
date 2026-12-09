@@ -22,6 +22,18 @@ typedef struct {
     const char *onde_ver;    /**< Referência "arquivo:funcao" no projeto   */
 } ConceitoAPC;
 
+/**
+ * @brief Retorna a quantidade total de conceitos cadastrados no glossário.
+ */
+int conceitos_total(void);
+
+/**
+ * @brief Retorna um ponteiro somente-leitura para o conceito de índice @p idx.
+ *
+ * @param idx Índice entre 0 e conceitos_total() - 1.
+ * @return Ponteiro para ConceitoAPC ou NULL se @p idx estiver fora dos limites.
+ */
+const ConceitoAPC *conceitos_obter(int idx);
 
 #ifdef __cplusplus
 }
