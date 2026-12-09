@@ -4,6 +4,7 @@
  */
 #include "test_framework.h"
 #include "conceitos.h"
+#include "didatico.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -33,10 +34,29 @@ static void test_glossario_conceitos(void) {
     }
 }
 
+static void test_busca_binaria_didatica(void) {
+    static const char *const lista[] = {
+        "AGUA", "AMOR", "ARCO", "CAMA", "LIMA", "PIANO", "RATO", "VELA"
+    };
+    const int n = 8;
+    PassoBuscaBinaria passos[MAX_PASSOS_BUSCA];
+    int qtd = 0;
 
+    TEST("busca binaria: encontra elemento existente e encolhe intervalo") {
+        int idx = didatico_busca_binaria(lista, n, "PIANO", passos, MAX_PASSOS_BUSCA, &qtd);
+        ASSERT_EQ(idx, 5);
+        ASSERT(qtd >= 1 && qtd <= 4);
+        ASSERT_EQ(passos[0].inicio, 0);
+        ASSERT_EQ(passos[0].fim, 7);
+        ASSERT_EQ(passos[qtd - 1].meio, 5);
+        ASSERT_EQ(passos[qtd - 1].comparacao, 0);
+    }
+
+}
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
     test_glossario_conceitos();
+    test_busca_binaria_didatica();
     return test_relatorio();
 }
