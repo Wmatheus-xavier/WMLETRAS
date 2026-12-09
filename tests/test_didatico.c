@@ -131,7 +131,13 @@ static void test_permutacoes_recursao(void) {
         int n = didatico_gerar_permutacoes("LETRA", saida);
         ASSERT_EQ(n, 120);
     }
+
+    TEST("recursao: rejeita palavra vazia ou maior que 5 letras") {
+        ASSERT_EQ(didatico_gerar_permutacoes("", saida), 0);
+        ASSERT_EQ(didatico_gerar_permutacoes("GRANDE", saida), 0);
+    }
 }
+
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
