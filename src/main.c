@@ -55,7 +55,6 @@ static void tela_easter_egg(EstadoJogo *estado) {
     ui_pausar(estado->largura_tela);
 }
 
-
 /* ── Tela de configuração do modo didático (verbose) ────────────────────── */
 
 static void tela_modo_didatico(EstadoJogo *estado) {
@@ -257,6 +256,7 @@ static void loop_principal(EstadoJogo *estado) {
         { "Jogar (modo desafio)"   },
         { "Configurar desafio"     },
         { "Conceitos de APC"       },
+        { "Algoritmos passo a passo" },
         { "Instrucoes"             },
         { "Ranking"                },
         { "Configuracoes"          },
@@ -265,7 +265,7 @@ static void loop_principal(EstadoJogo *estado) {
 
     int sair = 0;
     while (!sair) {
-        int op = ui_menu("WMLETRAS", itens_menu, 8, 7, estado->largura_tela);
+        int op = ui_menu("WMLETRAS", itens_menu, 9, 8, estado->largura_tela);
         switch (op) {
             case 0:
                 /* Modo normal: garante que modo_desafio=0 para esta partida */
@@ -286,16 +286,19 @@ static void loop_principal(EstadoJogo *estado) {
                 didatico_ui_glossario(estado->largura_tela);
                 break;
             case 4:
-                ui_instrucoes(estado->largura_tela);
+                didatico_ui_algoritmos(estado->largura_tela);
                 break;
             case 5:
+                ui_instrucoes(estado->largura_tela);
+                break;
+            case 6:
                 ranking_exibir(ARQ_RANKING, estado->largura_tela);
                 ui_pausar(estado->largura_tela);
                 break;
-            case 6:
+            case 7:
                 tela_configuracoes(estado);
                 break;
-            case 7:
+            case 8:
                 sair = confirmar_saida(estado->largura_tela);
                 break;
             default:
