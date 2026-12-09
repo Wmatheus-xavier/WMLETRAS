@@ -126,3 +126,13 @@ make run        # executa a interface gráfica X11 (C++17)
 
 ---
 
+## Controles do CLI Didático (`wmletras_cli`)
+
+| Tecla / Comando | Ação |
+|---|---|
+| `↑` / `↓` ou `W` / `S` | Navegar nos menus e no glossário |
+| `←` / `→` ou `A` / `D` | Folhear conceito anterior / próximo dentro do glossário |
+| `Enter` / `F` | Confirmar opção / avançar passo nos algoritmos |
+| `Q` / `0` / `Esc` | Voltar ao menu anterior |
+| `SAIR` (durante a partida) | Salva pontuação no ranking e exibe o Relatório Final de APC |
+
