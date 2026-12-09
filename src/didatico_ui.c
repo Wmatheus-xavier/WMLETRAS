@@ -118,7 +118,32 @@ void didatico_ui_glossario(int largura) {
 
         int ch = getch();
         if (ch == ERR || ch == 'q' || ch == 'Q' || ch == '0' || ch == 27) {
-        refresh();
-        if (getch() == 'q') return;
+            return;
+        }
+        if (ch == KEY_UP || ch == 'w' || ch == 'W') {
+            sel = (sel - 1 + total) % total;
+        } else if (ch == KEY_DOWN || ch == 's' || ch == 'S') {
+            sel = (sel + 1) % total;
+        } else if (ch == '\n' || ch == '\r' || ch == 'f' || ch == 'F') {
+            /* Abre o conceito e permite folhear com setas esquerda/direita */
+            int atual = sel;
+            while (1) {
+                const ConceitoAPC *c = conceitos_obter(atual);
+                if (!c) break;
+                exibir_detalhe_conceito(c, atual, total, largura);
+                int k = getch();
+                if (k == KEY_RIGHT || k == 'd' || k == 'D') {
+                    atual = (atual + 1) % total;
+                    sel = atual;
+                } else if (k == KEY_LEFT || k == 'a' || k == 'A') {
+                    atual = (atual - 1 + total) % total;
+                    sel = atual;
+                } else {
+                    break;
+                }
+            }
+        }
     }
 }
+
+/* ── Helper: aguarda Enter para avançar o próximo passo ─────────────────── */
