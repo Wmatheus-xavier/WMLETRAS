@@ -93,6 +93,16 @@ static const ConceitoAPC GLOSSARIO[] = {
         "while (fscanf(arq, \"%49s\", token) == 1) { ... }\n"
         "fclose(arq);",
         "src/fases.c:fases_carregar e src/ranking.c:ranking_carregar"
+    },
+    {
+        "Busca Binaria",
+        "Em uma lista ordenada, comparar com o elemento do meio descarta\n"
+        "metade das possibilidades a cada passo - custo O(log n).\n"
+        "E assim que o banco de 2,6 milhoes de palavras responde em microsegundos.",
+        "int meio = inicio + (fim - inicio) / 2;\n"
+        "int cmp  = strcmp(lista[meio], alvo);\n"
+        "if (cmp < 0) inicio = meio + 1; else fim = meio - 1;",
+        "src/didatico.c:didatico_busca_binaria e src/dicionario.cpp:buscar_bloco"
     }
 };
 
