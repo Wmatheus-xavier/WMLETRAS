@@ -65,6 +65,26 @@ typedef struct {
 
 /**
  * @brief Embaralha uma string usando Fisher-Yates e registra cada troca.
+ *
+ * Usa uma semente explícita para permitir reprodução determinística em testes
+ * e demonstrações em sala de aula.
+ *
+ * @param letras_originais String original (não modificada).
+ * @param semente          Semente inteira para o sorteio de índices.
+ * @param resultado        Buffer de saída com o vetor embaralhado.
+ * @param tam_resultado    Tamanho em bytes de @p resultado.
+ * @param passos           Vetor de saída com cada troca (pode ser NULL).
+ * @param max_passos       Capacidade de @p passos.
+ * @return Quantidade de passos registrados.
+ */
+int didatico_fisher_yates(const char       *letras_originais,
+                          unsigned int      semente,
+                          char             *resultado,
+                          size_t            tam_resultado,
+                          PassoFisherYates *passos,
+                          int               max_passos);
+
+/* ── Alocação dinâmica + Insertion Sort: Ranking em memória (Etapa 4) ───── */
 
 #ifdef __cplusplus
 }
