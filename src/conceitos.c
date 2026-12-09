@@ -114,6 +114,17 @@ static const ConceitoAPC GLOSSARIO[] = {
         "    char tmp = v[i]; v[i] = v[j]; v[j] = tmp;\n"
         "}",
         "src/didatico.c:didatico_fisher_yates e src/roda_letras.cpp:embaralhar"
+    },
+    {
+        "Testes Automatizados",
+        "Testes verificam automaticamente se cada funcao continua correta\n"
+        "apos mudancas. O projeto usa macros ASSERT em tests/ e sanitizers\n"
+        "(ASan/UBSan) para detectar invasoes e vazamentos de memoria.",
+        "TEST(\"verbosa: letra insuficiente\") {\n"
+        "    int ok = resposta_valida_verbosa(\"ACSR\", \"CASA\", buf, sizeof(buf));\n"
+        "    ASSERT_EQ(ok, 0);\n"
+        "}",
+        "tests/test_framework.h, tests/test_fases.c e tests/test_didatico.c"
     }
 };
 
