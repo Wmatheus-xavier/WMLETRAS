@@ -329,3 +329,21 @@ void relatorio_registrar_erro(RelatorioPartida *rel,
     MotivoValidacao motivo = resposta_motivo_validacao(letras_roda, tentativa);
     if (motivo == MOTIVO_VALIDACAO_CARACT_INVALIDO) {
         rel->erros_caract_invalido++;
+    } else if (motivo == MOTIVO_VALIDACAO_LETRA_INSUFICIENTE) {
+        rel->erros_letra_insuficiente++;
+    } else if (fora_do_dicionario) {
+        rel->erros_fora_dicionario++;
+    } else {
+        rel->erros_palavra_nao_alvo++;
+    }
+}
+
+const char *relatorio_conceito_sugerido(const RelatorioPartida *rel) {
+    if (!rel) return "Vetor (Array) - freq[26] em src/fases.c";
+
+    /* Prioriza o tipo de erro mais frequente na partida */
+    if (rel->erros_caract_invalido > 0 &&
+        rel->erros_caract_invalido >= rel->erros_letra_insuficiente &&
+        rel->erros_caract_invalido >= rel->erros_fora_dicionario) {
+        return "String em C e validacao de caracteres (src/fases.c:validar_com_frequencia)";
+    }
