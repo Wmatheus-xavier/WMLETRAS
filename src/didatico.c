@@ -163,3 +163,13 @@ void ranking_dinamico_ordenar(RankingDinamico *r) {
 
         while (j >= 0 && r->dados[j].pontos < chave.pontos) {
             r->dados[j + 1] = r->dados[j];
+            j--;
+        }
+        r->dados[j + 1] = chave;
+    }
+}
+
+void ranking_dinamico_liberar(RankingDinamico *r) {
+    if (!r) return;
+    /* free devolve o bloco ao sistema; zerar o ponteiro evita uso após free */
+    free(r->dados);
