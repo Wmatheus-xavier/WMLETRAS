@@ -30,3 +30,12 @@ Este guia propõe uma **ordem progressiva de leitura** do projeto, começando pe
 **O que observar:**
 - O formato simples do arquivo de fases (letras, quantidade, lista de respostas, separador `-`).
 
+### 4. [`include/fases.h`](../include/fases.h) e [`src/fases.c`](../src/fases.c)
+**O que observar:**
+- `validar_com_frequencia()`: o coração didático do jogo! Veja como o vetor `int freq[26]` mapeia `'A'..'Z'` para índices `0..25` via `ch - 'A'`.
+- Como `resposta_valida()` e `resposta_valida_verbosa()` compartilham a **mesma função interna** sem duplicar a regra de negócio.
+- Como `anexar_fmt()` usa `vsnprintf` com controle de tamanho para nunca estourar o buffer.
+- Em `fases_carregar()`: abertura (`fopen`), leitura formatada (`fscanf("%49s", ...)`), normalização com `toupper` e fechamento (`fclose`).
+
+---
+
