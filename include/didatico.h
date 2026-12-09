@@ -31,6 +31,25 @@ typedef struct {
     const char *palavra_meio; /**< Palavra encontrada em lista[meio]        */
 } PassoBuscaBinaria;
 
+/**
+ * @brief Executa busca binária em uma lista ordenada e registra cada passo.
+ *
+ * @param lista       Vetor ordenado de strings (em ordem alfabética crescente).
+ * @param n           Quantidade de elementos em @p lista.
+ * @param alvo        Palavra procurada.
+ * @param passos      Vetor de saída para os passos (pode ser NULL).
+ * @param max_passos  Capacidade de @p passos.
+ * @param qtd_passos  Saída: número de passos executados (pode ser NULL).
+ * @return Índice do elemento encontrado, ou -1 se não existir na lista.
+ */
+int didatico_busca_binaria(const char *const  lista[],
+                           int                n,
+                           const char        *alvo,
+                           PassoBuscaBinaria *passos,
+                           int                max_passos,
+                           int               *qtd_passos);
+
+/* ── Fisher-Yates passo a passo ─────────────────────────────────────────── */
 
 #ifdef __cplusplus
 }
