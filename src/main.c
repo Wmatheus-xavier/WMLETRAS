@@ -14,6 +14,7 @@
 #include "ui.h"
 #include "jogo.h"
 #include "ranking.h"
+#include "didatico_ui.h"
 #include "tipos.h"
 
 #include <ncurses.h>
