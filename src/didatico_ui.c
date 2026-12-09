@@ -474,7 +474,23 @@ static void demo_permutacoes(int largura) {
         if (i % 6 == 0) printw("%*s", marg, "");
         printw("%-8s ", perm[i]);
         if (i % 6 == 5 || i == mostrar - 1) printw("\n");
-    aguardar_enter(largura, "ENTER...");
+    }
+    if (total > mostrar) {
+        printw("%*s... (+%d permutacoes geradas no total)\n",
+               marg, "", total - mostrar);
+    }
+    attroff(COLOR_PAIR(PAR_VERDE));
+
+    aguardar_enter(largura, "Pressione ENTER para voltar...");
 }
+
+/* ── Demo extra: Aritmética de ponteiros sobre string ───────────────────── */
+
+static void demo_aritmetica_ponteiros(int largura) {
+    int marg = (largura - 68) / 2;
+    if (marg < 2) marg = 2;
+
+    clear();
+    printw("\n");
 
 void didatico_ui_algoritmos(int largura) { (void)largura; }
