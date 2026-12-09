@@ -4,6 +4,8 @@
  */
 #include "didatico.h"
 
+#include <ctype.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* ── Busca Binária passo a passo ────────────────────────────────────────── */
@@ -101,3 +103,23 @@ int didatico_fisher_yates(const char       *letras_originais,
 
         if (passos && total < max_passos) {
             memcpy(passos[total].depois, resultado, n + 1);
+            total++;
+        }
+    }
+
+    return total;
+}
+
+/* ── Alocação dinâmica + Insertion Sort: Ranking em memória (Etapa 4) ───── */
+
+int ranking_dinamico_iniciar(RankingDinamico *r, int capacidade_inicial) {
+    if (!r) return 0;
+    if (capacidade_inicial < 1) capacidade_inicial = 4;
+
+    /* malloc reserva um bloco contínuo de memória no heap */
+    r->dados = (EntradaRanking *)malloc((size_t)capacidade_inicial * sizeof(EntradaRanking));
+    if (!r->dados) {
+        r->qtd        = 0;
+        r->capacidade = 0;
+        return 0;
+    }
