@@ -268,8 +268,17 @@ test_asan: $(ASAN_TEST_BINS)
 	fi
 
 # =============================================================================
-# Limpeza
+# Empacotamento do entregável limpo e limpeza
 # =============================================================================
+
+PACOTE := wmletras_entregavel.tar.gz
+
+pacote:
+	rm -f $(PACOTE)
+	tar -czf $(PACOTE) \
+	    --exclude='*.o' --exclude='*.out' --exclude='__pycache__' \
+	    src include tests data tools docs Makefile README.md LICENSE
+	@echo "[ok] Entregavel limpo gerado em $(PACOTE)."
 
 clean:
 	rm -rf build/ $(TARGET_GUI) $(TARGET_CLI) $(TARGET_GUI)_debug $(TARGET_GUI)_asan $(TARGET_CLI)_asan
