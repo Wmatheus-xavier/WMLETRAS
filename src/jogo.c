@@ -223,6 +223,40 @@ static void exibir_explicacao_algoritmo(int largura, const char *texto) {
         if (*p == '\n') p++;
         while (*p == ' ') p++;
 
+    attroff(COLOR_PAIR(PAR_NORMAL));
+}
+
+/* ── Banner pedagógico de início de fase e relatório final (Etapa 5) ────── */
+
+static void exibir_banner_fase(int largura, int num_fase) {
+    const GrupoPedagogico *g = didatico_grupo_da_fase(num_fase);
+    if (!g) return;
+
+    clear();
+    printw("\n\n\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    char cab[96];
+    snprintf(cab, sizeof(cab), "=== FASE %d (%s) ===", num_fase, g->faixa);
+    ui_centralizado(largura, cab);
+    printw("\n\n");
+
+    char tema[96];
+    snprintf(tema, sizeof(tema), "Conceito de APC em destaque: %s", g->conceito);
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    ui_centralizado(largura, tema);
+    printw("\n\n");
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    ui_centralizado(largura, g->mensagem);
+    printw("\n");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    refresh();
+    ui_pausar(largura);
+}
+
+
 /* ── Avaliação de tentativa (pura: sem I/O, testável) ───────────────────── */
 
 ResultadoTentativa avaliar_tentativa(Fase       *fase,
