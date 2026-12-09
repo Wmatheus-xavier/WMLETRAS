@@ -64,3 +64,15 @@ O dicionário comprimido PT-BR (`data/dicionario_ptbr.wmdb`, 2,61 milhões de pa
 
 ---
 
+## Mapa: Conceito de APC → Arquivo no Projeto
+
+| Conceito de APC | Onde ver no código | Função / Estrutura |
+|---|---|---|
+| Variáveis e constantes (`#define`) | [`include/tipos.h`](include/tipos.h) · [`src/jogo.c`](src/jogo.c) | `PTS_ACERTO`, `MAX_FASES`, `jogo_jogar` |
+| Laços (`while` / `for`) e condicionais | [`src/jogo.c`](src/jogo.c) · [`src/main.c`](src/main.c) | `jogo_jogar`, `loop_principal` |
+| Vetor (`freq[26]`) | [`src/fases.c`](src/fases.c) | `validar_com_frequencia`, `resposta_valida_verbosa` |
+| Matriz de strings (`char[][]`) | [`include/tipos.h`](include/tipos.h) · [`src/jogo.c`](src/jogo.c) | `Fase.respostas[MAX_RESPOSTAS][MAX_PALAVRA]`, `avaliar_tentativa` |
+| Strings em C (`'\0'`, `strcmp`, `strncpy`) | [`src/fases.c`](src/fases.c) · [`src/jogo.c`](src/jogo.c) | `fases_carregar`, `jogo_jogar` |
+| `struct` (registros) | [`include/tipos.h`](include/tipos.h) · [`include/conceitos.h`](include/conceitos.h) | `Fase`, `EstadoJogo`, `EntradaRanking`, `ConceitoAPC` |
+| Ponteiros (passagem por referência) | [`src/fases.c`](src/fases.c) · [`src/ranking.c`](src/ranking.c) | `fases_reiniciar_acertos`, `ranking_carregar` |
+| Aritmética de ponteiros (`p++`, `p - inicio`) | [`src/didatico.c`](src/didatico.c) | `didatico_contar_vogais_ponteiro` |
