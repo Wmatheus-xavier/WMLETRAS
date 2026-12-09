@@ -103,6 +103,17 @@ static const ConceitoAPC GLOSSARIO[] = {
         "int cmp  = strcmp(lista[meio], alvo);\n"
         "if (cmp < 0) inicio = meio + 1; else fim = meio - 1;",
         "src/didatico.c:didatico_busca_binaria e src/dicionario.cpp:buscar_bloco"
+    },
+    {
+        "Embaralhamento (Fisher-Yates)",
+        "Percorre o vetor do ultimo indice ate 1 e troca a posicao i com um\n"
+        "indice aleatorio j em [0..i]. Garante todas as permutacoes com a\n"
+        "mesma probabilidade em tempo O(n), sem vies.",
+        "for (int i = n - 1; i > 0; i--) {\n"
+        "    int j = proximo_aleatorio(&rng) % (i + 1);\n"
+        "    char tmp = v[i]; v[i] = v[j]; v[j] = tmp;\n"
+        "}",
+        "src/didatico.c:didatico_fisher_yates e src/roda_letras.cpp:embaralhar"
     }
 };
 
