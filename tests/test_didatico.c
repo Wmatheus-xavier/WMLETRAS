@@ -119,6 +119,19 @@ static void test_ranking_dinamico_e_insertion_sort(void) {
     }
 }
 
+static void test_permutacoes_recursao(void) {
+    char saida[MAX_PERMUTACOES][MAX_LEN_PERMUTACAO + 1];
+
+    TEST("recursao: permutacoes de 3 letras gera 3! = 6") {
+        int n = didatico_gerar_permutacoes("SOL", saida);
+        ASSERT_EQ(n, 6);
+    }
+
+    TEST("recursao: permutacoes de 5 letras gera 5! = 120") {
+        int n = didatico_gerar_permutacoes("LETRA", saida);
+        ASSERT_EQ(n, 120);
+    }
+}
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
@@ -126,5 +139,6 @@ int main(void) {
     test_busca_binaria_didatica();
     test_fisher_yates_didatico();
     test_ranking_dinamico_e_insertion_sort();
+    test_permutacoes_recursao();
     return test_relatorio();
 }
