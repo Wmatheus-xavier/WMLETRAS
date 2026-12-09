@@ -50,6 +50,18 @@ static const ConceitoAPC GLOSSARIO[] = {
         "    tentativa[k] = (char)toupper((unsigned char)tentativa[k]);\n"
         "if (strcmp(tentativa, \"SAIR\") == 0) return;",
         "src/jogo.c:jogo_jogar"
+    },
+    {
+        "Struct (Registro)",
+        "Uma struct agrupa campos de tipos diferentes sob um unico nome.\n"
+        "EstadoJogo reune fases, pontos, nome do jogador e configuracoes,\n"
+        "eliminando variaveis globais soltas pelo programa.",
+        "typedef struct {\n"
+        "    char letras[MAX_LETRAS];\n"
+        "    int  total;\n"
+        "    int  acertos[MAX_RESPOSTAS];\n"
+        "} Fase;",
+        "include/tipos.h:Fase e EstadoJogo"
     }
 };
 
