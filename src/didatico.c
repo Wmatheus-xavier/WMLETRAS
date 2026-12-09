@@ -3,6 +3,7 @@
  * @brief Implementação em C11 puro dos algoritmos didáticos de APC.
  */
 #include "didatico.h"
+#include "fases.h"
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -256,3 +257,44 @@ int didatico_contar_vogais_ponteiro(const char *texto, int *tamanho_out) {
         *tamanho_out = (int)(p - texto);
     }
     return vogais;
+}
+
+/* ── Progressão pedagógica e relatório final da partida (Etapa 5) ───────── */
+
+static const GrupoPedagogico GRUPOS_PEDAGOGICOS[NUM_GRUPOS_PEDAGOGICOS] = {
+    {
+        0,
+        "Fases 1-3",
+        "Lacos e Variaveis",
+        "Destaque: o loop while controla fases e tentativas enquanto variaveis guardam pontos e acertos."
+    },
+    {
+        1,
+        "Fases 4-6",
+        "Vetores e Strings",
+        "Destaque: o vetor freq[26] valida cada letra da string digitada sem permitir repeticoes indevidas."
+    },
+    {
+        2,
+        "Fases 7-9",
+        "Funcoes e Structs",
+        "Destaque: cada Fase e EstadoJogo sao structs passadas por ponteiro entre funcoes modulares."
+    },
+    {
+        3,
+        "Fases 10-12",
+        "Arquivos (Texto e Binario)",
+        "Destaque: fases vem de data/entrada.txt (fscanf) e o ranking e salvo em ranking.bin (fwrite)."
+    },
+    {
+        4,
+        "Fases 13-15",
+        "Busca e Ordenacao",
+        "Destaque: o dicionario usa busca binaria O(log n) e o ranking ordena pontuacoes do maior ao menor."
+    }
+};
+
+const GrupoPedagogico *didatico_grupo_por_id(int id) {
+    if (id < 0 || id >= NUM_GRUPOS_PEDAGOGICOS) return NULL;
+    return &GRUPOS_PEDAGOGICOS[id];
+}
