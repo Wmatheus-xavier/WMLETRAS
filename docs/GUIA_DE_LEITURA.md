@@ -17,3 +17,10 @@ Este guia propõe uma **ordem progressiva de leitura** do projeto, começando pe
 **Pergunta para refletir:** por que guardar tudo dentro de `EstadoJogo` é melhor do que criar 10 variáveis globais soltas?
 
 ### 2. [`include/conceitos.h`](../include/conceitos.h) e [`src/conceitos.c`](../src/conceitos.c)
+**O que observar:**
+- Um vetor constante de structs (`static const ConceitoAPC GLOSSARIO[]`).
+- Como calcular o tamanho de um vetor estático com `sizeof(GLOSSARIO) / sizeof(GLOSSARIO[0])`.
+- Separação entre **dados** (`conceitos.c`) e **exibição na tela** (`didatico_ui.c`).
+
+---
+
