@@ -140,6 +140,31 @@ int didatico_contar_vogais_ponteiro(const char *texto, int *tamanho_out);
 
 #define NUM_GRUPOS_PEDAGOGICOS 5
 
+/**
+ * @brief Conceito de APC associado a um grupo de fases da campanha CLI.
+ */
+typedef struct {
+    int         id;        /**< Índice do grupo (0 a 4)                  */
+    const char *faixa;     /**< Ex: "Fases 1-3"                          */
+    const char *conceito;  /**< Ex: "Lacos e Variaveis"                  */
+    const char *mensagem;  /**< Dica curta exibida no início da fase     */
+} GrupoPedagogico;
+
+/**
+ * @brief Acumula os conceitos vistos e erros por tipo ao longo da partida.
+ */
+typedef struct {
+    int grupos_vistos[NUM_GRUPOS_PEDAGOGICOS];
+    int acertos;
+    int erros_letra_insuficiente;
+    int erros_caract_invalido;
+    int erros_fora_dicionario;
+    int erros_palavra_nao_alvo;
+} RelatorioPartida;
+
+/** @brief Retorna o grupo pedagógico para a fase @p num_fase (1 a 15+). */
+const GrupoPedagogico *didatico_grupo_da_fase(int num_fase);
+
 
 #ifdef __cplusplus
 }
