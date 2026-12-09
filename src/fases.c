@@ -4,9 +4,37 @@
  */
 #include "fases.h"
 
+#include <ctype.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-#include <ctype.h>
+
+/* ── Helper seguro para montar texto sem estourar o buffer ──────────────── */
+
+/**
+ * @brief Concatena texto formatado ao final de @p buf respeitando @p tam.
+ *
+ * Por que existe? Porque snprintf retorna quantos bytes *gostaria* de escrever,
+ * mesmo quando trunca. Se somássemos o retorno diretamente a *pos sem checar,
+ * (tam - *pos) sofreria underflow e causaria escrita fora do buffer.
+ */
+static void anexar_fmt(char *buf, size_t tam, size_t *pos, const char *fmt, ...) {
+    if (!buf || tam == 0 || *pos >= tam - 1) return;
+
+    va_list args;
+    va_start(args, fmt);
+    int escrito = vsnprintf(buf + *pos, tam - *pos, fmt, args);
+    va_end(args);
+
+    if (escrito < 0) return;
+
+    /* Avança *pos sem nunca ultrapassar o último byte antes do '\0' */
+    if ((size_t)escrito >= tam - *pos) {
+        *pos = tam - 1;
+    } else {
+        *pos += (size_t)escrito;
+    }
+
 
 /**
  * @brief Verifica se @p palavra pode ser formada pelas letras de @p letras.
