@@ -165,6 +165,31 @@ typedef struct {
 /** @brief Retorna o grupo pedagógico para a fase @p num_fase (1 a 15+). */
 const GrupoPedagogico *didatico_grupo_da_fase(int num_fase);
 
+/** @brief Retorna o grupo pedagógico pelo seu índice (0 a NUM_GRUPOS_PEDAGOGICOS-1). */
+const GrupoPedagogico *didatico_grupo_por_id(int id);
+
+/** @brief Zera os contadores do relatório no início de uma partida. */
+void relatorio_iniciar(RelatorioPartida *rel);
+
+/** @brief Marca como visto o conceito correspondente à fase @p num_fase (1-based). */
+void relatorio_registrar_fase(RelatorioPartida *rel, int num_fase);
+
+/**
+ * @brief Classifica e contabiliza uma tentativa incorreta por tipo de erro.
+ *
+ * Ordem de diagnóstico:
+ *  1. Caractere inválido (fora de A-Z)
+ *  2. Letra insuficiente na roda (freq[letra] < 0)
+ *  3. Palavra fora do dicionário
+ *  4. Palavra válida que não faz parte da lista-alvo da fase
+ */
+void relatorio_registrar_erro(RelatorioPartida *rel,
+                              const char       *letras_roda,
+                              const char       *tentativa,
+                              int               fora_do_dicionario);
+
+/** @brief Sugere um conceito de APC para revisão com base nos erros da partida. */
+const char *relatorio_conceito_sugerido(const RelatorioPartida *rel);
 
 #ifdef __cplusplus
 }
