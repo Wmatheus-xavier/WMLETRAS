@@ -62,6 +62,17 @@ static const ConceitoAPC GLOSSARIO[] = {
         "    int  acertos[MAX_RESPOSTAS];\n"
         "} Fase;",
         "include/tipos.h:Fase e EstadoJogo"
+    },
+    {
+        "Ponteiro",
+        "Um ponteiro guarda o endereco de memoria de outra variavel.\n"
+        "Passar EstadoJogo *estado permite alterar os dados originais dentro\n"
+        "de uma funcao sem copiar toda a struct (acesso via seta '->').",
+        "void fases_reiniciar_acertos(EstadoJogo *estado) {\n"
+        "    for (int i = 0; i < estado->qtd_fases; i++)\n"
+        "        estado->fases[i].acertos[0] = 0;\n"
+        "}",
+        "src/fases.c:fases_reiniciar_acertos"
     }
 };
 
