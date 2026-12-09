@@ -490,6 +490,13 @@ void jogo_jogar(EstadoJogo *estado,
             ResultadoTentativa res_tent =
                 avaliar_tentativa(fase, tentativa, estado->usar_dicionario);
 
+            if (res_tent == TENT_ACERTO) {
+                relatorio.acertos++;
+            } else {
+                relatorio_registrar_erro(&relatorio, fase->letras, tentativa,
+                                         res_tent == TENT_DICT);
+            }
+
             /* Modo "Como funciona": mostra o passo a passo do vetor freq[26]
              * antes da mensagem final, sem pausar duas vezes seguidas. */
             if (estado->modo_verbose) {
