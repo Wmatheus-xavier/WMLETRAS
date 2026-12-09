@@ -1,7 +1,5 @@
-# Binários compilados
-wmletras
-wmletras_cli
-wmletras.exe
+# Binários compilados na raiz e pacotes de entrega
+wmletras*
 *.o
 *.out
 
