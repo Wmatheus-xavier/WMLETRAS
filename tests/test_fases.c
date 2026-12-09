@@ -149,6 +149,16 @@ static void test_resposta_valida_verbosa(void) {
         ASSERT(strstr(explicacao, "VALIDA") != NULL);
     }
 
+    TEST("verbosa: letra insuficiente retorna 0 e indica freq -1") {
+        int ok = resposta_valida_verbosa("ACSR", "CASA", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 0);
+        ASSERT(strstr(explicacao, "Voce usou 'A' 2 vezes") != NULL);
+        ASSERT(strstr(explicacao, "ficou -1") != NULL);
+        ASSERT(strstr(explicacao, "rejeitada") != NULL);
+        ASSERT_EQ(resposta_motivo_validacao("ACSR", "CASA"),
+                  MOTIVO_VALIDACAO_LETRA_INSUFICIENTE);
+    }
+
 }
 
 /* ── main ───────────────────────────────────────────────────────────────── */
