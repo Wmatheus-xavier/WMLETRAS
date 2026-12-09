@@ -123,3 +123,24 @@ int ranking_dinamico_iniciar(RankingDinamico *r, int capacidade_inicial) {
         r->capacidade = 0;
         return 0;
     }
+
+    r->qtd        = 0;
+    r->capacidade = capacidade_inicial;
+    return 1;
+}
+
+int ranking_dinamico_adicionar(RankingDinamico *r, const char *nome, int pontos) {
+    if (!r || !r->dados) return 0;
+
+    /* Se o vetor encheu, dobra a capacidade usando realloc */
+    if (r->qtd >= r->capacidade) {
+        int nova_cap = r->capacidade * 2;
+        /* Usa ponteiro temporário: se realloc falhar, r->dados não se perde */
+        EntradaRanking *novo = (EntradaRanking *)realloc(
+            r->dados, (size_t)nova_cap * sizeof(EntradaRanking));
+        if (!novo) return 0;
+        r->dados      = novo;
+        r->capacidade = nova_cap;
+    }
+
+    const char *nome_seguro = nome ? nome : "";
