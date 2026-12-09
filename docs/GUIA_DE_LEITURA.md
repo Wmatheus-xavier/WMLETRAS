@@ -24,3 +24,9 @@ Este guia propõe uma **ordem progressiva de leitura** do projeto, começando pe
 
 ---
 
+## Nível 2 — Vetores, Strings e Arquivos Texto
+
+### 3. [`data/entrada.txt`](../data/entrada.txt)
+**O que observar:**
+- O formato simples do arquivo de fases (letras, quantidade, lista de respostas, separador `-`).
+
