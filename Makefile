@@ -281,5 +281,5 @@ pacote:
 	@echo "[ok] Entregavel limpo gerado em $(PACOTE)."
 
 clean:
-	rm -rf build/ $(TARGET_GUI) $(TARGET_CLI) $(TARGET_GUI)_debug $(TARGET_GUI)_asan $(TARGET_CLI)_asan
+	rm -rf build/ $(TARGET_GUI) $(TARGET_CLI) $(TARGET_GUI)_debug $(TARGET_GUI)_asan $(TARGET_CLI)_asan $(PACOTE)
 	@echo "[ok] Limpeza concluida."
