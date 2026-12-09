@@ -116,6 +116,18 @@ static const ConceitoAPC GLOSSARIO[] = {
         "src/didatico.c:didatico_fisher_yates e src/roda_letras.cpp:embaralhar"
     },
     {
+        "Ordenacao (Bubble e Insertion)",
+        "Organiza elementos em ordem (ex: maior pontuacao primeiro).\n"
+        "ranking.c usa Bubble Sort (trocas adjacentes); didatico.c mostra\n"
+        "Insertion Sort (insere cada chave na parte ja ordenada).",
+        "for (int i = 1; i < r->qtd; i++) {\n"
+        "    EntradaRanking chave = r->dados[i];\n"
+        "    while (j >= 0 && r->dados[j].pontos < chave.pontos)\n"
+        "        r->dados[j + 1] = r->dados[j--];\n"
+        "}",
+        "src/ranking.c:ranking_ordenar e src/didatico.c:ranking_dinamico_ordenar"
+    },
+    {
         "Testes Automatizados",
         "Testes verificam automaticamente se cada funcao continua correta\n"
         "apos mudancas. O projeto usa macros ASSERT em tests/ e sanitizers\n"
