@@ -38,6 +38,7 @@ CLI_C_SRCS   := $(SRC_DIR)/ui.c \
                 $(SRC_DIR)/ranking.c \
                 $(SRC_DIR)/jogo.c \
                 $(SRC_DIR)/conceitos.c \
+                $(SRC_DIR)/didatico.c \
                 $(SRC_DIR)/didatico_ui.c
 MAIN_CLI_SRC := $(SRC_DIR)/main.c
 
@@ -180,7 +181,7 @@ build/test_fases: $(TEST_DIR)/test_fases.c $(OBJ_DIR)/fases.o | $(OBJ_DIR)
 build/test_ranking: $(TEST_DIR)/test_ranking.c $(OBJ_DIR)/ranking.o | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
 
-build/test_didatico: $(TEST_DIR)/test_didatico.c $(OBJ_DIR)/conceitos.o | $(OBJ_DIR)
+build/test_didatico: $(TEST_DIR)/test_didatico.c $(OBJ_DIR)/conceitos.o $(OBJ_DIR)/didatico.o | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
 
 build/test_roda_letras: $(TEST_DIR)/test_roda_letras.cpp $(OBJ_DIR)/roda_letras.o | $(OBJ_DIR)
@@ -234,7 +235,7 @@ $(ASAN_DIR)/test_fases: $(TEST_DIR)/test_fases.c $(ASAN_DIR)/fases.o | $(ASAN_DI
 $(ASAN_DIR)/test_ranking: $(TEST_DIR)/test_ranking.c $(ASAN_DIR)/ranking.o | $(ASAN_DIR)
 	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
 
-$(ASAN_DIR)/test_didatico: $(TEST_DIR)/test_didatico.c $(ASAN_DIR)/conceitos.o | $(ASAN_DIR)
+$(ASAN_DIR)/test_didatico: $(TEST_DIR)/test_didatico.c $(ASAN_DIR)/conceitos.o $(ASAN_DIR)/didatico.o | $(ASAN_DIR)
 	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
 
 $(ASAN_DIR)/test_roda_letras: $(TEST_DIR)/test_roda_letras.cpp $(ASAN_DIR)/roda_letras.o | $(ASAN_DIR)
