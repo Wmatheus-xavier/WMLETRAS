@@ -382,6 +382,15 @@ void jogo_jogar(EstadoJogo *estado,
             ResultadoTentativa res_tent =
                 avaliar_tentativa(fase, tentativa, estado->usar_dicionario);
 
+            /* Modo "Como funciona": mostra o passo a passo do vetor freq[26]
+             * antes da mensagem final, sem pausar duas vezes seguidas. */
+            if (estado->modo_verbose) {
+                char explicacao[512];
+                resposta_valida_verbosa(fase->letras, tentativa,
+                                        explicacao, sizeof(explicacao));
+                exibir_explicacao_algoritmo(largura, explicacao);
+            }
+
             if (res_tent == TENT_ACERTO) restantes--;
 
             if (res_tent == TENT_DICT) {
