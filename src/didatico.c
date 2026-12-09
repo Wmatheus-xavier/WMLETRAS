@@ -173,3 +173,42 @@ void ranking_dinamico_liberar(RankingDinamico *r) {
     if (!r) return;
     /* free devolve o bloco ao sistema; zerar o ponteiro evita uso após free */
     free(r->dados);
+    r->dados      = NULL;
+    r->qtd        = 0;
+    r->capacidade = 0;
+}
+
+/* ── Recursão: Permutações de palavra curta (Etapa 4) ───────────────────── */
+
+static void trocar_chars(char *a, char *b) {
+    char tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+/**
+ * @brief Função recursiva que fixa um caractere por nível até chegar ao fim.
+ *
+ * Caso base: inicio == fim (a permutação está completa e é gravada na saída).
+ * Passo recursivo: troca atual[inicio] com cada posição k >= inicio, chama a
+ * si mesma para (inicio + 1) e desfaz a troca ao voltar (backtracking).
+ */
+static void permutar_rec(char *atual,
+                         int   inicio,
+                         int   fim,
+                         char  saida[MAX_PERMUTACOES][MAX_LEN_PERMUTACAO + 1],
+                         int  *total) {
+    if (inicio == fim) {
+        if (*total < MAX_PERMUTACOES) {
+            strncpy(saida[*total], atual, MAX_LEN_PERMUTACAO);
+            saida[*total][MAX_LEN_PERMUTACAO] = '\0';
+            (*total)++;
+        }
+        return;
+    }
+
+    for (int k = inicio; k <= fim; k++) {
+        trocar_chars(&atual[inicio], &atual[k]);
+        permutar_rec(atual, inicio + 1, fim, saida, total);
+        trocar_chars(&atual[inicio], &atual[k]); /* desfaz para testar o próximo */
+    }
