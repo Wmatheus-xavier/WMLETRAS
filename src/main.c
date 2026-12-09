@@ -256,6 +256,7 @@ static void loop_principal(EstadoJogo *estado) {
         { "Jogar (modo normal)"    },
         { "Jogar (modo desafio)"   },
         { "Configurar desafio"     },
+        { "Conceitos de APC"       },
         { "Instrucoes"             },
         { "Ranking"                },
         { "Configuracoes"          },
@@ -264,7 +265,7 @@ static void loop_principal(EstadoJogo *estado) {
 
     int sair = 0;
     while (!sair) {
-        int op = ui_menu("WMLETRAS", itens_menu, 7, 6, estado->largura_tela);
+        int op = ui_menu("WMLETRAS", itens_menu, 8, 7, estado->largura_tela);
         switch (op) {
             case 0:
                 /* Modo normal: garante que modo_desafio=0 para esta partida */
@@ -282,16 +283,19 @@ static void loop_principal(EstadoJogo *estado) {
                 tela_modo_desafio(estado);
                 break;
             case 3:
-                ui_instrucoes(estado->largura_tela);
+                didatico_ui_glossario(estado->largura_tela);
                 break;
             case 4:
+                ui_instrucoes(estado->largura_tela);
+                break;
+            case 5:
                 ranking_exibir(ARQ_RANKING, estado->largura_tela);
                 ui_pausar(estado->largura_tela);
                 break;
-            case 5:
+            case 6:
                 tela_configuracoes(estado);
                 break;
-            case 6:
+            case 7:
                 sair = confirmar_saida(estado->largura_tela);
                 break;
             default:
