@@ -6,3 +6,14 @@ Este guia propõe uma **ordem progressiva de leitura** do projeto, começando pe
 
 ---
 
+## Nível 1 — Tipos, Constantes e Dados Estruturados
+
+### 1. [`include/tipos.h`](../include/tipos.h)
+**O que observar:**
+- Como `#define` substitui números mágicos (`MAX_FASES`, `PTS_ACERTO`, `MAX_PALAVRA`).
+- Como `struct` agrupa dados relacionados (`Fase`, `EstadoJogo`, `EntradaRanking`).
+- Por que a matriz `char respostas[MAX_RESPOSTAS][MAX_PALAVRA]` guarda até 20 palavras por fase.
+
+**Pergunta para refletir:** por que guardar tudo dentro de `EstadoJogo` é melhor do que criar 10 variáveis globais soltas?
+
+### 2. [`include/conceitos.h`](../include/conceitos.h) e [`src/conceitos.c`](../src/conceitos.c)
