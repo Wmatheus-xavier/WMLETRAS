@@ -173,6 +173,53 @@ static void tick_hud(int segundos_restantes, void *dados) {
     refresh();
 }
 
+
+/* ── Impressão com quebra de linha para o modo "Como funciona" ──────────── */
+
+/**
+ * @brief Exibe um texto longo dividido em linhas que cabem no terminal.
+ *
+ * Quebra respeitando '\n' explícito e largura máxima de 72 colunas
+ * para manter a leitura limpa em qualquer terminal ncurses.
+ */
+static void exibir_explicacao_algoritmo(int largura, const char *texto) {
+    int max_col = largura - 6;
+    if (max_col > 72) max_col = 72;
+    if (max_col < 30) max_col = 30;
+
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    ui_centralizado(largura, "=== COMO FUNCIONA (vetor freq[26]) ===\n");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    const char *p = texto;
+    while (*p != '\0') {
+        char linha[96];
+        int len = 0;
+
+        /* Copia até encontrar '\n', fim da string ou atingir max_col */
+        while (p[len] != '\0' && p[len] != '\n' && len < max_col) {
+            len++;
+        }
+
+        /* Se quebrou no meio de uma palavra, recua até o último espaço */
+        if (p[len] != '\0' && p[len] != '\n') {
+            int recuo = len;
+            while (recuo > 0 && p[recuo - 1] != ' ') recuo--;
+            if (recuo > 0) len = recuo;
+        }
+
+        if (len >= (int)sizeof(linha)) len = (int)sizeof(linha) - 1;
+        memcpy(linha, p, (size_t)len);
+        linha[len] = '\0';
+        ui_centralizado(largura, linha);
+        printw("\n");
+
+        p += len;
+        if (*p == '\n') p++;
+        while (*p == ' ') p++;
+
 /* ── Avaliação de tentativa (pura: sem I/O, testável) ───────────────────── */
 
 ResultadoTentativa avaliar_tentativa(Fase       *fase,
