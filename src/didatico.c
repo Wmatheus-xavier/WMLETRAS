@@ -52,3 +52,12 @@ int didatico_busca_binaria(const char *const  lista[],
         }
     }
 
+    if (qtd_passos) *qtd_passos = total;
+    return -1;
+}
+
+/* ── Fisher-Yates passo a passo ─────────────────────────────────────────── */
+
+/* Gerador pseudoaleatório linear congruente simples (não altera rand() global) */
+static unsigned int proximo_aleatorio(unsigned int *estado) {
+    *estado = (*estado) * 1103515245u + 12345u;
