@@ -16,5 +16,12 @@
 void didatico_ui_glossario(int largura);
 
 /**
+ * @brief Abre o menu interativo do modo passo a passo (Busca Binária e Fisher-Yates).
+ *
+ * O usuário avança cada passo pressionando Enter.
+ *
+ * @param largura Largura atual do terminal em colunas.
+ */
+void didatico_ui_algoritmos(int largura);
 
 #endif /* DIDATICO_UI_H */
