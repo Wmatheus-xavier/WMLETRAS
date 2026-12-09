@@ -1,5 +1,7 @@
 # Binários compilados na raiz e pacotes de entrega
 wmletras*
+*_asan
+*_debug
 *.o
 *.out
 
