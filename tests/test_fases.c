@@ -167,6 +167,12 @@ static void test_resposta_valida_verbosa(void) {
                   MOTIVO_VALIDACAO_CARACT_INVALIDO);
     }
 
+    TEST("verbosa: aceita minusculas sem erro") {
+        int ok = resposta_valida_verbosa("raaug", "agua", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 1);
+        ASSERT_EQ(resposta_motivo_validacao("raaug", "agua"), MOTIVO_VALIDACAO_OK);
+    }
+
 }
 
 /* ── main ───────────────────────────────────────────────────────────────── */
