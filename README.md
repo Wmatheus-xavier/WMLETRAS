@@ -109,3 +109,20 @@ make run        # executa a interface gráfica X11 (C++17)
 
 > Execute sempre a partir da raiz do projeto, pois os caminhos `data/entrada.txt` e `data/dicionario_ptbr.wmdb` são relativos.
 
+### Comandos do `Makefile`
+
+| Comando | Descrição |
+|---|---|
+| `make` / `make all` | Compila GUI (`wmletras`) e CLI didático (`wmletras_cli`) com `-Werror` |
+| `make cli` | Compila apenas a versão didática CLI (`wmletras_cli`) |
+| `make run-cli` | Compila e executa a versão didática no terminal (`./wmletras_cli`) |
+| `make run` | Compila e executa a interface gráfica (`./wmletras`) |
+| `make test` | Compila e executa todos os 8 conjuntos de testes em `tests/` |
+| `make test_asan` | Executa todos os testes com `AddressSanitizer` e `UBSan` (memória/UB) |
+| `make asan` | Compila os binários do jogo com sanitizers (`*_asan`) |
+| `make banco` | Regera `data/dicionario_ptbr.wmdb` com `tools/gerar_banco_ptbr.py` |
+| `make clean` | Remove `build/` e binários gerados na raiz |
+| `make pacote` | Gera o pacote limpo de entrega (`wmletras_entregavel.tar.gz`) sem `build/`, `deps/`, binários ou `.git` |
+
+---
+
