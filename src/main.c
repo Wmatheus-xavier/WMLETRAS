@@ -54,6 +54,49 @@ static void tela_easter_egg(EstadoJogo *estado) {
     ui_pausar(estado->largura_tela);
 }
 
+
+/* ── Tela de configuração do modo didático (verbose) ────────────────────── */
+
+static void tela_modo_didatico(EstadoJogo *estado) {
+    int largura = estado->largura_tela;
+    int marg    = (largura - 37) / 2;
+    if (marg < 0) marg = 0;
+
+    while (1) {
+        clear();
+        attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+        printw("%*s%s\n", marg, "", "+-----------------------------------+");
+        printw("%*s%s\n", marg, "", "|        MODO DIDATICO              |");
+        printw("%*s%s\n", marg, "", "+-----------------------------------+");
+        printw("%*s%s\n", marg, "", "|                                   |");
+
+        {
+            char linha[64];
+            snprintf(linha, sizeof(linha), "| Explicar algoritmo: %-14s|",
+                     estado->modo_verbose ? "ATIVO" : "inativo");
+            printw("%*s%s\n", marg, "", linha);
+        }
+        printw("%*s%s\n", marg, "", "|                                   |");
+        printw("%*s%s\n", marg, "", "| 1 - Ligar/desligar explicacao     |");
+        printw("%*s%s\n", marg, "", "| 0 - Voltar                        |");
+        printw("%*s%s\n", marg, "", "+-----------------------------------+");
+        attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+        attron(COLOR_PAIR(PAR_NORMAL));
+        ui_centralizado(largura, "Escolha: ");
+        attroff(COLOR_PAIR(PAR_NORMAL));
+        refresh();
+
+        int ch = getch();
+
+        if (ch == '1') {
+            estado->modo_verbose = !estado->modo_verbose;
+        } else if (ch == '0' || ch == 'q' || ch == 'Q') {
+            return;
+        }
+    }
+}
+
 /* ── Tela de configuração do modo desafio ──────────────────────────────── */
 
 static void tela_modo_desafio(EstadoJogo *estado) {
