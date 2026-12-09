@@ -257,6 +257,70 @@ static void exibir_banner_fase(int largura, int num_fase) {
 }
 
 
+static void exibir_relatorio_final(int largura, int pontos,
+                                   const RelatorioPartida *rel,
+                                   int zerou) {
+    int marg = (largura - 68) / 2;
+    if (marg < 2) marg = 2;
+
+    clear();
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s====================================================================\n", marg, "");
+    if (zerou) {
+        printw("%*s  PARABENS! VOCE ZEROU O WMLETRAS! - RELATORIO DE APC\n", marg, "");
+    } else {
+        printw("%*s  RELATORIO FINAL DA PARTIDA - CONCEITOS DE APC\n", marg, "");
+    }
+    printw("%*s====================================================================\n\n", marg, "");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+    printw("%*sPontuacao final: %d pts  |  Acertos: %d\n\n", marg, "", pontos, rel->acertos);
+    attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+
+    /* Conceitos vistos na partida */
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    printw("%*s[CONCEITOS VISTOS NESTA PARTIDA]\n", marg, "");
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    attron(COLOR_PAIR(PAR_NORMAL));
+    int algum = 0;
+    for (int i = 0; i < NUM_GRUPOS_PEDAGOGICOS; i++) {
+        if (rel->grupos_vistos[i]) {
+            const GrupoPedagogico *g = didatico_grupo_por_id(i);
+            if (g) {
+                printw("%*s  - %s: %s\n", marg, "", g->faixa, g->conceito);
+                algum = 1;
+            }
+        }
+    }
+    if (!algum) {
+        printw("%*s  - Nenhum grupo concluido.\n", marg, "");
+    }
+    printw("\n");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    /* Erros por tipo */
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    printw("%*s[ERROS POR TIPO]\n", marg, "");
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    attron(COLOR_PAIR(PAR_NORMAL));
+    printw("%*s  - Letra insuficiente na roda : %d\n", marg, "", rel->erros_letra_insuficiente);
+    printw("%*s  - Caractere invalido (A-Z)   : %d\n", marg, "", rel->erros_caract_invalido);
+    printw("%*s  - Fora do dicionario         : %d\n", marg, "", rel->erros_fora_dicionario);
+    printw("%*s  - Palavra valida fora da fase: %d\n\n", marg, "", rel->erros_palavra_nao_alvo);
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    /* Conceito sugerido para revisar */
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s[CONCEITO SUGERIDO PARA REVISAR]\n", marg, "");
+    attroff(A_BOLD);
+    printw("%*s  %s\n", marg, "", relatorio_conceito_sugerido(rel));
+    attroff(COLOR_PAIR(PAR_CIANO));
+
+    refresh();
+    ui_pausar(largura);
+
 /* ── Avaliação de tentativa (pura: sem I/O, testável) ───────────────────── */
 
 ResultadoTentativa avaliar_tentativa(Fase       *fase,
