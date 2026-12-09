@@ -88,3 +88,13 @@ O dicionário comprimido PT-BR (`data/dicionario_ptbr.wmdb`, 2,61 milhões de pa
 
 ---
 
+## Instalação, compilação e execução
+
+### Pré-requisitos (Linux / Debian / Ubuntu)
+
+```bash
+sudo apt-get install gcc g++ make libncurses-dev zlib1g-dev libx11-dev
+```
+
+*(Sem X11 instalado, o `Makefile` compila automaticamente apenas a versão CLI.)*
+
