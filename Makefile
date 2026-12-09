@@ -161,6 +161,7 @@ $(OBJ_DIR) $(ASAN_DIR):
 TEST_BINS := build/test_dict \
              build/test_fases \
              build/test_ranking \
+             build/test_didatico \
              build/test_roda_letras \
              build/test_dicionario_novo \
              build/test_gerador_fases
@@ -177,6 +178,9 @@ build/test_fases: $(TEST_DIR)/test_fases.c $(OBJ_DIR)/fases.o | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
 
 build/test_ranking: $(TEST_DIR)/test_ranking.c $(OBJ_DIR)/ranking.o | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
+
+build/test_didatico: $(TEST_DIR)/test_didatico.c $(OBJ_DIR)/conceitos.o | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
 
 build/test_roda_letras: $(TEST_DIR)/test_roda_letras.cpp $(OBJ_DIR)/roda_letras.o | $(OBJ_DIR)
@@ -211,6 +215,7 @@ test: $(TEST_BINS)
 ASAN_TEST_BINS := $(ASAN_DIR)/test_dict \
                   $(ASAN_DIR)/test_fases \
                   $(ASAN_DIR)/test_ranking \
+                  $(ASAN_DIR)/test_didatico \
                   $(ASAN_DIR)/test_roda_letras \
                   $(ASAN_DIR)/test_dicionario_novo \
                   $(ASAN_DIR)/test_gerador_fases
@@ -227,6 +232,9 @@ $(ASAN_DIR)/test_fases: $(TEST_DIR)/test_fases.c $(ASAN_DIR)/fases.o | $(ASAN_DI
 	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
 
 $(ASAN_DIR)/test_ranking: $(TEST_DIR)/test_ranking.c $(ASAN_DIR)/ranking.o | $(ASAN_DIR)
+	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
+
+$(ASAN_DIR)/test_didatico: $(TEST_DIR)/test_didatico.c $(ASAN_DIR)/conceitos.o | $(ASAN_DIR)
 	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
 
 $(ASAN_DIR)/test_roda_letras: $(TEST_DIR)/test_roda_letras.cpp $(ASAN_DIR)/roda_letras.o | $(ASAN_DIR)
