@@ -14,7 +14,26 @@ static void test_glossario_conceitos(void) {
     TEST("glossario: possui pelo menos 11 conceitos de APC") {
         ASSERT(total >= 11);
     }
+
+    TEST("glossario: todas as entradas tem campos preenchidos") {
+        for (int i = 0; i < total; i++) {
+            const ConceitoAPC *c = conceitos_obter(i);
+            ASSERT(c != NULL);
+            ASSERT(c->titulo != NULL && strlen(c->titulo) > 0);
+            ASSERT(c->explicacao != NULL && strlen(c->explicacao) > 0);
+            ASSERT(c->codigo != NULL && strlen(c->codigo) > 0);
+            ASSERT(c->onde_ver != NULL && strlen(c->onde_ver) > 0);
+        }
+    }
+
+    TEST("glossario: indices invalidos retornam NULL") {
+        ASSERT(conceitos_obter(-1) == NULL);
+        ASSERT(conceitos_obter(total) == NULL);
+        ASSERT(conceitos_obter(999) == NULL);
+    }
 }
+
+
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
