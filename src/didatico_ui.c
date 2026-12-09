@@ -4,12 +4,16 @@
  */
 #include "didatico_ui.h"
 #include "conceitos.h"
+#include "didatico.h"
 #include "ui.h"
 
+#include <ctype.h>
 #include <ncurses.h>
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 
+/* ── Helper para imprimir bloco multilinha alinhado ─────────────────────── */
 
 static void imprimir_bloco(int margem, const char *texto) {
     const char *p = texto;
