@@ -551,5 +551,24 @@ static void demo_aritmetica_ponteiros(int largura) {
 void didatico_ui_algoritmos(int largura) {
     static const ItemMenu itens[] = {
         { "Busca Binaria passo a passo" },
+        { "Fisher-Yates passo a passo"  },
+        { "Recursao (permutacoes)"      },
+        { "Aritmetica de ponteiros"     },
+        { "Voltar ao menu"              }
+    };
 
-void didatico_ui_algoritmos(int largura) { (void)largura; }
+    while (1) {
+        int op = ui_menu("ALGORITMOS PASSO A PASSO", itens, 5, 4, largura);
+        if (op == 0) {
+            demo_busca_binaria(largura);
+        } else if (op == 1) {
+            demo_fisher_yates(largura);
+        } else if (op == 2) {
+            demo_permutacoes(largura);
+        } else if (op == 3) {
+            demo_aritmetica_ponteiros(largura);
+        } else {
+            return;
+        }
+    }
+}
