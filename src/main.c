@@ -183,8 +183,9 @@ static void tela_configuracoes(EstadoJogo *estado) {
         printw("%*s%s\n", marg, "", "+-----------------------------------+");
         printw("%*s%s\n", marg, "", "|        CONFIGURACOES              |");
         printw("%*s%s\n", marg, "", "+-----------------------------------+");
-        printw("%*s%s\n", marg, "", "|  1. Zerar ranking                 |");
-        printw("%*s%s\n", marg, "", "|  2. Voltar ao menu                |");
+        printw("%*s%s\n", marg, "", "|  1. Modo 'Como funciona'          |");
+        printw("%*s%s\n", marg, "", "|  2. Zerar ranking                 |");
+        printw("%*s%s\n", marg, "", "|  3. Voltar ao menu                |");
         printw("%*s%s\n", marg, "", "+-----------------------------------+");
         attroff(A_BOLD);
         attron(COLOR_PAIR(PAR_NORMAL));
