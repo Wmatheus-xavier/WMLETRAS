@@ -59,10 +59,37 @@ static void test_busca_binaria_didatica(void) {
     }
 }
 
+static void test_fisher_yates_didatico(void) {
+    char res[MAX_LETRAS];
+    PassoFisherYates passos[MAX_PASSOS_EMBARALHAR];
+
+    TEST("fisher-yates: preserva exatamente as mesmas letras (permutacao)") {
+        const char *orig = "AMORES";
+        int qtd = didatico_fisher_yates(orig, 42u, res, sizeof(res),
+                                        passos, MAX_PASSOS_EMBARALHAR);
+        ASSERT_EQ(qtd, 5);
+        ASSERT_EQ((int)strlen(res), (int)strlen(orig));
+
+        int freq_orig[26] = {0};
+        int freq_res[26]  = {0};
+        for (int i = 0; orig[i]; i++) freq_orig[orig[i] - 'A']++;
+        for (int i = 0; res[i];  i++) freq_res[res[i] - 'A']++;
+        for (int c = 0; c < 26; c++) {
+            ASSERT_EQ(freq_orig[c], freq_res[c]);
+        }
+
+        /* O estado 'depois' do último passo deve bater com o resultado final */
+        ASSERT_STR_EQ(passos[qtd - 1].depois, res);
+    }
+}
+
+static void test_ranking_dinamico_e_insertion_sort(void) {
+    RankingDinamico r;
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
     test_glossario_conceitos();
     test_busca_binaria_didatica();
+    test_fisher_yates_didatico();
     return test_relatorio();
 }
