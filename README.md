@@ -136,3 +136,12 @@ make run        # executa a interface gráfica X11 (C++17)
 | `Q` / `0` / `Esc` | Voltar ao menu anterior |
 | `SAIR` (durante a partida) | Salva pontuação no ranking e exibe o Relatório Final de APC |
 
+### Pontuação
+
+- Palavra-alvo correta: `+100 pts` (no Modo Desafio, até `+50 pts` de bônus por velocidade)
+- Fase concluída: `+25 pts`
+- Palavra errada: `-10 pts` (mínimo `0`; palavras fora do dicionário não descontam pontos)
+- Easter egg: digite `67` em **Configurações**.
+
+---
+
