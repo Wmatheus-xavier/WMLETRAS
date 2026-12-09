@@ -173,6 +173,20 @@ static void test_resposta_valida_verbosa(void) {
         ASSERT_EQ(resposta_motivo_validacao("raaug", "agua"), MOTIVO_VALIDACAO_OK);
     }
 
+    TEST("verbosa: nao estoura buffer pequeno com palavra longa") {
+        char pequeno[32];
+        const char *muitas_letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const char *palavra_longa = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        int ok = resposta_valida_verbosa(muitas_letras, palavra_longa,
+                                         pequeno, sizeof(pequeno));
+        ASSERT_EQ(ok, 1);
+        ASSERT(strlen(pequeno) < sizeof(pequeno));
+    }
+
+    TEST("verbosa: funciona com buffer NULL") {
+        int ok = resposta_valida_verbosa("RAAUG", "RUGA", NULL, 0);
+        ASSERT_EQ(ok, 1);
+    }
 }
 
 /* ── main ───────────────────────────────────────────────────────────────── */
