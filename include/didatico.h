@@ -127,6 +127,19 @@ int didatico_gerar_permutacoes(const char *palavra,
 
 /* ── Aritmética de ponteiros sobre string (Etapa 4) ─────────────────────── */
 
+/**
+ * @brief Conta vogais e tamanho de uma string usando apenas aritmética de ponteiros.
+ *
+ * @param texto        String terminada em '\0'.
+ * @param tamanho_out  Saída opcional: comprimento calculado por (fim - inicio).
+ * @return Quantidade de vogais (A, E, I, O, U) encontradas.
+ */
+int didatico_contar_vogais_ponteiro(const char *texto, int *tamanho_out);
+
+/* ── Progressão pedagógica e relatório final da partida (Etapa 5) ───────── */
+
+#define NUM_GRUPOS_PEDAGOGICOS 5
+
 
 #ifdef __cplusplus
 }
