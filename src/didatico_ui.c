@@ -151,3 +151,24 @@ void didatico_ui_glossario(int largura) {
 }
 
 /* ── Helper: aguarda Enter para avançar o próximo passo ─────────────────── */
+
+/**
+ * @brief Bloqueia até o usuário pressionar Enter (retorna 1) ou 'q'/Esc (0).
+ */
+static int aguardar_enter(int largura, const char *mensagem) {
+    printw("\n");
+    attron(COLOR_PAIR(PAR_NORMAL));
+    ui_centralizado(largura, mensagem);
+    attroff(COLOR_PAIR(PAR_NORMAL));
+    refresh();
+    curs_set(0);
+    nodelay(stdscr, FALSE);
+
+    while (1) {
+        int ch = getch();
+        if (ch == '\n' || ch == '\r') return 1;
+        if (ch == 'q' || ch == 'Q' || ch == 27 || ch == ERR) return 0;
+    }
+}
+
+/* ── Passo a passo 1: Busca Binária ─────────────────────────────────────── */
