@@ -20,3 +20,10 @@ Ao jogar e explorar o código do **WMLETRAS**, o estudante pratica e visualiza e
 
 ---
 
+## Público-alvo
+
+- **Estudantes iniciantes de APC / Introdução à Programação em C** que querem ver como conceitos de aula aparecem em um projeto real completo.
+- **Professores e monitores** que desejam demonstrar algoritmos em tempo real no terminal (vetor de frequência, busca binária, Fisher-Yates, recursão e ponteiros) e propor leituras guiadas de código.
+
+---
+
