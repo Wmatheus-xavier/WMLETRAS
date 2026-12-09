@@ -51,6 +51,21 @@ int didatico_busca_binaria(const char *const  lista[],
 
 /* ── Fisher-Yates passo a passo ─────────────────────────────────────────── */
 
+#define MAX_PASSOS_EMBARALHAR MAX_LETRAS
+
+/**
+ * @brief Uma troca (i <-> j) do algoritmo de embaralhamento Fisher-Yates.
+ */
+typedef struct {
+    int  i;                    /**< Índice atual percorrido de trás para frente */
+    int  j;                    /**< Índice sorteado em [0..i]                   */
+    char antes[MAX_LETRAS];    /**< Estado do vetor ANTES da troca              */
+    char depois[MAX_LETRAS];   /**< Estado do vetor DEPOIS da troca             */
+} PassoFisherYates;
+
+/**
+ * @brief Embaralha uma string usando Fisher-Yates e registra cada troca.
+
 #ifdef __cplusplus
 }
 #endif
