@@ -212,3 +212,19 @@ static void permutar_rec(char *atual,
         permutar_rec(atual, inicio + 1, fim, saida, total);
         trocar_chars(&atual[inicio], &atual[k]); /* desfaz para testar o próximo */
     }
+}
+
+int didatico_gerar_permutacoes(const char *palavra,
+                               char        saida[MAX_PERMUTACOES][MAX_LEN_PERMUTACAO + 1]) {
+    if (!palavra || !saida) return 0;
+
+    size_t len = strlen(palavra);
+    if (len == 0 || len > MAX_LEN_PERMUTACAO) return 0;
+
+    char copia[MAX_LEN_PERMUTACAO + 1];
+    memcpy(copia, palavra, len + 1);
+
+    int total = 0;
+    permutar_rec(copia, 0, (int)len - 1, saida, &total);
+    return total;
+}
