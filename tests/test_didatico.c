@@ -138,6 +138,23 @@ static void test_permutacoes_recursao(void) {
     }
 }
 
+static void test_aritmetica_ponteiros(void) {
+    int tam = 0;
+
+    TEST("ponteiros: conta vogais e tamanho via p++ e (p - inicio)") {
+        int v = didatico_contar_vogais_ponteiro("WMLETRAS", &tam);
+        ASSERT_EQ(tam, 8);
+        ASSERT_EQ(v, 2);
+    }
+
+    TEST("ponteiros: string vazia retorna 0") {
+        int v = didatico_contar_vogais_ponteiro("", &tam);
+        ASSERT_EQ(tam, 0);
+        ASSERT_EQ(v, 0);
+    }
+}
+
+static void test_progressao_e_relatorio(void) {
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
@@ -146,5 +163,6 @@ int main(void) {
     test_fisher_yates_didatico();
     test_ranking_dinamico_e_insertion_sort();
     test_permutacoes_recursao();
+    test_aritmetica_ponteiros();
     return test_relatorio();
 }
