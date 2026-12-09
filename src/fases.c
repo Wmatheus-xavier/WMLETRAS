@@ -132,6 +132,21 @@ static int resposta_valida(const char *letras, const char *palavra) {
     return validar_com_frequencia(letras, palavra, NULL, 0, NULL);
 }
 
+int resposta_valida_verbosa(const char *letras,
+                            const char *palavra,
+                            char       *explicacao,
+                            size_t      tam_explicacao) {
+    return validar_com_frequencia(letras, palavra, explicacao, tam_explicacao, NULL);
+}
+
+MotivoValidacao resposta_motivo_validacao(const char *letras,
+                                          const char *palavra) {
+    MotivoValidacao motivo = MOTIVO_VALIDACAO_OK;
+    validar_com_frequencia(letras, palavra, NULL, 0, &motivo);
+    return motivo;
+}
+
+/* ── Carregamento das fases do arquivo entrada.txt ──────────────────────── */
 
 int fases_carregar(const char *caminho, EstadoJogo *estado) {
     FILE *arq = fopen(caminho, "r");
