@@ -71,3 +71,54 @@ static void exibir_detalhe_conceito(const ConceitoAPC *c, int indice,
     attroff(COLOR_PAIR(PAR_NORMAL));
     refresh();
 }
+
+/* ── Tela principal do glossário ────────────────────────────────────────── */
+
+void didatico_ui_glossario(int largura) {
+    int total = conceitos_total();
+    if (total <= 0) return;
+
+    int sel  = 0;
+    int marg = (largura - 44) / 2;
+    if (marg < 0) marg = 0;
+
+    nodelay(stdscr, FALSE);
+    curs_set(0);
+
+    while (1) {
+        clear();
+        attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+        printw("%*s+------------------------------------------+\n", marg, "");
+        printw("%*s|       CONCEITOS DE APC (GLOSSARIO)       |\n", marg, "");
+        printw("%*s+------------------------------------------+\n", marg, "");
+        attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+        for (int i = 0; i < total; i++) {
+            const ConceitoAPC *c = conceitos_obter(i);
+            if (!c) continue;
+            if (i == sel) {
+                attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
+                printw("%*s| -> %2d. %-33.33s |\n", marg, "", i + 1, c->titulo);
+                attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
+            } else {
+                attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+                printw("%*s|    %2d. %-33.33s |\n", marg, "", i + 1, c->titulo);
+                attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+            }
+        }
+
+        attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+        printw("%*s+------------------------------------------+\n", marg, "");
+        attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+        attron(COLOR_PAIR(PAR_NORMAL));
+        ui_centralizado(largura, "setas/w-s=navegar  Enter=abrir  q/0=voltar\n");
+        attroff(COLOR_PAIR(PAR_NORMAL));
+        refresh();
+
+        int ch = getch();
+        if (ch == ERR || ch == 'q' || ch == 'Q' || ch == '0' || ch == 27) {
+        refresh();
+        if (getch() == 'q') return;
+    }
+}
