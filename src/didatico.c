@@ -144,3 +144,22 @@ int ranking_dinamico_adicionar(RankingDinamico *r, const char *nome, int pontos)
     }
 
     const char *nome_seguro = nome ? nome : "";
+    strncpy(r->dados[r->qtd].nome, nome_seguro, MAX_NOME - 1);
+    r->dados[r->qtd].nome[MAX_NOME - 1] = '\0';
+    r->dados[r->qtd].pontos = pontos;
+    r->qtd++;
+    return 1;
+}
+
+void ranking_dinamico_ordenar(RankingDinamico *r) {
+    if (!r || !r->dados || r->qtd <= 1) return;
+
+    /* Insertion Sort (ordem decrescente de pontos):
+     * A cada passo i, insere a 'chave' na posição correta do prefixo [0..i-1],
+     * deslocando entradas com menos pontos uma casa para a direita. */
+    for (int i = 1; i < r->qtd; i++) {
+        EntradaRanking chave = r->dados[i];
+        int j = i - 1;
+
+        while (j >= 0 && r->dados[j].pontos < chave.pontos) {
+            r->dados[j + 1] = r->dados[j];
