@@ -82,6 +82,17 @@ static const ConceitoAPC GLOSSARIO[] = {
         "ResultadoTentativa avaliar_tentativa(\n"
         "    Fase *fase, const char *tentativa, int usar_dicionario);",
         "include/jogo.h e src/jogo.c:avaliar_tentativa"
+    },
+    {
+        "Arquivos (Texto e Binario)",
+        "Arquivos persistem dados alem da execucao do programa.\n"
+        "fopen/fscanf/fclose leem as fases de data/entrada.txt (texto), e\n"
+        "fread/fwrite salvam o ranking em ranking.bin (binario).",
+        "FILE *arq = fopen(caminho, \"r\");\n"
+        "if (!arq) return 0;\n"
+        "while (fscanf(arq, \"%49s\", token) == 1) { ... }\n"
+        "fclose(arq);",
+        "src/fases.c:fases_carregar e src/ranking.c:ranking_carregar"
     }
 };
 
