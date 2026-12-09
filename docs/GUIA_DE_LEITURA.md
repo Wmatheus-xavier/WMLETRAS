@@ -86,3 +86,9 @@ Leia função por função — todas são independentes e em C11 puro:
 
 ---
 
+## Nível 7 (Opcional / Avançado) — Ponte C/C++ e Interface Gráfica
+
+Depois de dominar os módulos em C11, vale espiar como o CLI se conecta ao banco lexical em C++17:
+- [`include/dict.h`](../include/dict.h) — ponte `extern "C"` entre C11 e C++17.
+- [`src/dicionario.cpp`](../src/dicionario.cpp) — busca binária real no banco comprimido de 2,61 milhões de palavras.
+- [`src/roda_letras.cpp`](../src/roda_letras.cpp), [`src/gerador_fases.cpp`](../src/gerador_fases.cpp) e [`src/gui_app.cpp`](../src/gui_app.cpp) — versão gráfica X11.
