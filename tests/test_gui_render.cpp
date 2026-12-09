@@ -84,6 +84,14 @@ int main() {
     }
     std::remove(ppm_tmp);
 
+    app.definir_tela_para_teste(wmletras::TelaGui::ConceitosAPC);
+    app.renderizar_offscreen(canvas);
+    verificar_canvas_nao_vazio(canvas, "ConceitosAPC");
+
+    app.definir_tela_para_teste(wmletras::TelaGui::AlgoritmosPassoAPasso);
+    app.renderizar_offscreen(canvas);
+    verificar_canvas_nao_vazio(canvas, "AlgoritmosPassoAPasso");
+
     app.definir_tela_para_teste(wmletras::TelaGui::Ranking);
     app.renderizar_offscreen(canvas);
     verificar_canvas_nao_vazio(canvas, "Ranking");
