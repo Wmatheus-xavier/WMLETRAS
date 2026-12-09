@@ -492,5 +492,64 @@ static void demo_aritmetica_ponteiros(int largura) {
 
     clear();
     printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s====================================================================\n", marg, "");
+    printw("%*s  ARITMETICA DE PONTEIROS SOBRE STRING (p++, *p, p - inicio)\n", marg, "");
+    printw("%*s====================================================================\n\n", marg, "");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    printw("%*sDigite uma palavra (Enter vazio usa \"WMLETRAS\"): ", marg, "");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+    refresh();
+
+    char entrada[32];
+    if (!ui_ler_linha(entrada, 20)) return;
+    if (entrada[0] == '\0') {
+        strncpy(entrada, "WMLETRAS", sizeof(entrada) - 1);
+        entrada[sizeof(entrada) - 1] = '\0';
+    }
+
+    int tam = 0;
+    int vogais = didatico_contar_vogais_ponteiro(entrada, &tam);
+
+    clear();
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s=== PERCORRENDO \"%s\" COM PONTEIRO p ===\n\n", marg, "", entrada);
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    for (const char *p = entrada; ; p++) {
+        int desloc = (int)(p - entrada);
+        attron(COLOR_PAIR(PAR_NORMAL));
+        if (*p == '\0') {
+            printw("%*sp = inicio + %2d  |  *p = '\\0'  (fim da string!)\n",
+                   marg, "", desloc);
+            attroff(COLOR_PAIR(PAR_NORMAL));
+            break;
+        }
+        int c = toupper((unsigned char)*p);
+        int eh_vogal = (c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U');
+        if (eh_vogal) attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+        printw("%*sp = inicio + %2d  |  *p = '%c'   %s\n",
+               marg, "", desloc, *p, eh_vogal ? "<-- vogal" : "");
+        if (eh_vogal) attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+        attroff(COLOR_PAIR(PAR_NORMAL));
+    }
+
+    printw("\n");
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    printw("%*sTamanho calculado por (p - inicio) = %d | Vogais encontradas = %d\n",
+           marg, "", tam, vogais);
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+
+    aguardar_enter(largura, "Pressione ENTER para voltar...");
+}
+
+/* ── Submenu de algoritmos passo a passo ────────────────────────────────── */
+
+void didatico_ui_algoritmos(int largura) {
+    static const ItemMenu itens[] = {
+        { "Busca Binaria passo a passo" },
 
 void didatico_ui_algoritmos(int largura) { (void)largura; }
