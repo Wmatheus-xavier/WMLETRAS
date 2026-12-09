@@ -12,8 +12,8 @@
 static void test_glossario_conceitos(void) {
     int total = conceitos_total();
 
-    TEST("glossario: possui pelo menos 11 conceitos de APC") {
-        ASSERT(total >= 11);
+    TEST("glossario: possui todos os 15 conceitos de APC") {
+        ASSERT(total >= 15);
     }
 
     TEST("glossario: todas as entradas tem campos preenchidos") {
@@ -86,10 +86,45 @@ static void test_fisher_yates_didatico(void) {
 static void test_ranking_dinamico_e_insertion_sort(void) {
     RankingDinamico r;
 
+    TEST("ranking dinamico: malloc, multiplos reallocs, insertion sort e free") {
+        ASSERT_EQ(ranking_dinamico_iniciar(&r, 2), 1);
+        ASSERT_EQ(r.capacidade, 2);
+
+        ASSERT_EQ(ranking_dinamico_adicionar(&r, "Ana",    200), 1);
+        ASSERT_EQ(ranking_dinamico_adicionar(&r, "Bruno",  500), 1);
+        ASSERT_EQ(ranking_dinamico_adicionar(&r, "Carla",  100), 1); /* dispara realloc -> 4 */
+        ASSERT_EQ(ranking_dinamico_adicionar(&r, "Diego",  900), 1);
+        ASSERT_EQ(ranking_dinamico_adicionar(&r, "Elisa",  350), 1); /* dispara realloc -> 8 */
+
+        ASSERT_EQ(r.qtd, 5);
+        ASSERT(r.capacidade >= 5);
+
+        ranking_dinamico_ordenar(&r);
+
+        ASSERT_STR_EQ(r.dados[0].nome, "Diego");
+        ASSERT_EQ(r.dados[0].pontos, 900);
+        ASSERT_STR_EQ(r.dados[1].nome, "Bruno");
+        ASSERT_EQ(r.dados[1].pontos, 500);
+        ASSERT_STR_EQ(r.dados[2].nome, "Elisa");
+        ASSERT_EQ(r.dados[2].pontos, 350);
+        ASSERT_STR_EQ(r.dados[3].nome, "Ana");
+        ASSERT_EQ(r.dados[3].pontos, 200);
+        ASSERT_STR_EQ(r.dados[4].nome, "Carla");
+        ASSERT_EQ(r.dados[4].pontos, 100);
+
+        ranking_dinamico_liberar(&r);
+        ASSERT(r.dados == NULL);
+        ASSERT_EQ(r.qtd, 0);
+        ASSERT_EQ(r.capacidade, 0);
+    }
+}
+
+
 int main(void) {
     printf("=== Testes: didatico ===\n");
     test_glossario_conceitos();
     test_busca_binaria_didatica();
     test_fisher_yates_didatico();
+    test_ranking_dinamico_e_insertion_sort();
     return test_relatorio();
 }
