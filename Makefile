@@ -36,7 +36,9 @@ ASAN_DIR    := build/asan
 CLI_C_SRCS   := $(SRC_DIR)/ui.c \
                 $(SRC_DIR)/fases.c \
                 $(SRC_DIR)/ranking.c \
-                $(SRC_DIR)/jogo.c
+                $(SRC_DIR)/jogo.c \
+                $(SRC_DIR)/conceitos.c \
+                $(SRC_DIR)/didatico_ui.c
 MAIN_CLI_SRC := $(SRC_DIR)/main.c
 
 CORE_C_SRCS  := $(SRC_DIR)/fases.c \
