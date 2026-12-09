@@ -49,3 +49,16 @@ Este guia propõe uma **ordem progressiva de leitura** do projeto, começando pe
 
 ---
 
+## Nível 4 — Algoritmos Clássicos, Memória Dinâmica, Recursão e Ponteiros
+
+### 6. [`include/didatico.h`](../include/didatico.h) e [`src/didatico.c`](../src/didatico.c)
+Leia função por função — todas são independentes e em C11 puro:
+1. **`didatico_busca_binaria()`**: intervalo `[inicio, fim]`, cálculo seguro `inicio + (fim - inicio) / 2` e descarte de metade da lista a cada iteração (`O(log n)`).
+2. **`didatico_fisher_yates()`**: laço regressivo `for (int i = n - 1; i > 0; i--)` garantindo embaralhamento uniforme (`O(n)`).
+3. **`RankingDinamico` (`malloc` / `realloc` / `free`)**: vetor que dobra de capacidade dinamicamente no *heap*, com ordenação por **Insertion Sort** (`ranking_dinamico_ordenar()`).
+4. **`didatico_gerar_permutacoes()` e `permutar_rec()`**: **recursão** com caso base (`inicio == fim`) e *backtracking* (troca → chama recursivamente → desfaz troca).
+5. **`didatico_contar_vogais_ponteiro()`**: **aritmética de ponteiros** percorrendo uma string com `p++`, `*p` e calculando o comprimento com `(p - texto)`.
+6. **`didatico_grupo_da_fase()` e `RelatorioPartida`**: progressão pedagógica por grupos de fases e classificação de erros.
+
+---
+
