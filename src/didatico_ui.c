@@ -434,16 +434,47 @@ static void demo_permutacoes(int largura) {
     int marg = (largura - 68) / 2;
     if (marg < 2) marg = 2;
 
-void didatico_ui_algoritmos(int largura) {
-    static const ItemMenu itens[] = {
-        { "Busca Binaria passo a passo" },
-        { "Fisher-Yates passo a passo"  },
-        { "Voltar ao menu"              }
-    };
-    while (1) {
-        int op = ui_menu("ALGORITMOS PASSO A PASSO", itens, 3, 2, largura);
-        if (op == 0) demo_busca_binaria(largura);
-        else if (op == 1) demo_fisher_yates(largura);
-        else return;
+    clear();
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s====================================================================\n", marg, "");
+    printw("%*s  RECURSAO: PERMUTACOES DE PALAVRA CURTA (max %d letras)\n",
+           marg, "", MAX_LEN_PERMUTACAO);
+    printw("%*s====================================================================\n\n", marg, "");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    printw("%*sDigite uma palavra de 1 a %d letras (Enter vazio usa \"SOL\"): ",
+           marg, "", MAX_LEN_PERMUTACAO);
+    attroff(COLOR_PAIR(PAR_NORMAL));
+    refresh();
+
+    char entrada[16];
+    if (!ui_ler_linha(entrada, MAX_LEN_PERMUTACAO)) return;
+    if (entrada[0] == '\0') {
+        strncpy(entrada, "SOL", sizeof(entrada) - 1);
+        entrada[sizeof(entrada) - 1] = '\0';
     }
+    for (int i = 0; entrada[i]; i++) {
+        entrada[i] = (char)toupper((unsigned char)entrada[i]);
+    }
+
+    char perm[MAX_PERMUTACOES][MAX_LEN_PERMUTACAO + 1];
+    int total = didatico_gerar_permutacoes(entrada, perm);
+
+    clear();
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s=== PERMUTACOES DE \"%s\" (total = %d) ===\n\n", marg, "", entrada, total);
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_VERDE));
+    int mostrar = total < 60 ? total : 60;
+    for (int i = 0; i < mostrar; i++) {
+        if (i % 6 == 0) printw("%*s", marg, "");
+        printw("%-8s ", perm[i]);
+        if (i % 6 == 5 || i == mostrar - 1) printw("\n");
+    aguardar_enter(largura, "ENTER...");
 }
+
+void didatico_ui_algoritmos(int largura) { (void)largura; }
