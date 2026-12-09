@@ -228,3 +228,31 @@ int didatico_gerar_permutacoes(const char *palavra,
     permutar_rec(copia, 0, (int)len - 1, saida, &total);
     return total;
 }
+
+/* ── Aritmética de ponteiros sobre string (Etapa 4) ─────────────────────── */
+
+int didatico_contar_vogais_ponteiro(const char *texto, int *tamanho_out) {
+    if (!texto) {
+        if (tamanho_out) *tamanho_out = 0;
+        return 0;
+    }
+
+    /* 'p' começa apontando para o endereço do primeiro caractere (texto[0]).
+     * A cada volta, 'p++' avança 1 * sizeof(char) = 1 byte na memória,
+     * até '*p' encontrar o terminador nulo '\0'. */
+    const char *p = texto;
+    int vogais = 0;
+
+    while (*p != '\0') {
+        int c = toupper((unsigned char)*p);
+        if (c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {
+            vogais++;
+        }
+        p++;
+    }
+
+    /* Subtração de ponteiros no mesmo vetor retorna a distância em elementos */
+    if (tamanho_out) {
+        *tamanho_out = (int)(p - texto);
+    }
+    return vogais;
