@@ -167,6 +167,27 @@ static void test_progressao_e_relatorio(void) {
     }
 
     TEST("relatorio: contabiliza erros por tipo e sugere conceito") {
+        RelatorioPartida rel;
+        relatorio_iniciar(&rel);
+        relatorio_registrar_fase(&rel, 1);
+        relatorio_registrar_fase(&rel, 5);
+
+        /* Letra insuficiente (2x) */
+        relatorio_registrar_erro(&rel, "ACSR", "CASA", 0);
+        relatorio_registrar_erro(&rel, "ACSR", "ARARA", 1);
+        /* Caractere inválido (1x) */
+        relatorio_registrar_erro(&rel, "ACSR", "CA1A", 1);
+        /* Fora do dicionário (1x, mas letras existem na roda) */
+        relatorio_registrar_erro(&rel, "ACSR", "SRCA", 1);
+
+        ASSERT_EQ(rel.grupos_vistos[0], 1);
+        ASSERT_EQ(rel.grupos_vistos[1], 1);
+        ASSERT_EQ(rel.grupos_vistos[2], 0);
+        ASSERT_EQ(rel.erros_letra_insuficiente, 2);
+        ASSERT_EQ(rel.erros_caract_invalido, 1);
+        ASSERT_EQ(rel.erros_fora_dicionario, 1);
+        ASSERT(strstr(relatorio_conceito_sugerido(&rel), "freq[26]") != NULL);
+    }
 }
 
 int main(void) {
