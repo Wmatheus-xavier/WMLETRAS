@@ -128,6 +128,16 @@ static const ConceitoAPC GLOSSARIO[] = {
         "src/ranking.c:ranking_ordenar e src/didatico.c:ranking_dinamico_ordenar"
     },
     {
+        "Alocacao Dinamica (Heap)",
+        "malloc reserva memoria em tempo de execucao no heap, realloc redimensiona\n"
+        "quando falta espaco e free devolve a memoria ao sistema.\n"
+        "Permite estruturas que crescem sem limite fixo em tempo de compilacao.",
+        "r->dados = malloc(cap * sizeof(EntradaRanking));\n"
+        "EntradaRanking *novo = realloc(r->dados, nova_cap * sizeof(*novo));\n"
+        "free(r->dados); r->dados = NULL;",
+        "src/didatico.c:ranking_dinamico_adicionar e ranking_dinamico_liberar"
+    },
+    {
         "Testes Automatizados",
         "Testes verificam automaticamente se cada funcao continua correta\n"
         "apos mudancas. O projeto usa macros ASSERT em tests/ e sanitizers\n"
