@@ -76,3 +76,15 @@ O dicionário comprimido PT-BR (`data/dicionario_ptbr.wmdb`, 2,61 milhões de pa
 | `struct` (registros) | [`include/tipos.h`](include/tipos.h) · [`include/conceitos.h`](include/conceitos.h) | `Fase`, `EstadoJogo`, `EntradaRanking`, `ConceitoAPC` |
 | Ponteiros (passagem por referência) | [`src/fases.c`](src/fases.c) · [`src/ranking.c`](src/ranking.c) | `fases_reiniciar_acertos`, `ranking_carregar` |
 | Aritmética de ponteiros (`p++`, `p - inicio`) | [`src/didatico.c`](src/didatico.c) | `didatico_contar_vogais_ponteiro` |
+| Funções e modularização (`.h` / `.c`) | [`include/jogo.h`](include/jogo.h) · [`include/didatico.h`](include/didatico.h) | `avaliar_tentativa`, separação lógica vs UI (`didatico.c` vs `didatico_ui.c`) |
+| Arquivos texto (`fopen`, `fscanf`, `fclose`) | [`src/fases.c`](src/fases.c) | `fases_carregar` (`data/entrada.txt`) |
+| Arquivos binários (`fread`, `fwrite`) | [`src/ranking.c`](src/ranking.c) | `ranking_carregar`, `ranking_escrever` (`ranking.bin`) |
+| Busca binária (`O(log n)`) | [`src/didatico.c`](src/didatico.c) · [`src/dicionario.cpp`](src/dicionario.cpp) | `didatico_busca_binaria`, `buscar_bloco` |
+| Embaralhamento (Fisher-Yates) | [`src/didatico.c`](src/didatico.c) · [`src/roda_letras.cpp`](src/roda_letras.cpp) | `didatico_fisher_yates`, `embaralhar` |
+| Ordenação (*Bubble Sort* e *Insertion Sort*) | [`src/ranking.c`](src/ranking.c) · [`src/didatico.c`](src/didatico.c) | `ranking_ordenar` (Bubble), `ranking_dinamico_ordenar` (Insertion) |
+| Alocação dinâmica (`malloc`/`realloc`/`free`) | [`src/didatico.c`](src/didatico.c) | `ranking_dinamico_iniciar`, `ranking_dinamico_adicionar`, `ranking_dinamico_liberar` |
+| Recursão (*backtracking* de permutações) | [`src/didatico.c`](src/didatico.c) | `permutar_rec`, `didatico_gerar_permutacoes` |
+| Testes unitários e ASan/UBSan | [`tests/test_framework.h`](tests/test_framework.h) · [`tests/test_didatico.c`](tests/test_didatico.c) | `make test`, `make test_asan` |
+
+---
+
