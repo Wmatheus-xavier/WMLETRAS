@@ -410,5 +410,40 @@ static void demo_fisher_yates(int largura) {
     attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
 
     char linha[96];
+    attron(COLOR_PAIR(PAR_NORMAL));
+    snprintf(linha, sizeof(linha), "Antes  : %s\n", entrada);
+    ui_centralizado(largura, linha);
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+    snprintf(linha, sizeof(linha), "Depois : %s\n\n", resultado);
+    ui_centralizado(largura, linha);
+    attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    snprintf(linha, sizeof(linha), "Total de trocas realizadas: %d (complexidade O(n)).\n", qtd);
+    ui_centralizado(largura, linha);
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    aguardar_enter(largura, "Pressione ENTER para voltar...");
+}
+
+/* ── Demo extra: Recursão (permutações de até 5 letras) ─────────────────── */
+
+static void demo_permutacoes(int largura) {
+    int marg = (largura - 68) / 2;
+    if (marg < 2) marg = 2;
+
+void didatico_ui_algoritmos(int largura) {
+    static const ItemMenu itens[] = {
+        { "Busca Binaria passo a passo" },
+        { "Fisher-Yates passo a passo"  },
+        { "Voltar ao menu"              }
+    };
+    while (1) {
+        int op = ui_menu("ALGORITMOS PASSO A PASSO", itens, 3, 2, largura);
+        if (op == 0) demo_busca_binaria(largura);
+        else if (op == 1) demo_fisher_yates(largura);
+        else return;
     }
 }
