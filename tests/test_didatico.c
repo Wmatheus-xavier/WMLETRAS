@@ -52,7 +52,13 @@ static void test_busca_binaria_didatica(void) {
         ASSERT_EQ(passos[qtd - 1].comparacao, 0);
     }
 
+    TEST("busca binaria: retorna -1 quando palavra nao existe") {
+        int idx = didatico_busca_binaria(lista, n, "ZEBRA", passos, MAX_PASSOS_BUSCA, &qtd);
+        ASSERT_EQ(idx, -1);
+        ASSERT(qtd >= 1);
+    }
 }
+
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
