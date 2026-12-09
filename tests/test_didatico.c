@@ -155,6 +155,19 @@ static void test_aritmetica_ponteiros(void) {
 }
 
 static void test_progressao_e_relatorio(void) {
+    TEST("progressao: mapeia grupos de fases 1-3, 4-6, 7-9, 10-12, 13-15") {
+        ASSERT_EQ(didatico_grupo_da_fase(1)->id, 0);
+        ASSERT_EQ(didatico_grupo_da_fase(3)->id, 0);
+        ASSERT_EQ(didatico_grupo_da_fase(4)->id, 1);
+        ASSERT_EQ(didatico_grupo_da_fase(6)->id, 1);
+        ASSERT_EQ(didatico_grupo_da_fase(7)->id, 2);
+        ASSERT_EQ(didatico_grupo_da_fase(10)->id, 3);
+        ASSERT_EQ(didatico_grupo_da_fase(13)->id, 4);
+        ASSERT_EQ(didatico_grupo_da_fase(15)->id, 4);
+    }
+
+    TEST("relatorio: contabiliza erros por tipo e sugere conceito") {
+}
 
 int main(void) {
     printf("=== Testes: didatico ===\n");
@@ -164,5 +177,6 @@ int main(void) {
     test_ranking_dinamico_e_insertion_sort();
     test_permutacoes_recursao();
     test_aritmetica_ponteiros();
+    test_progressao_e_relatorio();
     return test_relatorio();
 }
