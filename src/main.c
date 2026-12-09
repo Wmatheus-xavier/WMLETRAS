@@ -204,6 +204,11 @@ static void tela_configuracoes(EstadoJogo *estado) {
         }
 
         if (buf[0] == '1') {
+            tela_modo_didatico(estado);
+            continue;
+        }
+
+        if (buf[0] == '2') {
             static const ItemMenu conf[] = {
                 { "SIM, apagar tudo" },
                 { "NAO, cancelar"    },
@@ -228,7 +233,7 @@ static void tela_configuracoes(EstadoJogo *estado) {
             return;
         }
 
-        if (buf[0] == '2' || buf[0] == '\0') return;
+        if (buf[0] == '3' || buf[0] == '\0') return;
     }
 }
 
