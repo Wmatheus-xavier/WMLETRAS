@@ -77,3 +77,12 @@ Leia função por função — todas são independentes e em C11 puro:
 
 ---
 
+## Nível 6 — Testes Automatizados e Sanitizers
+
+### 9. [`tests/test_framework.h`](../tests/test_framework.h), [`tests/test_fases.c`](../tests/test_fases.c) e [`tests/test_didatico.c`](../tests/test_didatico.c)
+**O que observar:**
+- Como macros simples (`TEST`, `ASSERT`, `ASSERT_EQ`, `ASSERT_STR_EQ`) formam um framework de testes sem bibliotecas externas.
+- Rode `make test` e depois `make test_asan`: o `AddressSanitizer` verifica automaticamente se `malloc`/`realloc`/`free` e os buffers de strings não têm invasões nem vazamentos.
+
+---
+
