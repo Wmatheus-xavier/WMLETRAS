@@ -62,3 +62,18 @@ Leia função por função — todas são independentes e em C11 puro:
 
 ---
 
+## Nível 5 — Loop Principal do Jogo e Interface de Terminal
+
+### 7. [`include/jogo.h`](../include/jogo.h) e [`src/jogo.c`](../src/jogo.c)
+**O que observar:**
+- `avaliar_tentativa()`: função pura (sem `printf`/`printw`), fácil de testar automaticamente.
+- `jogo_jogar()`: laço externo de fases + laço interno de tentativas + integração com o modo *"Como funciona"*, banner pedagógico e relatório final.
+
+### 8. [`src/main.c`](../src/main.c), [`src/didatico_ui.c`](../src/didatico_ui.c) e [`src/ui.c`](../src/ui.c)
+**O que observar:**
+- Como `main()` inicializa `EstadoJogo` com `memset(&estado, 0, sizeof(estado))` e chama o `loop_principal`.
+- Como `ui_menu()` reutiliza um único componente para vários menus diferentes passando um vetor `ItemMenu[]`.
+- Como `didatico_ui.c` desenha o glossário e as telas passo a passo sem misturar regras de negócio na interface.
+
+---
+
