@@ -112,6 +112,21 @@ void ranking_dinamico_liberar(RankingDinamico *r);
 
 /* ── Recursão: Permutações de palavra curta (Etapa 4) ───────────────────── */
 
+#define MAX_LEN_PERMUTACAO 5    /**< Limite didático: 5! = 120 permutações   */
+#define MAX_PERMUTACOES    120
+
+/**
+ * @brief Gera recursivamente todas as permutações de uma palavra de até 5 letras.
+ *
+ * @param palavra  Palavra de entrada (1 a MAX_LEN_PERMUTACAO caracteres).
+ * @param saida    Matriz de saída onde cada linha recebe uma permutação.
+ * @return Total de permutações geradas (n!), ou 0 se @p palavra for vazia ou > 5 chars.
+ */
+int didatico_gerar_permutacoes(const char *palavra,
+                               char        saida[MAX_PERMUTACOES][MAX_LEN_PERMUTACAO + 1]);
+
+/* ── Aritmética de ponteiros sobre string (Etapa 4) ─────────────────────── */
+
 
 #ifdef __cplusplus
 }
