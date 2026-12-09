@@ -4,6 +4,7 @@ wmletras*
 *_debug
 *.o
 *.out
+*.tar.gz
 
 # Dados gerados em tempo de execução
 ranking.bin
