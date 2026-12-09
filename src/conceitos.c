@@ -30,6 +30,16 @@ static const ConceitoAPC GLOSSARIO[] = {
         "int idx = ch - 'A';\n"
         "if (idx >= 0 && idx < 26) freq[idx]++;",
         "src/fases.c:validar_com_frequencia"
+    },
+    {
+        "Matriz (Vetor 2D)",
+        "Uma matriz organiza dados em linhas e colunas (um vetor de vetores).\n"
+        "Cada Fase guarda ate MAX_RESPOSTAS palavras, cada uma com ate\n"
+        "MAX_PALAVRA caracteres: respostas[linha][coluna].",
+        "char respostas[MAX_RESPOSTAS][MAX_PALAVRA];\n"
+        "if (strcmp(tentativa, fase->respostas[j]) == 0)\n"
+        "    fase->acertos[j] = 1;",
+        "include/tipos.h:Fase e src/jogo.c:avaliar_tentativa"
     }
 };
 
