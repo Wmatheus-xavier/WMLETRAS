@@ -351,3 +351,64 @@ static void demo_fisher_yates(int largura) {
     printw("%*s  PASSO A PASSO: EMBARALHAMENTO FISHER-YATES\n", marg, "");
     printw("%*s====================================================================\n\n", marg, "");
     attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    printw("%*sDigite de 3 a 10 letras (Enter vazio usa \"AMORES\"): ", marg, "");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+    refresh();
+
+    char entrada[16];
+    if (!ui_ler_linha(entrada, 10)) return;
+    if (strlen(entrada) < 2) {
+        strncpy(entrada, "AMORES", sizeof(entrada) - 1);
+        entrada[sizeof(entrada) - 1] = '\0';
+    }
+    for (int i = 0; entrada[i]; i++) {
+        entrada[i] = (char)toupper((unsigned char)entrada[i]);
+    }
+
+    char resultado[MAX_LETRAS];
+    PassoFisherYates passos[MAX_PASSOS_EMBARALHAR];
+    unsigned int semente = (unsigned int)time(NULL);
+    int qtd = didatico_fisher_yates(entrada, semente,
+                                    resultado, sizeof(resultado),
+                                    passos, MAX_PASSOS_EMBARALHAR);
+
+    for (int p = 0; p < qtd; p++) {
+        const PassoFisherYates *st = &passos[p];
+        clear();
+        printw("\n");
+        attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+        printw("%*s=== FISHER-YATES | Passo %d de %d ===\n\n", marg, "", p + 1, qtd);
+        attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+        attron(COLOR_PAIR(PAR_NORMAL));
+        printw("%*sOriginal: %s\n\n", marg, "", entrada);
+        attroff(COLOR_PAIR(PAR_NORMAL));
+
+        imprimir_vetor_letras(marg, "Antes:", st->antes, st->i, st->j);
+
+        printw("\n");
+        attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+        printw("%*sSorteado j = %d no intervalo [0..%d] -> troca v[%d] ('%c') <-> v[%d] ('%c')\n\n",
+               marg, "", st->j, st->i,
+               st->i, st->antes[st->i], st->j, st->antes[st->j]);
+        attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+
+        imprimir_vetor_letras(marg, "Depois:", st->depois, st->i, st->j);
+
+        const char *prompt = (p + 1 < qtd)
+            ? "Pressione ENTER para a proxima troca (ou 'q' para sair)..."
+            : "Pressione ENTER para ver o resultado final...";
+        if (!aguardar_enter(largura, prompt)) return;
+    }
+
+    clear();
+    printw("\n\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    ui_centralizado(largura, "=== RESULTADO DO FISHER-YATES ===\n\n");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    char linha[96];
+    }
+}
