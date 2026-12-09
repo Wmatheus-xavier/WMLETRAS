@@ -377,9 +377,16 @@ void jogo_jogar(EstadoJogo *estado,
     char tentativa[MAX_PALAVRA];
     int  fase_idx = 0;
 
+    RelatorioPartida relatorio;
+    relatorio_iniciar(&relatorio);
+
     while (fase_idx < estado->qtd_fases) {
         Fase *fase     = &estado->fases[fase_idx];
         int   restantes = fase->total;
+
+        /* Registra o conceito da fase e exibe a dica pedagógica inicial */
+        relatorio_registrar_fase(&relatorio, fase_idx + 1);
+        exibir_banner_fase(largura, fase_idx + 1);
 
         /* Tempo inicial para a fase (modo desafio) */
         time_t fase_inicio = time(NULL);
