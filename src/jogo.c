@@ -96,8 +96,10 @@ static void exibir_fase(const EstadoJogo *estado, int fase_idx,
 
     /* ── Título ──────────────────────────────────────────────────────── */
     printw("\n");
-    char titulo[60];
-    snprintf(titulo, sizeof(titulo), "--- FASE %d ---", fase_idx + 1);
+    char titulo[96];
+    const GrupoPedagogico *grupo = didatico_grupo_da_fase(fase_idx + 1);
+    snprintf(titulo, sizeof(titulo), "--- FASE %d | APC: %s ---",
+             fase_idx + 1, grupo ? grupo->conceito : "");
     attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
     ui_centralizado(largura, titulo);
     printw("\n\n");
