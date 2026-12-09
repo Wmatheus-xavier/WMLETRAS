@@ -40,6 +40,16 @@ static const ConceitoAPC GLOSSARIO[] = {
         "if (strcmp(tentativa, fase->respostas[j]) == 0)\n"
         "    fase->acertos[j] = 1;",
         "include/tipos.h:Fase e src/jogo.c:avaliar_tentativa"
+    },
+    {
+        "String em C",
+        "Em C, texto e um vetor de char terminado pelo caractere nulo '\\0'.\n"
+        "Percorremos ate s[i] != '\\0' e usamos funcoes da <string.h> como\n"
+        "strcmp (comparar), strncpy (copiar com limite) e strlen (tamanho).",
+        "for (int k = 0; tentativa[k] != '\\0'; k++)\n"
+        "    tentativa[k] = (char)toupper((unsigned char)tentativa[k]);\n"
+        "if (strcmp(tentativa, \"SAIR\") == 0) return;",
+        "src/jogo.c:jogo_jogar"
     }
 };
 
