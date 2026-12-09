@@ -145,3 +145,20 @@ make run        # executa a interface gráfica X11 (C++17)
 
 ---
 
+## Estrutura do entregável
+
+```text
+Sistema-Jogo-C/
+├── docs/
+│   └── GUIA_DE_LEITURA.md     # Ordem sugerida de leitura do código para iniciantes
+├── data/
+│   ├── entrada.txt            # 15 fases da campanha CLI
+│   └── dicionario_ptbr.wmdb   # Banco lexical PT-BR (2,61M+ palavras)
+├── include/                   # Cabeçalhos (.h para C11, .hpp para GUI C++17)
+├── src/                       # Fontes (núcleo didático em C11 + GUI opcional em C++17)
+├── tests/                     # Micro-framework próprio + 8 suítes de testes (C e C++)
+├── tools/                     # Script gerador do banco lexical
+├── Makefile
+├── README.md
+└── LICENSE
+```
