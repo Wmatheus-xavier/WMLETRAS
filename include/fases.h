@@ -5,11 +5,21 @@
 #ifndef FASES_H
 #define FASES_H
 
+#include <stddef.h>
 #include "tipos.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/**
+ * @brief Motivo detalhado retornado pela validação de letras da roda.
+ */
+typedef enum {
+    MOTIVO_VALIDACAO_OK                 = 0, /**< Todas as letras existem na roda */
+    MOTIVO_VALIDACAO_CARACT_INVALIDO    = 1, /**< Contém caractere fora de A-Z    */
+    MOTIVO_VALIDACAO_LETRA_INSUFICIENTE = 2  /**< Usa alguma letra mais vezes que a roda tem */
+} MotivoValidacao;
 
 /**
  * @brief Carrega as fases de @p caminho para o estado do jogo.
