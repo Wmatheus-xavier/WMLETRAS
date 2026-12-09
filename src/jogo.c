@@ -137,6 +137,11 @@ static void exibir_fase(const EstadoJogo *estado, int fase_idx,
         ui_centralizado(largura, "[Dicionario ativo: apenas palavras reais sao aceitas]\n");
         attroff(COLOR_PAIR(PAR_AMARELO));
     }
+    if (estado->modo_verbose) {
+        attron(COLOR_PAIR(PAR_CIANO));
+        ui_centralizado(largura, "[Modo 'Como funciona' ATIVO: explicando freq[26] em tempo real]\n");
+        attroff(COLOR_PAIR(PAR_CIANO));
+    }
 
     refresh();
 }
