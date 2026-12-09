@@ -22,3 +22,52 @@ static void imprimir_bloco(int margem, const char *texto) {
     }
 }
 
+/* ── Detalhe de um conceito do glossário ────────────────────────────────── */
+
+static void exibir_detalhe_conceito(const ConceitoAPC *c, int indice,
+                                    int total, int largura) {
+    int marg = (largura - 72) / 2;
+    if (marg < 2) marg = 2;
+
+    clear();
+    printw("\n");
+
+    /* Cabeçalho */
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s========================================================================\n",
+           marg, "");
+    printw("%*s  CONCEITO %d/%d: %s\n", marg, "", indice + 1, total, c->titulo);
+    printw("%*s========================================================================\n\n",
+           marg, "");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    /* Explicação */
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    printw("%*s[O QUE E]\n", marg, "");
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    imprimir_bloco(marg + 2, c->explicacao);
+    printw("\n");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    /* Trecho de código real */
+    attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+    printw("%*s[TRECHO REAL DO PROJETO]\n", marg, "");
+    attroff(A_BOLD);
+    imprimir_bloco(marg + 2, c->codigo);
+    printw("\n");
+    attroff(COLOR_PAIR(PAR_VERDE));
+
+    /* Onde ver no código */
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s[ONDE VER NO PROJETO]\n", marg, "");
+    attroff(A_BOLD);
+    printw("%*s  %s\n\n", marg, "", c->onde_ver);
+    attroff(COLOR_PAIR(PAR_CIANO));
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    ui_centralizado(largura, "setas esq/dir = anterior/proximo | qualquer outra tecla = voltar");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+    refresh();
+}
