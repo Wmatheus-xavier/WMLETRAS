@@ -54,3 +54,13 @@ O dicionário comprimido PT-BR (`data/dicionario_ptbr.wmdb`, 2,61 milhões de pa
    - No menu principal, abra **Algoritmos passo a passo** e avance com **Enter**:
      - **Busca Binária:** visualize o intervalo `[inicio, fim]` caindo pela metade a cada passo.
      - **Fisher-Yates:** acompanhe cada troca `v[i] <-> v[j]` da direita para a esquerda.
+     - **Recursão (permutações):** gere todas as `n!` permutações de palavras curtas (até 5 letras).
+     - **Aritmética de ponteiros:** veja `p`, `*p`, `p++` e `(p - inicio)` percorrendo uma string.
+4. **Acompanhar a progressão e revisar erros:**
+   - Na campanha de 15 fases, cada bloco de 3 fases destaca um tema de APC (fases 1–3 *Laços e Variáveis*, 4–6 *Vetores e Strings*, 7–9 *Funções e Structs*, 10–12 *Arquivos*, 13–15 *Busca e Ordenação*).
+   - Ao terminar (ou digitar `SAIR`), o **Relatório Final** lista os conceitos vistos, os erros classificados por tipo e sugere qual conceito revisar.
+5. **Seguir a leitura guiada do código:**
+   - Consulte [`docs/GUIA_DE_LEITURA.md`](docs/GUIA_DE_LEITURA.md) para a ordem recomendada de leitura do arquivo mais simples ao mais avançado.
+
+---
+
