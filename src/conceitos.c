@@ -20,6 +20,16 @@ static const ConceitoAPC GLOSSARIO[] = {
         "#define MAX_FASES  50\n"
         "estado->pontos += PTS_ACERTO;",
         "include/tipos.h e src/jogo.c:jogo_jogar"
+    },
+    {
+        "Vetor (Array)",
+        "Um vetor armazena varios valores do mesmo tipo em posicoes seguidas.\n"
+        "Em fases.c, freq[26] conta quantas vezes cada letra (A..Z) aparece na\n"
+        "roda, usando (letra - 'A') como indice de 0 a 25.",
+        "int freq[26] = {0};\n"
+        "int idx = ch - 'A';\n"
+        "if (idx >= 0 && idx < 26) freq[idx]++;",
+        "src/fases.c:validar_com_frequencia"
     }
 };
 
