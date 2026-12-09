@@ -159,6 +159,14 @@ static void test_resposta_valida_verbosa(void) {
                   MOTIVO_VALIDACAO_LETRA_INSUFICIENTE);
     }
 
+    TEST("verbosa: caractere invalido retorna 0 e explica motivo") {
+        int ok = resposta_valida_verbosa("RAAUG", "RU9A", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 0);
+        ASSERT(strstr(explicacao, "Caractere '9' invalido") != NULL);
+        ASSERT_EQ(resposta_motivo_validacao("RAAUG", "RU9A"),
+                  MOTIVO_VALIDACAO_CARACT_INVALIDO);
+    }
+
 }
 
 /* ── main ───────────────────────────────────────────────────────────────── */
