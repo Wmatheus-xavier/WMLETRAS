@@ -71,7 +71,7 @@ ASAN_MAIN_GUI_OBJ := $(ASAN_DIR)/main_gui.o
 TARGET_GUI   := wmletras
 TARGET_CLI   := wmletras_cli
 
-.PHONY: all gui cli run run-cli banco debug asan test test_asan clean
+.PHONY: all gui cli run run-cli banco debug asan test test_asan pacote clean
 
 # =============================================================================
 # Targets principais
