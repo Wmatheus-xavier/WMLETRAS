@@ -125,6 +125,14 @@ static int validar_com_frequencia(const char      *letras,
     return 1;
 }
 
+/**
+ * @brief Versão silenciosa usada no carregamento de fases (sem gerar texto).
+ */
+static int resposta_valida(const char *letras, const char *palavra) {
+    return validar_com_frequencia(letras, palavra, NULL, 0, NULL);
+}
+
+
 int fases_carregar(const char *caminho, EstadoJogo *estado) {
     FILE *arq = fopen(caminho, "r");
     if (!arq) return 0;
