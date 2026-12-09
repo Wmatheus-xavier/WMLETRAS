@@ -298,3 +298,19 @@ const GrupoPedagogico *didatico_grupo_por_id(int id) {
     if (id < 0 || id >= NUM_GRUPOS_PEDAGOGICOS) return NULL;
     return &GRUPOS_PEDAGOGICOS[id];
 }
+
+const GrupoPedagogico *didatico_grupo_da_fase(int num_fase) {
+    if (num_fase <= 3)  return &GRUPOS_PEDAGOGICOS[0];
+    if (num_fase <= 6)  return &GRUPOS_PEDAGOGICOS[1];
+    if (num_fase <= 9)  return &GRUPOS_PEDAGOGICOS[2];
+    if (num_fase <= 12) return &GRUPOS_PEDAGOGICOS[3];
+    return &GRUPOS_PEDAGOGICOS[4];
+}
+
+void relatorio_iniciar(RelatorioPartida *rel) {
+    if (!rel) return;
+    memset(rel, 0, sizeof(*rel));
+}
+
+void relatorio_registrar_fase(RelatorioPartida *rel, int num_fase) {
+    if (!rel) return;
