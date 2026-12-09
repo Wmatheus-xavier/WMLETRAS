@@ -13,6 +13,7 @@
 #include "fases.h"
 #include "ranking.h"
 #include "dict.h"
+#include "didatico.h"
 
 #include <ncurses.h>
 #include <stdio.h>
