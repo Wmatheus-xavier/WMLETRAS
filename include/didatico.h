@@ -86,6 +86,20 @@ int didatico_fisher_yates(const char       *letras_originais,
 
 /* ── Alocação dinâmica + Insertion Sort: Ranking em memória (Etapa 4) ───── */
 
+/**
+ * @brief Ranking dinâmico em memória (cresce sob demanda com malloc/realloc).
+ *
+ * Diferente de ArquivoRanking (que usa vetor fixo de MAX_RANKING entradas),
+ * esta estrutura demonstra alocação dinâmica no heap e liberação com free().
+ */
+typedef struct {
+    EntradaRanking *dados;      /**< Vetor alocado dinamicamente no heap     */
+    int             qtd;        /**< Entradas atualmente armazenadas         */
+    int             capacidade; /**< Capacidade atual antes do realloc       */
+} RankingDinamico;
+
+/** @brief Inicializa o ranking dinâmico alocando @p capacidade_inicial vagas. */
+
 #ifdef __cplusplus
 }
 #endif
