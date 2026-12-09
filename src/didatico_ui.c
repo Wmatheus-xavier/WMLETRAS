@@ -326,3 +326,28 @@ static void imprimir_vetor_letras(int marg, const char *titulo, const char *v,
             attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
             printw(" %c ", v[k]);
             attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
+            printw(" ");
+        } else {
+            attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+            printw("[%c] ", v[k]);
+            attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+        }
+    }
+    printw("\n%*s%-10s", marg, "", "indices:");
+    for (int k = 0; v[k] != '\0'; k++) {
+        printw(" %d  ", k);
+    }
+    printw("\n");
+}
+
+static void demo_fisher_yates(int largura) {
+    int marg = (largura - 68) / 2;
+    if (marg < 2) marg = 2;
+
+    clear();
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s====================================================================\n", marg, "");
+    printw("%*s  PASSO A PASSO: EMBARALHAMENTO FISHER-YATES\n", marg, "");
+    printw("%*s====================================================================\n\n", marg, "");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
