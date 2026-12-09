@@ -73,6 +73,15 @@ static const ConceitoAPC GLOSSARIO[] = {
         "        estado->fases[i].acertos[0] = 0;\n"
         "}",
         "src/fases.c:fases_reiniciar_acertos"
+    },
+    {
+        "Funcao e Modularizacao",
+        "Dividir o programa em funcoes curtas e arquivos (.h e .c) separa\n"
+        "responsabilidades: fases.c cuida dos dados, ui.c da tela, jogo.c\n"
+        "das regras. Cada modulo pode ser entendido e testado isoladamente.",
+        "ResultadoTentativa avaliar_tentativa(\n"
+        "    Fase *fase, const char *tentativa, int usar_dicionario);",
+        "include/jogo.h e src/jogo.c:avaliar_tentativa"
     }
 };
 
