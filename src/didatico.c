@@ -41,7 +41,14 @@ int didatico_busca_binaria(const char *const  lista[],
         if (cmp == 0) {
             /* Achou exatamente no meio! */
             if (qtd_passos) *qtd_passos = total;
+            return meio;
+        }
+        if (cmp < 0) {
+            /* lista[meio] vem ANTES de alvo: descarta metade esquerda */
+            inicio = meio + 1;
+        } else {
+            /* lista[meio] vem DEPOIS de alvo: descarta metade direita */
+            fim = meio - 1;
+        }
     }
-    if (qtd_passos) *qtd_passos = total;
-    return -1;
-}
+
