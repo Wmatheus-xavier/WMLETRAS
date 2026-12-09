@@ -284,6 +284,45 @@ static void demo_busca_binaria(int largura) {
     }
 
     /* Resumo final */
-        if (!aguardar_enter(largura, "ENTER...")) return;
+    clear();
+    printw("\n\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    ui_centralizado(largura, "=== RESUMO DA BUSCA BINARIA ===\n\n");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    char resumo[120];
+    if (encontrado >= 0) {
+        attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+        snprintf(resumo, sizeof(resumo),
+                 "Palavra \"%s\" ENCONTRADA no indice %d em apenas %d passo(s)!\n",
+                 alvo, encontrado, qtd_passos);
+        ui_centralizado(largura, resumo);
+        attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+    } else {
+        attron(COLOR_PAIR(PAR_VERMELHO) | A_BOLD);
+        snprintf(resumo, sizeof(resumo),
+                 "Palavra \"%s\" NAO existe na lista (intervalo esvaziou em %d passo(s)).\n",
+                 alvo, qtd_passos);
+        ui_centralizado(largura, resumo);
+        attroff(COLOR_PAIR(PAR_VERMELHO) | A_BOLD);
     }
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    snprintf(resumo, sizeof(resumo),
+             "(Uma busca linear teria testado ate %d palavras.)\n", n);
+    ui_centralizado(largura, resumo);
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    aguardar_enter(largura, "Pressione ENTER para voltar...");
 }
+
+/* ── Passo a passo 2: Embaralhamento Fisher-Yates ───────────────────────── */
+
+static void imprimir_vetor_letras(int marg, const char *titulo, const char *v,
+                                  int destaque_a, int destaque_b) {
+    printw("%*s%-10s", marg, "", titulo);
+    for (int k = 0; v[k] != '\0'; k++) {
+        if (k == destaque_a || k == destaque_b) {
+            attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
+            printw(" %c ", v[k]);
+            attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
