@@ -137,6 +137,20 @@ static void test_reiniciar_acertos(void) {
     }
 }
 
+static void test_resposta_valida_verbosa(void) {
+    char explicacao[512];
+
+    TEST("verbosa: palavra valida retorna 1 e mostra decrementos") {
+        int ok = resposta_valida_verbosa("RAAUG", "AGUA", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 1);
+        ASSERT(strstr(explicacao, "Letras da roda:") != NULL);
+        ASSERT(strstr(explicacao, "A=2") != NULL);
+        ASSERT(strstr(explicacao, "freq[A]") != NULL);
+        ASSERT(strstr(explicacao, "VALIDA") != NULL);
+    }
+
+}
+
 /* ── main ───────────────────────────────────────────────────────────────── */
 
 int main(void) {
@@ -147,5 +161,6 @@ int main(void) {
     test_carregar_fases_converte_maiusculas();
     test_carregar_fases_limite_max();
     test_reiniciar_acertos();
+    test_resposta_valida_verbosa();
     return test_relatorio();
 }
