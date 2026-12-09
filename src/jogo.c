@@ -176,7 +176,6 @@ static void tick_hud(int segundos_restantes, void *dados) {
     refresh();
 }
 
-
 /* ── Impressão com quebra de linha para o modo "Como funciona" ──────────── */
 
 /**
@@ -222,7 +221,7 @@ static void exibir_explicacao_algoritmo(int largura, const char *texto) {
         p += len;
         if (*p == '\n') p++;
         while (*p == ' ') p++;
-
+    }
     attroff(COLOR_PAIR(PAR_NORMAL));
 }
 
@@ -255,7 +254,6 @@ static void exibir_banner_fase(int largura, int num_fase) {
     refresh();
     ui_pausar(largura);
 }
-
 
 static void exibir_relatorio_final(int largura, int pontos,
                                    const RelatorioPartida *rel,
@@ -320,6 +318,7 @@ static void exibir_relatorio_final(int largura, int pontos,
 
     refresh();
     ui_pausar(largura);
+}
 
 /* ── Avaliação de tentativa (pura: sem I/O, testável) ───────────────────── */
 
@@ -483,6 +482,7 @@ void jogo_jogar(EstadoJogo *estado,
 
             if (strcmp(tentativa, "SAIR") == 0) {
                 ranking_salvar(arq_rank, estado->nome_jogador, estado->pontos);
+                exibir_relatorio_final(largura, estado->pontos, &relatorio, 0);
                 return;
             }
 
@@ -577,18 +577,7 @@ proxima_fase:
         fase_idx++;
     } /* while (fase_idx < qtd_fases) */
 
-    /* Zerou o jogo */
-    clear();
-    printw("\n\n\n");
-    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
-    ui_centralizado(largura, "PARABENS! VOCE ZEROU O WMLETRAS!\n\n");
-    char msg_final[60];
-    snprintf(msg_final, sizeof(msg_final),
-             "Pontuacao final: %d pts\n", estado->pontos);
-    ui_centralizado(largura, msg_final);
-    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
-    refresh();
-
+    /* Zerou o jogo: salva ranking e exibe relatório pedagógico final */
     ranking_salvar(arq_rank, estado->nome_jogador, estado->pontos);
-    ui_pausar(largura);
+    exibir_relatorio_final(largura, estado->pontos, &relatorio, 1);
 }
