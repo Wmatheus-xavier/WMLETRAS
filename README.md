@@ -98,3 +98,14 @@ sudo apt-get install gcc g++ make libncurses-dev zlib1g-dev libx11-dev
 
 *(Sem X11 instalado, o `Makefile` compila automaticamente apenas a versão CLI.)*
 
+### Compilar e rodar
+
+```bash
+cd Sistema-Jogo-C
+make            # compila wmletras (GUI) e wmletras_cli (CLI didático)
+make run-cli    # executa a versão didática de terminal (C11 + ncurses)
+make run        # executa a interface gráfica X11 (C++17)
+```
+
+> Execute sempre a partir da raiz do projeto, pois os caminhos `data/entrada.txt` e `data/dicionario_ptbr.wmdb` são relativos.
+
