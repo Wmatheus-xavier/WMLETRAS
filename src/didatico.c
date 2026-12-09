@@ -347,3 +347,15 @@ const char *relatorio_conceito_sugerido(const RelatorioPartida *rel) {
         rel->erros_caract_invalido >= rel->erros_fora_dicionario) {
         return "String em C e validacao de caracteres (src/fases.c:validar_com_frequencia)";
     }
+    if (rel->erros_letra_insuficiente > 0 &&
+        rel->erros_letra_insuficiente >= rel->erros_fora_dicionario) {
+        return "Vetor de frequencia freq[26] (src/fases.c:validar_com_frequencia)";
+    }
+    if (rel->erros_fora_dicionario > 0) {
+        return "Busca Binaria no dicionario (src/didatico.c:didatico_busca_binaria)";
+    }
+    if (rel->erros_palavra_nao_alvo > 0) {
+        return "Matriz de strings respostas[][] (src/jogo.c:avaliar_tentativa)";
+    }
+    return "Alocacao Dinamica e Recursao (src/didatico.c) - parabens, partida sem erros!";
+}
