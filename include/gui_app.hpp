@@ -12,12 +12,18 @@
 #include "roda_letras.hpp"
 #include "tipos.h"
 
+extern "C" {
+#include "didatico.h"
+}
+
 namespace wmletras {
 
 enum class TelaGui {
     BoasVindas,
     MenuPrincipal,
     ConfigurarDesafio,
+    ConceitosAPC,
+    AlgoritmosPassoAPasso,
     Instrucoes,
     Ranking,
     Configuracoes,
@@ -98,10 +104,38 @@ private:
     int bonus_easter_egg_ = 0;
     bool easter_egg_ativado_ = false;
 
-    // Configuração de desafio
+    // Configuração de desafio e modo didático APC
     int config_tempo_desafio_ = 60;
     int config_tam_roda_ = 6;
     bool config_usar_dicionario_ = true;
+    bool modo_como_funciona_ = true;
+    std::string ultima_explicacao_freq_;
+    RelatorioPartida relatorio_apc_{};
+
+    // Estado da tela "Conceitos de APC"
+    int conceito_selecionado_ = 0;
+
+    // Estado da tela "Algoritmos Passo a Passo" (0=Busca, 1=Fisher, 2=Permutacoes, 3=Ponteiros)
+    int algo_aba_ = 0;
+    std::string algo_input_busca_ = "PIANO";
+    PassoBuscaBinaria busca_passos_[MAX_PASSOS_BUSCA]{};
+    int busca_qtd_passos_ = 0;
+    int busca_passo_atual_ = 0;
+    int busca_encontrado_ = -1;
+
+    std::string algo_input_fisher_ = "AMORES";
+    unsigned int fisher_semente_ = 42u;
+    char fisher_resultado_[MAX_LETRAS]{};
+    PassoFisherYates fisher_passos_[MAX_PASSOS_EMBARALHAR]{};
+    int fisher_qtd_passos_ = 0;
+    int fisher_passo_atual_ = 0;
+
+    std::string algo_input_perm_ = "SOL";
+    char perm_saida_[MAX_PERMUTACOES][MAX_LEN_PERMUTACAO + 1]{};
+    int perm_total_ = 0;
+
+    std::string algo_input_ptr_ = "WMLETRAS";
+    int ptr_passo_ = 0;
 
     // Fases e progresso
     std::vector<FaseGerada> campanha_;
@@ -142,6 +176,10 @@ private:
     void carregar_ranking_cache();
     void salvar_pontuacao_atual();
 
+    void recalcular_busca_binaria();
+    void recalcular_fisher_yates();
+    void recalcular_permutacoes();
+
     void iniciar_campanha();
     void iniciar_infinito();
     void iniciar_desafio();
@@ -166,10 +204,16 @@ private:
     void desenhar_botao(Canvas2D &canvas, int id, float x, float y, float w, float h,
                         const std::string &rotulo, uint32_t cor_destaque,
                         bool selecionado = false, bool primario = false);
+    void desenhar_multilinha(Canvas2D &canvas, const std::string &texto,
+                             float x, float y, float max_w, float tamanho_px,
+                             float line_h, uint32_t cor, bool negrito, bool mono,
+                             int max_linhas = 20);
 
     void renderizar_boas_vindas(Canvas2D &canvas);
     void renderizar_menu_principal(Canvas2D &canvas);
     void renderizar_config_desafio(Canvas2D &canvas);
+    void renderizar_conceitos_apc(Canvas2D &canvas);
+    void renderizar_algoritmos_passo(Canvas2D &canvas);
     void renderizar_instrucoes(Canvas2D &canvas);
     void renderizar_ranking(Canvas2D &canvas);
     void renderizar_configuracoes(Canvas2D &canvas);
