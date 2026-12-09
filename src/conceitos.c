@@ -150,6 +150,16 @@ static const ConceitoAPC GLOSSARIO[] = {
         "src/didatico.c:permutar_rec e didatico_gerar_permutacoes"
     },
     {
+        "Aritmetica de Ponteiros",
+        "Somar 1 a um ponteiro (p++) avanca para o proximo elemento do vetor\n"
+        "na memoria. Subtrair dois ponteiros do mesmo vetor (p - inicio)\n"
+        "calcula quantos elementos existem entre eles, sem precisar de indice i.",
+        "const char *p = texto;\n"
+        "while (*p != '\\0') { if (eh_vogal(*p)) vogais++; p++; }\n"
+        "int tamanho = (int)(p - texto);",
+        "src/didatico.c:didatico_contar_vogais_ponteiro"
+    },
+    {
         "Testes Automatizados",
         "Testes verificam automaticamente se cada funcao continua correta\n"
         "apos mudancas. O projeto usa macros ASSERT em tests/ e sanitizers\n"
