@@ -30,6 +30,19 @@ static void test_salvar_e_exibir(void) {
     }
 
     if (f) fclose(f);
+
+    ArquivoRanking r;
+    int carregou = ranking_carregar(ARQ_TESTE, &r);
+    TEST("ranking_salvar: ordena decrescente por pontos (bubble sort)") {
+        ASSERT_EQ(carregou, 1);
+        ASSERT_EQ(r.qtd, 3);
+        ASSERT_STR_EQ(r.entradas[0].nome, "Carol");
+        ASSERT_EQ(r.entradas[0].pontos, 700);
+        ASSERT_STR_EQ(r.entradas[1].nome, "Alice");
+        ASSERT_EQ(r.entradas[1].pontos, 500);
+        ASSERT_STR_EQ(r.entradas[2].nome, "Bob");
+        ASSERT_EQ(r.entradas[2].pontos, 300);
+    }
 }
 
 static void test_nao_salva_pontuacao_zero(void) {

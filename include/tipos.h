@@ -55,6 +55,9 @@ typedef struct {
     int  modo_desafio;                 /**< 1 = modo desafio ativo, 0 = normal */
     int  tempo_por_fase;               /**< Segundos disponíveis por fase    */
     int  usar_dicionario;              /**< 1 = valida palavra no dicionário  */
+
+    /* ── Modo didático ─────────────────────────────────────────────────── */
+    int  modo_verbose;                 /**< 1 = mostra explicação do algoritmo */
 } EstadoJogo;
 
 /* ── Entrada no ranking ─────────────────────────────────────────────────── */

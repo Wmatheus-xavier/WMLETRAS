@@ -14,6 +14,7 @@
 #include "ui.h"
 #include "jogo.h"
 #include "ranking.h"
+#include "didatico_ui.h"
 #include "tipos.h"
 
 #include <ncurses.h>
@@ -52,6 +53,48 @@ static void tela_easter_egg(EstadoJogo *estado) {
 
     estado->bonus_easter_egg += EASTER_EGG_BONUS;
     ui_pausar(estado->largura_tela);
+}
+
+/* ── Tela de configuração do modo didático (verbose) ────────────────────── */
+
+static void tela_modo_didatico(EstadoJogo *estado) {
+    int largura = estado->largura_tela;
+    int marg    = (largura - 37) / 2;
+    if (marg < 0) marg = 0;
+
+    while (1) {
+        clear();
+        attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+        printw("%*s%s\n", marg, "", "+-----------------------------------+");
+        printw("%*s%s\n", marg, "", "|        MODO DIDATICO              |");
+        printw("%*s%s\n", marg, "", "+-----------------------------------+");
+        printw("%*s%s\n", marg, "", "|                                   |");
+
+        {
+            char linha[64];
+            snprintf(linha, sizeof(linha), "| Explicar algoritmo: %-14s|",
+                     estado->modo_verbose ? "ATIVO" : "inativo");
+            printw("%*s%s\n", marg, "", linha);
+        }
+        printw("%*s%s\n", marg, "", "|                                   |");
+        printw("%*s%s\n", marg, "", "| 1 - Ligar/desligar explicacao     |");
+        printw("%*s%s\n", marg, "", "| 0 - Voltar                        |");
+        printw("%*s%s\n", marg, "", "+-----------------------------------+");
+        attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+        attron(COLOR_PAIR(PAR_NORMAL));
+        ui_centralizado(largura, "Escolha: ");
+        attroff(COLOR_PAIR(PAR_NORMAL));
+        refresh();
+
+        int ch = getch();
+
+        if (ch == '1') {
+            estado->modo_verbose = !estado->modo_verbose;
+        } else if (ch == '0' || ch == 'q' || ch == 'Q') {
+            return;
+        }
+    }
 }
 
 /* ── Tela de configuração do modo desafio ──────────────────────────────── */
@@ -140,8 +183,9 @@ static void tela_configuracoes(EstadoJogo *estado) {
         printw("%*s%s\n", marg, "", "+-----------------------------------+");
         printw("%*s%s\n", marg, "", "|        CONFIGURACOES              |");
         printw("%*s%s\n", marg, "", "+-----------------------------------+");
-        printw("%*s%s\n", marg, "", "|  1. Zerar ranking                 |");
-        printw("%*s%s\n", marg, "", "|  2. Voltar ao menu                |");
+        printw("%*s%s\n", marg, "", "|  1. Modo 'Como funciona'          |");
+        printw("%*s%s\n", marg, "", "|  2. Zerar ranking                 |");
+        printw("%*s%s\n", marg, "", "|  3. Voltar ao menu                |");
         printw("%*s%s\n", marg, "", "+-----------------------------------+");
         attroff(A_BOLD);
         attron(COLOR_PAIR(PAR_NORMAL));
@@ -160,6 +204,11 @@ static void tela_configuracoes(EstadoJogo *estado) {
         }
 
         if (buf[0] == '1') {
+            tela_modo_didatico(estado);
+            continue;
+        }
+
+        if (buf[0] == '2') {
             static const ItemMenu conf[] = {
                 { "SIM, apagar tudo" },
                 { "NAO, cancelar"    },
@@ -184,7 +233,7 @@ static void tela_configuracoes(EstadoJogo *estado) {
             return;
         }
 
-        if (buf[0] == '2' || buf[0] == '\0') return;
+        if (buf[0] == '3' || buf[0] == '\0') return;
     }
 }
 
@@ -206,6 +255,8 @@ static void loop_principal(EstadoJogo *estado) {
         { "Jogar (modo normal)"    },
         { "Jogar (modo desafio)"   },
         { "Configurar desafio"     },
+        { "Conceitos de APC"       },
+        { "Algoritmos passo a passo" },
         { "Instrucoes"             },
         { "Ranking"                },
         { "Configuracoes"          },
@@ -214,7 +265,7 @@ static void loop_principal(EstadoJogo *estado) {
 
     int sair = 0;
     while (!sair) {
-        int op = ui_menu("WMLETRAS", itens_menu, 7, 6, estado->largura_tela);
+        int op = ui_menu("WMLETRAS", itens_menu, 9, 8, estado->largura_tela);
         switch (op) {
             case 0:
                 /* Modo normal: garante que modo_desafio=0 para esta partida */
@@ -232,16 +283,22 @@ static void loop_principal(EstadoJogo *estado) {
                 tela_modo_desafio(estado);
                 break;
             case 3:
-                ui_instrucoes(estado->largura_tela);
+                didatico_ui_glossario(estado->largura_tela);
                 break;
             case 4:
+                didatico_ui_algoritmos(estado->largura_tela);
+                break;
+            case 5:
+                ui_instrucoes(estado->largura_tela);
+                break;
+            case 6:
                 ranking_exibir(ARQ_RANKING, estado->largura_tela);
                 ui_pausar(estado->largura_tela);
                 break;
-            case 5:
+            case 7:
                 tela_configuracoes(estado);
                 break;
-            case 6:
+            case 8:
                 sair = confirmar_saida(estado->largura_tela);
                 break;
             default:

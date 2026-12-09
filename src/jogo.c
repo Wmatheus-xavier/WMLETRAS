@@ -13,6 +13,7 @@
 #include "fases.h"
 #include "ranking.h"
 #include "dict.h"
+#include "didatico.h"
 
 #include <ncurses.h>
 #include <stdio.h>
@@ -95,8 +96,10 @@ static void exibir_fase(const EstadoJogo *estado, int fase_idx,
 
     /* ── Título ──────────────────────────────────────────────────────── */
     printw("\n");
-    char titulo[60];
-    snprintf(titulo, sizeof(titulo), "--- FASE %d ---", fase_idx + 1);
+    char titulo[96];
+    const GrupoPedagogico *grupo = didatico_grupo_da_fase(fase_idx + 1);
+    snprintf(titulo, sizeof(titulo), "--- FASE %d | APC: %s ---",
+             fase_idx + 1, grupo ? grupo->conceito : "");
     attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
     ui_centralizado(largura, titulo);
     printw("\n\n");
@@ -137,6 +140,11 @@ static void exibir_fase(const EstadoJogo *estado, int fase_idx,
         ui_centralizado(largura, "[Dicionario ativo: apenas palavras reais sao aceitas]\n");
         attroff(COLOR_PAIR(PAR_AMARELO));
     }
+    if (estado->modo_verbose) {
+        attron(COLOR_PAIR(PAR_CIANO));
+        ui_centralizado(largura, "[Modo 'Como funciona' ATIVO: explicando freq[26] em tempo real]\n");
+        attroff(COLOR_PAIR(PAR_CIANO));
+    }
 
     refresh();
 }
@@ -166,6 +174,150 @@ static void tick_hud(int segundos_restantes, void *dados) {
     /* Restaura posição do cursor */
     move(row_atual, col_atual);
     refresh();
+}
+
+/* ── Impressão com quebra de linha para o modo "Como funciona" ──────────── */
+
+/**
+ * @brief Exibe um texto longo dividido em linhas que cabem no terminal.
+ *
+ * Quebra respeitando '\n' explícito e largura máxima de 72 colunas
+ * para manter a leitura limpa em qualquer terminal ncurses.
+ */
+static void exibir_explicacao_algoritmo(int largura, const char *texto) {
+    int max_col = largura - 6;
+    if (max_col > 72) max_col = 72;
+    if (max_col < 30) max_col = 30;
+
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    ui_centralizado(largura, "=== COMO FUNCIONA (vetor freq[26]) ===\n");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    const char *p = texto;
+    while (*p != '\0') {
+        char linha[96];
+        int len = 0;
+
+        /* Copia até encontrar '\n', fim da string ou atingir max_col */
+        while (p[len] != '\0' && p[len] != '\n' && len < max_col) {
+            len++;
+        }
+
+        /* Se quebrou no meio de uma palavra, recua até o último espaço */
+        if (p[len] != '\0' && p[len] != '\n') {
+            int recuo = len;
+            while (recuo > 0 && p[recuo - 1] != ' ') recuo--;
+            if (recuo > 0) len = recuo;
+        }
+
+        if (len >= (int)sizeof(linha)) len = (int)sizeof(linha) - 1;
+        memcpy(linha, p, (size_t)len);
+        linha[len] = '\0';
+        ui_centralizado(largura, linha);
+        printw("\n");
+
+        p += len;
+        if (*p == '\n') p++;
+        while (*p == ' ') p++;
+    }
+    attroff(COLOR_PAIR(PAR_NORMAL));
+}
+
+/* ── Banner pedagógico de início de fase e relatório final (Etapa 5) ────── */
+
+static void exibir_banner_fase(int largura, int num_fase) {
+    const GrupoPedagogico *g = didatico_grupo_da_fase(num_fase);
+    if (!g) return;
+
+    clear();
+    printw("\n\n\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    char cab[96];
+    snprintf(cab, sizeof(cab), "=== FASE %d (%s) ===", num_fase, g->faixa);
+    ui_centralizado(largura, cab);
+    printw("\n\n");
+
+    char tema[96];
+    snprintf(tema, sizeof(tema), "Conceito de APC em destaque: %s", g->conceito);
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    ui_centralizado(largura, tema);
+    printw("\n\n");
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_NORMAL));
+    ui_centralizado(largura, g->mensagem);
+    printw("\n");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    refresh();
+    ui_pausar(largura);
+}
+
+static void exibir_relatorio_final(int largura, int pontos,
+                                   const RelatorioPartida *rel,
+                                   int zerou) {
+    int marg = (largura - 68) / 2;
+    if (marg < 2) marg = 2;
+
+    clear();
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s====================================================================\n", marg, "");
+    if (zerou) {
+        printw("%*s  PARABENS! VOCE ZEROU O WMLETRAS! - RELATORIO DE APC\n", marg, "");
+    } else {
+        printw("%*s  RELATORIO FINAL DA PARTIDA - CONCEITOS DE APC\n", marg, "");
+    }
+    printw("%*s====================================================================\n\n", marg, "");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+    printw("%*sPontuacao final: %d pts  |  Acertos: %d\n\n", marg, "", pontos, rel->acertos);
+    attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+
+    /* Conceitos vistos na partida */
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    printw("%*s[CONCEITOS VISTOS NESTA PARTIDA]\n", marg, "");
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    attron(COLOR_PAIR(PAR_NORMAL));
+    int algum = 0;
+    for (int i = 0; i < NUM_GRUPOS_PEDAGOGICOS; i++) {
+        if (rel->grupos_vistos[i]) {
+            const GrupoPedagogico *g = didatico_grupo_por_id(i);
+            if (g) {
+                printw("%*s  - %s: %s\n", marg, "", g->faixa, g->conceito);
+                algum = 1;
+            }
+        }
+    }
+    if (!algum) {
+        printw("%*s  - Nenhum grupo concluido.\n", marg, "");
+    }
+    printw("\n");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    /* Erros por tipo */
+    attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    printw("%*s[ERROS POR TIPO]\n", marg, "");
+    attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+    attron(COLOR_PAIR(PAR_NORMAL));
+    printw("%*s  - Letra insuficiente na roda : %d\n", marg, "", rel->erros_letra_insuficiente);
+    printw("%*s  - Caractere invalido (A-Z)   : %d\n", marg, "", rel->erros_caract_invalido);
+    printw("%*s  - Fora do dicionario         : %d\n", marg, "", rel->erros_fora_dicionario);
+    printw("%*s  - Palavra valida fora da fase: %d\n\n", marg, "", rel->erros_palavra_nao_alvo);
+    attroff(COLOR_PAIR(PAR_NORMAL));
+
+    /* Conceito sugerido para revisar */
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s[CONCEITO SUGERIDO PARA REVISAR]\n", marg, "");
+    attroff(A_BOLD);
+    printw("%*s  %s\n", marg, "", relatorio_conceito_sugerido(rel));
+    attroff(COLOR_PAIR(PAR_CIANO));
+
+    refresh();
+    ui_pausar(largura);
 }
 
 /* ── Avaliação de tentativa (pura: sem I/O, testável) ───────────────────── */
@@ -224,9 +376,16 @@ void jogo_jogar(EstadoJogo *estado,
     char tentativa[MAX_PALAVRA];
     int  fase_idx = 0;
 
+    RelatorioPartida relatorio;
+    relatorio_iniciar(&relatorio);
+
     while (fase_idx < estado->qtd_fases) {
         Fase *fase     = &estado->fases[fase_idx];
         int   restantes = fase->total;
+
+        /* Registra o conceito da fase e exibe a dica pedagógica inicial */
+        relatorio_registrar_fase(&relatorio, fase_idx + 1);
+        exibir_banner_fase(largura, fase_idx + 1);
 
         /* Tempo inicial para a fase (modo desafio) */
         time_t fase_inicio = time(NULL);
@@ -323,12 +482,29 @@ void jogo_jogar(EstadoJogo *estado,
 
             if (strcmp(tentativa, "SAIR") == 0) {
                 ranking_salvar(arq_rank, estado->nome_jogador, estado->pontos);
+                exibir_relatorio_final(largura, estado->pontos, &relatorio, 0);
                 return;
             }
 
             /* ── Avalia tentativa (resposta → dicionário → erro) ─────── */
             ResultadoTentativa res_tent =
                 avaliar_tentativa(fase, tentativa, estado->usar_dicionario);
+
+            if (res_tent == TENT_ACERTO) {
+                relatorio.acertos++;
+            } else {
+                relatorio_registrar_erro(&relatorio, fase->letras, tentativa,
+                                         res_tent == TENT_DICT);
+            }
+
+            /* Modo "Como funciona": mostra o passo a passo do vetor freq[26]
+             * antes da mensagem final, sem pausar duas vezes seguidas. */
+            if (estado->modo_verbose) {
+                char explicacao[512];
+                resposta_valida_verbosa(fase->letras, tentativa,
+                                        explicacao, sizeof(explicacao));
+                exibir_explicacao_algoritmo(largura, explicacao);
+            }
 
             if (res_tent == TENT_ACERTO) restantes--;
 
@@ -401,18 +577,7 @@ proxima_fase:
         fase_idx++;
     } /* while (fase_idx < qtd_fases) */
 
-    /* Zerou o jogo */
-    clear();
-    printw("\n\n\n");
-    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
-    ui_centralizado(largura, "PARABENS! VOCE ZEROU O WMLETRAS!\n\n");
-    char msg_final[60];
-    snprintf(msg_final, sizeof(msg_final),
-             "Pontuacao final: %d pts\n", estado->pontos);
-    ui_centralizado(largura, msg_final);
-    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
-    refresh();
-
+    /* Zerou o jogo: salva ranking e exibe relatório pedagógico final */
     ranking_salvar(arq_rank, estado->nome_jogador, estado->pontos);
-    ui_pausar(largura);
+    exibir_relatorio_final(largura, estado->pontos, &relatorio, 1);
 }

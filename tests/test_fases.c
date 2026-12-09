@@ -137,6 +137,58 @@ static void test_reiniciar_acertos(void) {
     }
 }
 
+static void test_resposta_valida_verbosa(void) {
+    char explicacao[512];
+
+    TEST("verbosa: palavra valida retorna 1 e mostra decrementos") {
+        int ok = resposta_valida_verbosa("RAAUG", "AGUA", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 1);
+        ASSERT(strstr(explicacao, "Letras da roda:") != NULL);
+        ASSERT(strstr(explicacao, "A=2") != NULL);
+        ASSERT(strstr(explicacao, "freq[A]") != NULL);
+        ASSERT(strstr(explicacao, "VALIDA") != NULL);
+    }
+
+    TEST("verbosa: letra insuficiente retorna 0 e indica freq -1") {
+        int ok = resposta_valida_verbosa("ACSR", "CASA", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 0);
+        ASSERT(strstr(explicacao, "Voce usou 'A' 2 vezes") != NULL);
+        ASSERT(strstr(explicacao, "ficou -1") != NULL);
+        ASSERT(strstr(explicacao, "rejeitada") != NULL);
+        ASSERT_EQ(resposta_motivo_validacao("ACSR", "CASA"),
+                  MOTIVO_VALIDACAO_LETRA_INSUFICIENTE);
+    }
+
+    TEST("verbosa: caractere invalido retorna 0 e explica motivo") {
+        int ok = resposta_valida_verbosa("RAAUG", "RU9A", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 0);
+        ASSERT(strstr(explicacao, "Caractere '9' invalido") != NULL);
+        ASSERT_EQ(resposta_motivo_validacao("RAAUG", "RU9A"),
+                  MOTIVO_VALIDACAO_CARACT_INVALIDO);
+    }
+
+    TEST("verbosa: aceita minusculas sem erro") {
+        int ok = resposta_valida_verbosa("raaug", "agua", explicacao, sizeof(explicacao));
+        ASSERT_EQ(ok, 1);
+        ASSERT_EQ(resposta_motivo_validacao("raaug", "agua"), MOTIVO_VALIDACAO_OK);
+    }
+
+    TEST("verbosa: nao estoura buffer pequeno com palavra longa") {
+        char pequeno[32];
+        const char *muitas_letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const char *palavra_longa = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        int ok = resposta_valida_verbosa(muitas_letras, palavra_longa,
+                                         pequeno, sizeof(pequeno));
+        ASSERT_EQ(ok, 1);
+        ASSERT(strlen(pequeno) < sizeof(pequeno));
+    }
+
+    TEST("verbosa: funciona com buffer NULL") {
+        int ok = resposta_valida_verbosa("RAAUG", "RUGA", NULL, 0);
+        ASSERT_EQ(ok, 1);
+    }
+}
+
 /* ── main ───────────────────────────────────────────────────────────────── */
 
 int main(void) {
@@ -147,5 +199,6 @@ int main(void) {
     test_carregar_fases_converte_maiusculas();
     test_carregar_fases_limite_max();
     test_reiniciar_acertos();
+    test_resposta_valida_verbosa();
     return test_relatorio();
 }

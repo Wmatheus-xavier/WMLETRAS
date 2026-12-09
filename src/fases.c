@@ -4,31 +4,149 @@
  */
 #include "fases.h"
 
+#include <ctype.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-#include <ctype.h>
+
+/* ── Helper seguro para montar texto sem estourar o buffer ──────────────── */
 
 /**
- * @brief Verifica se @p palavra pode ser formada pelas letras de @p letras.
+ * @brief Concatena texto formatado ao final de @p buf respeitando @p tam.
  *
- * Conta a frequência de cada letra em @p letras e verifica se @p palavra
- * não usa nenhuma letra mais vezes do que ela aparece em @p letras.
- *
- * @return 1 se válida, 0 caso contrário.
+ * Por que existe? Porque snprintf retorna quantos bytes *gostaria* de escrever,
+ * mesmo quando trunca. Se somássemos o retorno diretamente a *pos sem checar,
+ * (tam - *pos) sofreria underflow e causaria escrita fora do buffer.
  */
-static int resposta_valida(const char *letras, const char *palavra) {
-    int freq[26] = {0};
-    for (int i = 0; letras[i]; i++) {
-        int idx = letras[i] - 'A';
+static void anexar_fmt(char *buf, size_t tam, size_t *pos, const char *fmt, ...) {
+    if (!buf || tam == 0 || *pos >= tam - 1) return;
+
+    va_list args;
+    va_start(args, fmt);
+    int escrito = vsnprintf(buf + *pos, tam - *pos, fmt, args);
+    va_end(args);
+
+    if (escrito < 0) return;
+
+    /* Avança *pos sem nunca ultrapassar o último byte antes do '\0' */
+    if ((size_t)escrito >= tam - *pos) {
+        *pos = tam - 1;
+    } else {
+        *pos += (size_t)escrito;
+    }
+}
+
+/* ── Núcleo único da validação por vetor de frequência freq[26] ─────────── */
+
+/**
+ * @brief Núcleo único que valida @p palavra usando as letras de @p letras.
+ *
+ * Usa o vetor freq[26] (índice 0='A' .. 25='Z') para contar quantas vezes cada
+ * letra aparece na roda e decrementa conforme percorre @p palavra.
+ *
+ * Quando @p explicacao != NULL, registra cada etapa em texto legível (ASCII).
+ * Quando @p motivo_out != NULL, grava o motivo exato do resultado.
+ *
+ * @return 1 se todas as letras de @p palavra existem na roda, 0 caso contrário.
+ */
+static int validar_com_frequencia(const char      *letras,
+                                  const char      *palavra,
+                                  char            *explicacao,
+                                  size_t           tam_explicacao,
+                                  MotivoValidacao *motivo_out) {
+    int freq[26]   = {0};
+    int usadas[26] = {0};
+    size_t pos     = 0;
+    int detalhar   = (explicacao != NULL && tam_explicacao > 0);
+
+    if (detalhar) explicacao[0] = '\0';
+
+    /* 1. Conta a frequência de cada letra disponível na roda */
+    for (int i = 0; letras[i] != '\0'; i++) {
+        int ch  = toupper((unsigned char)letras[i]);
+        int idx = ch - 'A';
         if (idx >= 0 && idx < 26) freq[idx]++;
     }
-    for (int i = 0; palavra[i]; i++) {
-        int idx = palavra[i] - 'A';
-        if (idx < 0 || idx >= 26) return 0; /* char inválido */
-        if (--freq[idx] < 0)      return 0; /* letra insuficiente */
+
+    if (detalhar) {
+        anexar_fmt(explicacao, tam_explicacao, &pos, "Letras da roda:");
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] > 0) {
+                anexar_fmt(explicacao, tam_explicacao, &pos,
+                           " %c=%d", 'A' + i, freq[i]);
+            }
+        }
+        anexar_fmt(explicacao, tam_explicacao, &pos, "\n");
     }
+
+    /* 2. Percorre cada letra da palavra e decrementa freq[idx] */
+    for (int i = 0; palavra[i] != '\0'; i++) {
+        int ch  = toupper((unsigned char)palavra[i]);
+        int idx = ch - 'A';
+
+        if (idx < 0 || idx >= 26) {
+            if (detalhar) {
+                anexar_fmt(explicacao, tam_explicacao, &pos,
+                           "Caractere '%c' invalido (fora de A-Z) -> rejeitada",
+                           palavra[i]);
+            }
+            if (motivo_out) *motivo_out = MOTIVO_VALIDACAO_CARACT_INVALIDO;
+            return 0;
+        }
+
+        int antes = freq[idx];
+        freq[idx]--;
+        usadas[idx]++;
+
+        if (freq[idx] < 0) {
+            if (detalhar) {
+                anexar_fmt(explicacao, tam_explicacao, &pos,
+                           "Voce usou '%c' %d %s -> freq['%c'] ficou %d -> rejeitada",
+                           ch, usadas[idx],
+                           (usadas[idx] == 1) ? "vez" : "vezes",
+                           ch, freq[idx]);
+            }
+            if (motivo_out) *motivo_out = MOTIVO_VALIDACAO_LETRA_INSUFICIENTE;
+            return 0;
+        }
+
+        if (detalhar) {
+            if (i > 0) anexar_fmt(explicacao, tam_explicacao, &pos, " | ");
+            anexar_fmt(explicacao, tam_explicacao, &pos,
+                       "'%c': freq[%c] %d->%d", ch, ch, antes, freq[idx]);
+        }
+    }
+
+    if (detalhar) {
+        anexar_fmt(explicacao, tam_explicacao, &pos,
+                   "\nResultado da roda: VALIDA (todas as letras disponiveis)");
+    }
+    if (motivo_out) *motivo_out = MOTIVO_VALIDACAO_OK;
     return 1;
 }
+
+/**
+ * @brief Versão silenciosa usada no carregamento de fases (sem gerar texto).
+ */
+static int resposta_valida(const char *letras, const char *palavra) {
+    return validar_com_frequencia(letras, palavra, NULL, 0, NULL);
+}
+
+int resposta_valida_verbosa(const char *letras,
+                            const char *palavra,
+                            char       *explicacao,
+                            size_t      tam_explicacao) {
+    return validar_com_frequencia(letras, palavra, explicacao, tam_explicacao, NULL);
+}
+
+MotivoValidacao resposta_motivo_validacao(const char *letras,
+                                          const char *palavra) {
+    MotivoValidacao motivo = MOTIVO_VALIDACAO_OK;
+    validar_com_frequencia(letras, palavra, NULL, 0, &motivo);
+    return motivo;
+}
+
+/* ── Carregamento das fases do arquivo entrada.txt ──────────────────────── */
 
 int fases_carregar(const char *caminho, EstadoJogo *estado) {
     FILE *arq = fopen(caminho, "r");

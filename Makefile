@@ -36,7 +36,10 @@ ASAN_DIR    := build/asan
 CLI_C_SRCS   := $(SRC_DIR)/ui.c \
                 $(SRC_DIR)/fases.c \
                 $(SRC_DIR)/ranking.c \
-                $(SRC_DIR)/jogo.c
+                $(SRC_DIR)/jogo.c \
+                $(SRC_DIR)/conceitos.c \
+                $(SRC_DIR)/didatico.c \
+                $(SRC_DIR)/didatico_ui.c
 MAIN_CLI_SRC := $(SRC_DIR)/main.c
 
 CORE_C_SRCS  := $(SRC_DIR)/fases.c \
@@ -68,7 +71,7 @@ ASAN_MAIN_GUI_OBJ := $(ASAN_DIR)/main_gui.o
 TARGET_GUI   := wmletras
 TARGET_CLI   := wmletras_cli
 
-.PHONY: all gui cli run run-cli banco debug asan test test_asan clean
+.PHONY: all gui cli run run-cli banco debug asan test test_asan pacote clean
 
 # =============================================================================
 # Targets principais
@@ -159,6 +162,7 @@ $(OBJ_DIR) $(ASAN_DIR):
 TEST_BINS := build/test_dict \
              build/test_fases \
              build/test_ranking \
+             build/test_didatico \
              build/test_roda_letras \
              build/test_dicionario_novo \
              build/test_gerador_fases
@@ -175,6 +179,9 @@ build/test_fases: $(TEST_DIR)/test_fases.c $(OBJ_DIR)/fases.o | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
 
 build/test_ranking: $(TEST_DIR)/test_ranking.c $(OBJ_DIR)/ranking.o | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
+
+build/test_didatico: $(TEST_DIR)/test_didatico.c $(OBJ_DIR)/conceitos.o $(OBJ_DIR)/didatico.o $(OBJ_DIR)/fases.o | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -I$(TEST_DIR) $^ -o $@
 
 build/test_roda_letras: $(TEST_DIR)/test_roda_letras.cpp $(OBJ_DIR)/roda_letras.o | $(OBJ_DIR)
@@ -209,6 +216,7 @@ test: $(TEST_BINS)
 ASAN_TEST_BINS := $(ASAN_DIR)/test_dict \
                   $(ASAN_DIR)/test_fases \
                   $(ASAN_DIR)/test_ranking \
+                  $(ASAN_DIR)/test_didatico \
                   $(ASAN_DIR)/test_roda_letras \
                   $(ASAN_DIR)/test_dicionario_novo \
                   $(ASAN_DIR)/test_gerador_fases
@@ -225,6 +233,9 @@ $(ASAN_DIR)/test_fases: $(TEST_DIR)/test_fases.c $(ASAN_DIR)/fases.o | $(ASAN_DI
 	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
 
 $(ASAN_DIR)/test_ranking: $(TEST_DIR)/test_ranking.c $(ASAN_DIR)/ranking.o | $(ASAN_DIR)
+	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
+
+$(ASAN_DIR)/test_didatico: $(TEST_DIR)/test_didatico.c $(ASAN_DIR)/conceitos.o $(ASAN_DIR)/didatico.o $(ASAN_DIR)/fases.o | $(ASAN_DIR)
 	$(CC) $(CFLAGS) $(SANFLAGS) -I$(TEST_DIR) $^ -o $@
 
 $(ASAN_DIR)/test_roda_letras: $(TEST_DIR)/test_roda_letras.cpp $(ASAN_DIR)/roda_letras.o | $(ASAN_DIR)
@@ -257,9 +268,18 @@ test_asan: $(ASAN_TEST_BINS)
 	fi
 
 # =============================================================================
-# Limpeza
+# Empacotamento do entregável limpo e limpeza
 # =============================================================================
 
+PACOTE := wmletras_entregavel.tar.gz
+
+pacote:
+	rm -f $(PACOTE)
+	tar -czf $(PACOTE) \
+	    --exclude='*.o' --exclude='*.out' --exclude='__pycache__' \
+	    src include tests data tools docs Makefile README.md LICENSE
+	@echo "[ok] Entregavel limpo gerado em $(PACOTE)."
+
 clean:
-	rm -rf build/ $(TARGET_GUI) $(TARGET_CLI) $(TARGET_GUI)_debug $(TARGET_GUI)_asan $(TARGET_CLI)_asan
+	rm -rf build/ $(TARGET_GUI) $(TARGET_CLI) $(TARGET_GUI)_debug $(TARGET_GUI)_asan $(TARGET_CLI)_asan $(PACOTE)
 	@echo "[ok] Limpeza concluida."

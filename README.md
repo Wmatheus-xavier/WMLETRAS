@@ -1,6 +1,6 @@
-# WMLETRAS 🟩
+# WMLETRAS — Jogo Didático de Anagramas para APC
 
-> Jogo de anagramas com **interface gráfica C++17 (X11/XWayland + Cairo/Software AA)** e **modo terminal ncurses (C11)**, estilo Matrix/hacker, alimentado por um **banco lexical PT-BR de 2,61+ milhões de palavras** e **roda circular interativa**.
+> Jogo de anagramas com roda de letras projetado como **ferramenta didática para a disciplina de Algoritmos e Programação de Computadores (APC)** — ensina C11, estruturas de dados e algoritmos clássicos enquanto se joga.
 
 **Autor:** Washington Matheus Almeida Xavier — matrícula 252024622  
 **Disciplina:** Algoritmos e Programação de Computadores (APC)  
@@ -8,242 +8,157 @@
 
 ---
 
-## Como jogar
+## Objetivos de aprendizagem
 
-Cada fase apresenta um conjunto de letras embaralhadas em círculo. Forme palavras válidas em português usando **apenas** as letras disponíveis e encontre todas as palavras-alvo para avançar.
+Ao jogar e explorar o código do **WMLETRAS**, o estudante pratica e visualiza em funcionamento:
 
-### Modos de Jogo
+- **Fundamentos de C11:** variáveis, constantes (`#define`), condicionais, laços (`for`/`while`), vetores, matrizes e strings terminadas em `'\0'`.
+- **Estruturação e memória:** `struct`, passagem por ponteiro (`EstadoJogo *`), aritmética de ponteiros (`p++`, `p - inicio`) e alocação dinâmica no *heap* (`malloc`, `realloc`, `free`).
+- **Modularização e persistência:** separação entre cabeçalhos (`.h`) e implementação (`.c`), leitura de arquivos texto (`fopen`/`fscanf`) e escrita binária portátil (`fread`/`fwrite`).
+- **Algoritmos clássicos:** vetor de frequência (`freq[26]`), busca binária (`O(log n)`), embaralhamento de Fisher-Yates (`O(n)`), ordenação (*Bubble Sort* e *Insertion Sort*) e recursão com *backtracking* (permutações).
+- **Engenharia básica:** testes unitários automatizados e detecção de erros de memória com `AddressSanitizer` e `UBSan`.
 
-1. **Campanha (Banco PT-BR):** 15 fases geradas proceduralmente a partir do banco lexical, com progressão gradual de dificuldade (*Fácil → Média → Difícil → Desafio*).
-2. **Modo Infinito:** geração contínua de novas rodas e desafios sem repetir sementes.
-3. **Modo Desafio:** cronômetro regressivo por fase (30 / 45 / 60 / 90 s) com bônus proporcional à velocidade de acerto.
-4. **Fases Clássicas:** as 15 fases editáveis de [`data/entrada.txt`](data/entrada.txt).
+---
 
-### Roda Circular de Letras 🎯
+## Público-alvo
 
-- As letras disponíveis são dispostas em círculo e embaralhadas com Fisher-Yates (com animação angular suave).
-- **Arrasto contínuo com o mouse:** clique em uma letra e arraste pelos nós para traçar o caminho da palavra; voltar para o **penúltimo nó** desfaz o último passo (*backtrack*).
-- **Letras repetidas:** nós distintos com a mesma letra podem ser usados na mesma palavra.
-- **Prévia ao vivo:** exibe a palavra sendo montada com indicação visual de prefixo válido ou palavra existente no dicionário PT-BR.
-- **Palavras Bônus:** palavras reais em português formáveis com as letras da roda que não fazem parte da lista-alvo concedem **+25 pts** extras na GUI.
+- **Estudantes iniciantes de APC / Introdução à Programação em C** que querem ver como conceitos de aula aparecem em um projeto real completo.
+- **Professores e monitores** que desejam demonstrar algoritmos em tempo real no terminal (vetor de frequência, busca binária, Fisher-Yates, recursão e ponteiros) e propor leituras guiadas de código.
 
-### Controles
+---
 
-#### Interface Gráfica (`wmletras`)
+## Por que o projeto mistura C e C++? (Qual é a versão didática?)
 
-| Ação / Tecla               | Efeito                                                  |
-|----------------------------|---------------------------------------------------------|
-| Arrastar com botão esquerdo| Traçar o caminho da palavra na roda e soltar para enviar|
-| Voltar ao penúltimo nó     | Desfazer a última letra do caminho (*backtrack*)        |
-| `A`–`Z`                    | Selecionar letra correspondente na roda                 |
-| `Backspace`                | Remover a última letra do caminho                       |
-| `Enter`                    | Confirmar palavra                                       |
-| `Espaço`                   | Embaralhar letras na roda                               |
-| `Esc`                      | Limpar caminho atual                                    |
-| Botões na tela / Setas     | Navegar nos menus, pedir dica (`-15 pts`) ou salvar/sair|
+O repositório gera **dois executáveis**:
 
-#### Modo Terminal (`wmletras_cli`)
+| Executável | Linguagem | Comando | Papel no projeto |
+|---|---|---|---|
+| **`wmletras_cli`** | **C11 + ncurses** | **`make run-cli`** | **Versão didática principal de APC.** Contém o modo *"Como funciona"*, o glossário *"Conceitos de APC"*, as demonstrações passo a passo, a progressão pedagógica e o relatório final. |
+| `wmletras` | C++17 + X11/Cairo | `make run` | Interface gráfica opcional com roda circular interativa, gerador procedural e renderizador 2D. |
 
-| Tecla / Comando | Ação                                      |
-|-----------------|-------------------------------------------|
-| `↑` / `W`       | Mover seleção para cima nos menus         |
-| `↓` / `S`       | Mover seleção para baixo nos menus        |
-| `Enter` / `F`   | Confirmar / Entrar                        |
-| `SAIR`          | Salvar pontuação no ranking e encerrar    |
+**Por que há módulos em C++17?**  
+O dicionário comprimido PT-BR (`data/dicionario_ptbr.wmdb`, 2,61 milhões de palavras) e a janela gráfica X11 usam C++17 por conveniência de containers (`std::vector`, `std::string`) e renderização. O núcleo didático do jogo em C11 conversa com o dicionário através de uma pequena ponte `extern "C"` em [`include/dict.h`](include/dict.h), permitindo que toda a lógica estudada em APC permaneça em **C11 puro**.
 
-> **Entrada sem ENTER:** no modo terminal via `ncurses`, todas as teclas dos menus são capturadas imediatamente.
+> **Resumo prático:** para estudar APC e usar todos os recursos didáticos, execute sempre **`make run-cli`**!
+
+---
+
+## Como usar em sala de aula
+
+1. **Demonstrar o vetor de frequência `freq[26]` ao vivo:**
+   - Rode `make run-cli` → **Configurações** → **1. Modo 'Como funciona'** → ligue a explicação.
+   - Inicie uma partida e digite palavras válidas e inválidas (por exemplo, repetir uma letra que só existe uma vez na roda ou digitar um número). O jogo mostra cada decremento de `freq[letra]` e o momento exato em que fica `-1`.
+2. **Explorar o glossário conectado ao código:**
+   - No menu principal, abra **Conceitos de APC** para navegar pelos 15 verbetes. Cada entrada traz explicação curta, trecho real do projeto e o caminho `arquivo:funcao` para abrir no editor.
+3. **Executar algoritmos passo a passo com a turma:**
+   - No menu principal, abra **Algoritmos passo a passo** e avance com **Enter**:
+     - **Busca Binária:** visualize o intervalo `[inicio, fim]` caindo pela metade a cada passo.
+     - **Fisher-Yates:** acompanhe cada troca `v[i] <-> v[j]` da direita para a esquerda.
+     - **Recursão (permutações):** gere todas as `n!` permutações de palavras curtas (até 5 letras).
+     - **Aritmética de ponteiros:** veja `p`, `*p`, `p++` e `(p - inicio)` percorrendo uma string.
+4. **Acompanhar a progressão e revisar erros:**
+   - Na campanha de 15 fases, cada bloco de 3 fases destaca um tema de APC (fases 1–3 *Laços e Variáveis*, 4–6 *Vetores e Strings*, 7–9 *Funções e Structs*, 10–12 *Arquivos*, 13–15 *Busca e Ordenação*).
+   - Ao terminar (ou digitar `SAIR`), o **Relatório Final** lista os conceitos vistos, os erros classificados por tipo e sugere qual conceito revisar.
+5. **Seguir a leitura guiada do código:**
+   - Consulte [`docs/GUIA_DE_LEITURA.md`](docs/GUIA_DE_LEITURA.md) para a ordem recomendada de leitura do arquivo mais simples ao mais avançado.
+
+---
+
+## Mapa: Conceito de APC → Arquivo no Projeto
+
+| Conceito de APC | Onde ver no código | Função / Estrutura |
+|---|---|---|
+| Variáveis e constantes (`#define`) | [`include/tipos.h`](include/tipos.h) · [`src/jogo.c`](src/jogo.c) | `PTS_ACERTO`, `MAX_FASES`, `jogo_jogar` |
+| Laços (`while` / `for`) e condicionais | [`src/jogo.c`](src/jogo.c) · [`src/main.c`](src/main.c) | `jogo_jogar`, `loop_principal` |
+| Vetor (`freq[26]`) | [`src/fases.c`](src/fases.c) | `validar_com_frequencia`, `resposta_valida_verbosa` |
+| Matriz de strings (`char[][]`) | [`include/tipos.h`](include/tipos.h) · [`src/jogo.c`](src/jogo.c) | `Fase.respostas[MAX_RESPOSTAS][MAX_PALAVRA]`, `avaliar_tentativa` |
+| Strings em C (`'\0'`, `strcmp`, `strncpy`) | [`src/fases.c`](src/fases.c) · [`src/jogo.c`](src/jogo.c) | `fases_carregar`, `jogo_jogar` |
+| `struct` (registros) | [`include/tipos.h`](include/tipos.h) · [`include/conceitos.h`](include/conceitos.h) | `Fase`, `EstadoJogo`, `EntradaRanking`, `ConceitoAPC` |
+| Ponteiros (passagem por referência) | [`src/fases.c`](src/fases.c) · [`src/ranking.c`](src/ranking.c) | `fases_reiniciar_acertos`, `ranking_carregar` |
+| Aritmética de ponteiros (`p++`, `p - inicio`) | [`src/didatico.c`](src/didatico.c) | `didatico_contar_vogais_ponteiro` |
+| Funções e modularização (`.h` / `.c`) | [`include/jogo.h`](include/jogo.h) · [`include/didatico.h`](include/didatico.h) | `avaliar_tentativa`, separação lógica vs UI (`didatico.c` vs `didatico_ui.c`) |
+| Arquivos texto (`fopen`, `fscanf`, `fclose`) | [`src/fases.c`](src/fases.c) | `fases_carregar` (`data/entrada.txt`) |
+| Arquivos binários (`fread`, `fwrite`) | [`src/ranking.c`](src/ranking.c) | `ranking_carregar`, `ranking_escrever` (`ranking.bin`) |
+| Busca binária (`O(log n)`) | [`src/didatico.c`](src/didatico.c) · [`src/dicionario.cpp`](src/dicionario.cpp) | `didatico_busca_binaria`, `buscar_bloco` |
+| Embaralhamento (Fisher-Yates) | [`src/didatico.c`](src/didatico.c) · [`src/roda_letras.cpp`](src/roda_letras.cpp) | `didatico_fisher_yates`, `embaralhar` |
+| Ordenação (*Bubble Sort* e *Insertion Sort*) | [`src/ranking.c`](src/ranking.c) · [`src/didatico.c`](src/didatico.c) | `ranking_ordenar` (Bubble), `ranking_dinamico_ordenar` (Insertion) |
+| Alocação dinâmica (`malloc`/`realloc`/`free`) | [`src/didatico.c`](src/didatico.c) | `ranking_dinamico_iniciar`, `ranking_dinamico_adicionar`, `ranking_dinamico_liberar` |
+| Recursão (*backtracking* de permutações) | [`src/didatico.c`](src/didatico.c) | `permutar_rec`, `didatico_gerar_permutacoes` |
+| Testes unitários e ASan/UBSan | [`tests/test_framework.h`](tests/test_framework.h) · [`tests/test_didatico.c`](tests/test_didatico.c) | `make test`, `make test_asan` |
+
+---
+
+## Instalação, compilação e execução
+
+### Pré-requisitos (Linux / Debian / Ubuntu)
+
+```bash
+sudo apt-get install gcc g++ make libncurses-dev zlib1g-dev libx11-dev
+```
+
+*(Sem X11 instalado, o `Makefile` compila automaticamente apenas a versão CLI.)*
+
+### Compilar e rodar
+
+```bash
+cd Sistema-Jogo-C
+make            # compila wmletras (GUI) e wmletras_cli (CLI didático)
+make run-cli    # executa a versão didática de terminal (C11 + ncurses)
+make run        # executa a interface gráfica X11 (C++17)
+```
+
+> Execute sempre a partir da raiz do projeto, pois os caminhos `data/entrada.txt` e `data/dicionario_ptbr.wmdb` são relativos.
+
+### Comandos do `Makefile`
+
+| Comando | Descrição |
+|---|---|
+| `make` / `make all` | Compila GUI (`wmletras`) e CLI didático (`wmletras_cli`) com `-Werror` |
+| `make cli` | Compila apenas a versão didática CLI (`wmletras_cli`) |
+| `make run-cli` | Compila e executa a versão didática no terminal (`./wmletras_cli`) |
+| `make run` | Compila e executa a interface gráfica (`./wmletras`) |
+| `make test` | Compila e executa todos os 8 conjuntos de testes em `tests/` |
+| `make test_asan` | Executa todos os testes com `AddressSanitizer` e `UBSan` (memória/UB) |
+| `make asan` | Compila os binários do jogo com sanitizers (`*_asan`) |
+| `make banco` | Regera `data/dicionario_ptbr.wmdb` com `tools/gerar_banco_ptbr.py` |
+| `make clean` | Remove `build/` e binários gerados na raiz |
+| `make pacote` | Gera o pacote limpo de entrega (`wmletras_entregavel.tar.gz`) sem `build/`, `deps/`, binários ou `.git` |
+
+---
+
+## Controles do CLI Didático (`wmletras_cli`)
+
+| Tecla / Comando | Ação |
+|---|---|
+| `↑` / `↓` ou `W` / `S` | Navegar nos menus e no glossário |
+| `←` / `→` ou `A` / `D` | Folhear conceito anterior / próximo dentro do glossário |
+| `Enter` / `F` | Confirmar opção / avançar passo nos algoritmos |
+| `Q` / `0` / `Esc` | Voltar ao menu anterior |
+| `SAIR` (durante a partida) | Salva pontuação no ranking e exibe o Relatório Final de APC |
 
 ### Pontuação
 
-| Evento                           | Pontos             |
-|----------------------------------|--------------------|
-| Palavra-alvo correta             | `+100`             |
-| Palavra bônus no banco PT-BR (GUI)| `+25`             |
-| Passar de fase                   | `+25`              |
-| Acerto rápido (Modo Desafio)     | `+0` a `+50` bônus |
-| Usar dica (GUI)                  | `−15`              |
-| Palavra errada                   | `−10` (mín. `0`)   |
-
-### Modo Desafio 🕐
-
-- Cronômetro regressivo configurável (`30 / 45 / 60 / 90 s`) e tamanho da roda configurável na GUI (`5 / 6 / 7 / 8` letras).
-- O HUD mostra o tempo restante ao vivo com transição de cor verde → amarelo → vermelho.
-- Acertos rápidos ganham bônus proporcional ao tempo restante (máximo `+50 pts`).
-- Tempo esgotado encerra a fase sem o bônus de conclusão.
+- Palavra-alvo correta: `+100 pts` (no Modo Desafio, até `+50 pts` de bônus por velocidade)
+- Fase concluída: `+25 pts`
+- Palavra errada: `-10 pts` (mínimo `0`; palavras fora do dicionário não descontam pontos)
+- Easter egg: digite `67` em **Configurações**.
 
 ---
 
-## Dicionário PT-BR (`WMDB`) e Gerador de Fases 📖
-
-- **Banco binário `data/dicionario_ptbr.wmdb`:** gerado por [`tools/gerar_banco_ptbr.py`](tools/gerar_banco_ptbr.py) unificando `aspell pt_BR` flexionado, `/usr/share/dict/brazilian`, `/usr/share/hunspell/pt_BR.dic` e `data/entrada.txt`:
-  - **Camada 1:** **2.612.260 palavras** únicas em blocos *front-coded* (`block_size = 64`), comprimidos com `zlib` e validados por `CRC32` para consulta exata e de prefixos via busca binária.
-  - **Camada 2:** **467.448 palavras comuns/lemas** com forma de exibição UTF-8 acentuada (ex.: `CORAÇÃO`, `SAÚDE`, `FÁCIL`), sendo **12.287 palavras núcleo (`tier 1`)** usadas como sementes do gerador.
-- **Normalização UTF-8 PT-BR:** aceita entradas com ou sem acentos/cedilha (`ÁÀÂÃÉÊÍÓÔÕÚÜÇ`) e valida em cima da forma normalizada.
-- **Prioridade na fase:** tentativas que batem com uma resposta-alvo da fase são aceitas imediatamente; apenas tentativas que não são alvos passam pela validação de palavra bônus/dicionário.
-- **Ponte `extern "C"`:** [`include/dict.h`](include/dict.h) expõe `dict_inicializar()`, `dict_existe()`, `dict_existe_prefixo()`, `dict_total_palavras()`, `dict_carregado_do_banco()` e `dict_normalizar()` para os módulos em C11.
-
----
-
-## Instalação e compilação
-
-### Pré-requisitos
-- GCC ≥ 9 e G++ ≥ 9 (`C11` + `C++17`)
-- `make`
-- **libncurses-dev**, **zlib1g-dev** e **libx11-dev** (sem X11 no sistema, o `Makefile` compila automaticamente apenas a versão CLI)
-- `python3` (opcional, apenas para regerar o banco via `make banco`)
-
-### Instalar dependências (Debian/Ubuntu)
-
-```bash
-sudo apt-get install libncurses-dev zlib1g-dev libx11-dev
-```
-
-Caso não tenha `sudo` para `ncurses`, o `Makefile` detecta automaticamente a ausência do header no sistema e usa a cópia local em `deps/`.
-
-### Compilar e executar
-
-```bash
-git clone https://github.com/Wmatheus-xavier/Sistema-Jogo-C.git
-cd Sistema-Jogo-C
-make        # compila wmletras (GUI) e wmletras_cli (terminal)
-make run    # executa a interface gráfica C++
-```
-
-> **Importante:** execute sempre a partir da raiz do projeto (onde está o `Makefile`), pois o jogo carrega `data/entrada.txt` e `data/dicionario_ptbr.wmdb` por caminho relativo.
-
-### Outros targets do Makefile
-
-| Comando            | O que faz                                                              |
-|--------------------|------------------------------------------------------------------------|
-| `make all`         | Compila GUI (`wmletras`) e CLI (`wmletras_cli`) com `-Werror`          |
-| `make gui`         | Compila apenas a interface gráfica (`wmletras`)                        |
-| `make cli`         | Compila apenas a interface de terminal (`wmletras_cli`)                |
-| `make run`         | Compila e executa a GUI (`./wmletras`)                                 |
-| `make run-cli`     | Compila e executa o terminal (`./wmletras_cli`)                        |
-| `make banco`       | Regera `data/dicionario_ptbr.wmdb` via `tools/gerar_banco_ptbr.py`     |
-| `make debug`       | Compila com `-g -O0` (`wmletras_debug`)                                |
-| `make asan`        | Compila com AddressSanitizer + UBSan (`wmletras_asan`, `wmletras_cli_asan`) |
-| `make test`        | Compila e executa todos os 7 binários de teste em `tests/`             |
-| `make test_asan`   | Compila e executa todos os 7 testes com AddressSanitizer + UBSan       |
-| `make clean`       | Remove binários e artefatos de build (`build/`)                        |
-
-### Modo Headless (prévia visual offscreen)
-
-```bash
-./wmletras --headless-demo /tmp/wmletras_preview.ppm
-```
-
----
-
-## Estrutura do projeto
+## Estrutura do entregável
 
 ```text
 Sistema-Jogo-C/
+├── docs/
+│   └── GUIA_DE_LEITURA.md     # Ordem sugerida de leitura do código para iniciantes
 ├── data/
-│   ├── dicionario_ptbr.wmdb   # Banco lexical binário PT-BR (2,61M+ palavras)
-│   └── entrada.txt            # 15 fases clássicas (96 respostas validadas)
-├── include/
-│   ├── banco_formato.h        # Especificação binária WMDB v1
-│   ├── canvas2d.hpp           # Renderizador 2D ARGB32 (Cairo + Software AA)
-│   ├── dict.h                 # Ponte extern "C" para o dicionário PT-BR
-│   ├── dicionario.hpp         # Motor DicionarioPTBR (C++17)
-│   ├── fases.h                # Carregamento e validação de fases
-│   ├── gerador_fases.hpp      # Gerador procedural de fases e campanha
-│   ├── gui_app.hpp            # Aplicação gráfica X11 (GuiApp)
-│   ├── jogo.h                 # Lógica da partida CLI
-│   ├── ranking.h              # Persistência portátil do ranking
-│   ├── roda_letras.hpp        # Roda circular de letras com arrasto
-│   ├── tipos.h                # Structs e constantes compartilhadas
-│   └── ui.h                   # UI ncurses (menus, cronômetro, ranking_exibir)
-├── src/
-│   ├── canvas2d.cpp           # Cairo via dlopen + fallback Software AA (SDF)
-│   ├── dicionario.cpp         # Implementação DicionarioPTBR + ponte extern "C"
-│   ├── fases.c                # Carregamento de fases com rejeição de duplicatas
-│   ├── gerador_fases.cpp      # Gerador de fases por dificuldade e campanha
-│   ├── gui_app.cpp            # Interface gráfica X11 + loop de eventos
-│   ├── jogo.c                 # Lógica da partida CLI + cronômetro
-│   ├── main.c                 # Ponto de entrada CLI (ncurses)
-│   ├── main_gui.cpp           # Ponto de entrada GUI + --headless-demo
-│   ├── ranking.c              # Persistência binária do ranking (formato WMLR)
-│   ├── roda_letras.cpp        # Geometria circular, embaralhamento e caminho
-│   └── ui.c                   # Implementação ncurses da UI e ranking_exibir
-├── tests/
-│   ├── test_framework.h       # Micro-framework de testes C (sem dependências)
-│   ├── test_dict.c            # Testes da ponte C e regressão das 15 fases
-│   ├── test_fases.c           # Testes do carregador de fases
-│   ├── test_ranking.c         # Testes de persistência do ranking
-│   ├── test_roda_letras.cpp   # Testes da roda circular, arrasto e backtrack
-│   ├── test_dicionario_novo.cpp # Testes UTF-8, prefixos e benchmark
-│   ├── test_gerador_fases.cpp # Testes de geração por dificuldade e campanha
-│   └── test_gui_render.cpp    # Testes de renderização offscreen de todas as telas
-├── tools/
-│   └── gerar_banco_ptbr.py    # Gerador do banco data/dicionario_ptbr.wmdb
-├── .github/workflows/ci.yml   # Pipeline CI (build, testes e ASan/UBSan)
+│   ├── entrada.txt            # 15 fases da campanha CLI
+│   └── dicionario_ptbr.wmdb   # Banco lexical PT-BR (2,61M+ palavras)
+├── include/                   # Cabeçalhos (.h para C11, .hpp para GUI C++17)
+├── src/                       # Fontes (núcleo didático em C11 + GUI opcional em C++17)
+├── tests/                     # Micro-framework próprio + 8 suítes de testes (C e C++)
+├── tools/                     # Script gerador do banco lexical
 ├── Makefile
-├── LICENSE
-└── README.md
+├── README.md
+└── LICENSE
 ```
-
----
-
-## Formato do `data/entrada.txt`
-
-```text
-# Comentários começam com #
-LETRAS_DA_FASE
-NUMERO_DE_RESPOSTAS
-RESPOSTA1
-RESPOSTA2
-...
--
-```
-
-**Regras:**
-- `LETRAS_DA_FASE`: string sem espaços, maiúsculas ou minúsculas (convertidas automaticamente).
-- `NUMERO_DE_RESPOSTAS`: inteiro de 1 a 20 (tokens excedentes são consumidos sem dessincronizar as fases seguintes).
-- Cada `RESPOSTA` deve ser formável com as letras da fase e única na fase — respostas inválidas ou duplicadas são ignoradas com aviso em `stderr`.
-- O separador `-` marca o fim de cada fase (suporta até 50 fases).
-
----
-
-## Easter egg 🥚
-
-Há um código secreto (`67`) escondido na tela de **Configurações** (tanto na CLI quanto na GUI). Os pontos bônus são acumulados e aplicados na sua próxima partida.
-
----
-
-## Decisões técnicas
-
-| Decisão | Justificativa |
-|---------|---------------|
-| Banco `WMDB` *front-coded* + `zlib` + `CRC32` | Armazena 2,61M+ palavras em ~3,7 MiB com busca binária por blocos em microssegundos |
-| Camada 2 separada com formas UTF-8 | Mantém geração de fases com vocabulário natural e exibição acentuada sem inflar o índice |
-| `RodaLetras` desacoplada da renderização | Permite testar geometria, Fisher-Yates, arrasto e *backtrack* sem depender de X11 |
-| `Canvas2D` com `libcairo.so.2` via `dlopen` + fallback SDF | Renderização anti-aliased com UTF-8 sem exigir headers `-dev` de Cairo em build time |
-| Isolamento de `<X11/Xlib.h>` em `src/gui_app.cpp` | Evita poluição de macros (`None`, `Status`, `Bool`) nos headers C++ do projeto |
-| Ponte `extern "C"` em `include/dict.h` | Integra o novo motor C++17 ao modo terminal C11 sem duplicar dicionário |
-| `ranking.c` desacoplado de `ncurses` | Compartilha leitura/escrita portátil (`WMLR`) entre CLI e GUI via `ranking_carregar()` |
-| `EstadoJogo` passado por ponteiro | Elimina variáveis globais soltas; estado localizável e testável |
-
----
-
-## Implementado ✅
-
-| # | Recurso | Onde encontrar |
-|---|---------|----------------|
-| 1 | **Interface Gráfica C++17 (`wmletras`)** — X11 + Cairo/Software AA, tema Matrix, 9 telas e `--headless-demo`. | [`src/canvas2d.cpp`](src/canvas2d.cpp) · [`src/gui_app.cpp`](src/gui_app.cpp) · [`src/main_gui.cpp`](src/main_gui.cpp) |
-| 2 | **Roda Circular de Letras** — posicionamento circular, arrasto contínuo, *backtrack* e teclado sincronizado. | [`include/roda_letras.hpp`](include/roda_letras.hpp) · [`src/roda_letras.cpp`](src/roda_letras.cpp) |
-| 3 | **Banco Lexical PT-BR (`2,61M+` palavras)** — formato binário `WMDB` + gerador Python + validação UTF-8/prefixos. | [`tools/gerar_banco_ptbr.py`](tools/gerar_banco_ptbr.py) · [`include/dicionario.hpp`](include/dicionario.hpp) · [`src/dicionario.cpp`](src/dicionario.cpp) |
-| 4 | **Gerador Procedural de Fases** — sementes núcleo, 4 dificuldades, campanha de 15 fases e modo infinito. | [`include/gerador_fases.hpp`](include/gerador_fases.hpp) · [`src/gerador_fases.cpp`](src/gerador_fases.cpp) |
-| 5 | **Modo Desafio com Cronômetro** — regressivo por fase com bônus proporcional à velocidade. | [`src/jogo.c`](src/jogo.c) · [`src/gui_app.cpp`](src/gui_app.cpp) · [`include/tipos.h`](include/tipos.h) |
-| 6 | **Interface Terminal ncurses (`wmletras_cli`)** — menus sem ENTER, HUD ao vivo e ponte C para o banco PT-BR. | [`src/ui.c`](src/ui.c) · [`src/main.c`](src/main.c) · [`include/dict.h`](include/dict.h) |
-| 7 | **Suíte de 7 Testes + ASan/UBSan** — cobertura C11 e C++17 automatizada no `Makefile` e GitHub Actions. | [`tests/`](tests/) · [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
-
----
-
-## Ideias de evolução futura 🔭
-
-1. **Efeitos sonoros na GUI** — adicionar feedback sonoro leve (acerto, erro, bônus e vitória) opcional nas configurações.
-2. **Persistência de progresso de campanha** — salvar fase atual e sementes usadas em arquivo para continuar depois.
-3. **Suporte nativo a Wayland** — backend adicional sem depender de XWayland.
-4. **Acentos no modo terminal** — migrar `wmletras_cli` para `ncursesw` + `wchar_t` para exibir e digitar acentos também no terminal.
