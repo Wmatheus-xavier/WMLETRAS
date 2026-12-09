@@ -8,3 +8,15 @@
 
 ---
 
+## Objetivos de aprendizagem
+
+Ao jogar e explorar o código do **WMLETRAS**, o estudante pratica e visualiza em funcionamento:
+
+- **Fundamentos de C11:** variáveis, constantes (`#define`), condicionais, laços (`for`/`while`), vetores, matrizes e strings terminadas em `'\0'`.
+- **Estruturação e memória:** `struct`, passagem por ponteiro (`EstadoJogo *`), aritmética de ponteiros (`p++`, `p - inicio`) e alocação dinâmica no *heap* (`malloc`, `realloc`, `free`).
+- **Modularização e persistência:** separação entre cabeçalhos (`.h`) e implementação (`.c`), leitura de arquivos texto (`fopen`/`fscanf`) e escrita binária portátil (`fread`/`fwrite`).
+- **Algoritmos clássicos:** vetor de frequência (`freq[26]`), busca binária (`O(log n)`), embaralhamento de Fisher-Yates (`O(n)`), ordenação (*Bubble Sort* e *Insertion Sort*) e recursão com *backtracking* (permutações).
+- **Engenharia básica:** testes unitários automatizados e detecção de erros de memória com `AddressSanitizer` e `UBSan`.
+
+---
+
