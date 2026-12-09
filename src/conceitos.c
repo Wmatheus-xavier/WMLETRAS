@@ -138,6 +138,18 @@ static const ConceitoAPC GLOSSARIO[] = {
         "src/didatico.c:ranking_dinamico_adicionar e ranking_dinamico_liberar"
     },
     {
+        "Recursao (Permutacoes)",
+        "Uma funcao recursiva chama a si mesma para resolver um subproblema\n"
+        "menor, ate atingir o caso base que interrompe as chamadas.\n"
+        "Aqui geramos todas as n! permutacoes de palavras curtas (ate 5 letras).",
+        "if (inicio == fim) { registrar(atual); return; }\n"
+        "for (int k = inicio; k <= fim; k++) {\n"
+        "    trocar(&atual[inicio], &atual[k]);\n"
+        "    permutar_rec(atual, inicio + 1, fim, saida, total);\n"
+        "}",
+        "src/didatico.c:permutar_rec e didatico_gerar_permutacoes"
+    },
+    {
         "Testes Automatizados",
         "Testes verificam automaticamente se cada funcao continua correta\n"
         "apos mudancas. O projeto usa macros ASSERT em tests/ e sanitizers\n"
