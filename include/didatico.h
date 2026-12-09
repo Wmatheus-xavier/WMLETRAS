@@ -99,6 +99,19 @@ typedef struct {
 } RankingDinamico;
 
 /** @brief Inicializa o ranking dinâmico alocando @p capacidade_inicial vagas. */
+int ranking_dinamico_iniciar(RankingDinamico *r, int capacidade_inicial);
+
+/** @brief Insere uma entrada, dobrando a capacidade com realloc se necessário. */
+int ranking_dinamico_adicionar(RankingDinamico *r, const char *nome, int pontos);
+
+/** @brief Ordena as entradas em ordem decrescente de pontos usando Insertion Sort. */
+void ranking_dinamico_ordenar(RankingDinamico *r);
+
+/** @brief Libera a memória alocada no heap com free() e zera a struct. */
+void ranking_dinamico_liberar(RankingDinamico *r);
+
+/* ── Recursão: Permutações de palavra curta (Etapa 4) ───────────────────── */
+
 
 #ifdef __cplusplus
 }
