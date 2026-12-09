@@ -44,6 +44,11 @@ int fases_carregar(const char *caminho, EstadoJogo *estado);
  */
 void fases_reiniciar_acertos(EstadoJogo *estado);
 
+int resposta_valida_verbosa(const char *letras,
+                            const char *palavra,
+                            char       *explicacao,
+                            size_t      tam_explicacao);
+
 #ifdef __cplusplus
 }
 #endif
