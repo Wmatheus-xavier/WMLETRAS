@@ -314,3 +314,18 @@ void relatorio_iniciar(RelatorioPartida *rel) {
 
 void relatorio_registrar_fase(RelatorioPartida *rel, int num_fase) {
     if (!rel) return;
+    const GrupoPedagogico *g = didatico_grupo_da_fase(num_fase);
+    if (g && g->id >= 0 && g->id < NUM_GRUPOS_PEDAGOGICOS) {
+        rel->grupos_vistos[g->id] = 1;
+    }
+}
+
+void relatorio_registrar_erro(RelatorioPartida *rel,
+                              const char       *letras_roda,
+                              const char       *tentativa,
+                              int               fora_do_dicionario) {
+    if (!rel) return;
+
+    MotivoValidacao motivo = resposta_motivo_validacao(letras_roda, tentativa);
+    if (motivo == MOTIVO_VALIDACAO_CARACT_INVALIDO) {
+        rel->erros_caract_invalido++;
