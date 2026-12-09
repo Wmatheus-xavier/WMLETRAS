@@ -27,3 +27,19 @@ Ao jogar e explorar o código do **WMLETRAS**, o estudante pratica e visualiza e
 
 ---
 
+## Por que o projeto mistura C e C++? (Qual é a versão didática?)
+
+O repositório gera **dois executáveis**:
+
+| Executável | Linguagem | Comando | Papel no projeto |
+|---|---|---|---|
+| **`wmletras_cli`** | **C11 + ncurses** | **`make run-cli`** | **Versão didática principal de APC.** Contém o modo *"Como funciona"*, o glossário *"Conceitos de APC"*, as demonstrações passo a passo, a progressão pedagógica e o relatório final. |
+| `wmletras` | C++17 + X11/Cairo | `make run` | Interface gráfica opcional com roda circular interativa, gerador procedural e renderizador 2D. |
+
+**Por que há módulos em C++17?**  
+O dicionário comprimido PT-BR (`data/dicionario_ptbr.wmdb`, 2,61 milhões de palavras) e a janela gráfica X11 usam C++17 por conveniência de containers (`std::vector`, `std::string`) e renderização. O núcleo didático do jogo em C11 conversa com o dicionário através de uma pequena ponte `extern "C"` em [`include/dict.h`](include/dict.h), permitindo que toda a lógica estudada em APC permaneça em **C11 puro**.
+
+> **Resumo prático:** para estudar APC e usar todos os recursos didáticos, execute sempre **`make run-cli`**!
+
+---
+
