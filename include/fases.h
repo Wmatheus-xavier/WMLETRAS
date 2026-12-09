@@ -44,10 +44,37 @@ int fases_carregar(const char *caminho, EstadoJogo *estado);
  */
 void fases_reiniciar_acertos(EstadoJogo *estado);
 
+/**
+ * @brief Versão verbosa de resposta_valida: valida e explica o algoritmo.
+ *
+ * Reaproveita internamente a mesma função de validação por vetor de frequência
+ * freq[26] usada ao carregar fases, sem duplicar a regra de negócio.
+ * Preenche @p explicacao (em ASCII puro, seguro para ncurses) descrevendo:
+ * - As frequências iniciais das letras da roda
+ * - Cada decremento de freq[letra] passo a passo
+ * - O ponto exato de rejeição, caso a palavra seja inválida
+ *
+ * @param letras          Letras disponíveis na roda.
+ * @param palavra         Palavra a validar.
+ * @param explicacao      Buffer de saída (pode ser NULL se só quiser o retorno).
+ * @param tam_explicacao  Tamanho em bytes de @p explicacao.
+ * @return 1 se pode ser formada pelas letras da roda, 0 caso contrário.
+ */
 int resposta_valida_verbosa(const char *letras,
                             const char *palavra,
                             char       *explicacao,
                             size_t      tam_explicacao);
+
+/**
+ * @brief Classifica o motivo da validação pelas letras da roda.
+ *
+ * @param letras   Letras disponíveis na roda.
+ * @param palavra  Palavra a analisar.
+ * @return MOTIVO_VALIDACAO_OK, MOTIVO_VALIDACAO_CARACT_INVALIDO ou
+ *         MOTIVO_VALIDACAO_LETRA_INSUFICIENTE.
+ */
+MotivoValidacao resposta_motivo_validacao(const char *letras,
+                                          const char *palavra);
 
 #ifdef __cplusplus
 }
