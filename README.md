@@ -43,3 +43,14 @@ O dicionário comprimido PT-BR (`data/dicionario_ptbr.wmdb`, 2,61 milhões de pa
 
 ---
 
+## Como usar em sala de aula
+
+1. **Demonstrar o vetor de frequência `freq[26]` ao vivo:**
+   - Rode `make run-cli` → **Configurações** → **1. Modo 'Como funciona'** → ligue a explicação.
+   - Inicie uma partida e digite palavras válidas e inválidas (por exemplo, repetir uma letra que só existe uma vez na roda ou digitar um número). O jogo mostra cada decremento de `freq[letra]` e o momento exato em que fica `-1`.
+2. **Explorar o glossário conectado ao código:**
+   - No menu principal, abra **Conceitos de APC** para navegar pelos 15 verbetes. Cada entrada traz explicação curta, trecho real do projeto e o caminho `arquivo:funcao` para abrir no editor.
+3. **Executar algoritmos passo a passo com a turma:**
+   - No menu principal, abra **Algoritmos passo a passo** e avance com **Enter**:
+     - **Busca Binária:** visualize o intervalo `[inicio, fim]` caindo pela metade a cada passo.
+     - **Fisher-Yates:** acompanhe cada troca `v[i] <-> v[j]` da direita para a esquerda.
