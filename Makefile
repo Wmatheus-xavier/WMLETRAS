@@ -43,7 +43,9 @@ CLI_C_SRCS   := $(SRC_DIR)/ui.c \
 MAIN_CLI_SRC := $(SRC_DIR)/main.c
 
 CORE_C_SRCS  := $(SRC_DIR)/fases.c \
-                $(SRC_DIR)/ranking.c
+                $(SRC_DIR)/ranking.c \
+                $(SRC_DIR)/conceitos.c \
+                $(SRC_DIR)/didatico.c
 
 GUI_CXX_SRCS := $(SRC_DIR)/dicionario.cpp \
                 $(SRC_DIR)/gerador_fases.cpp \
@@ -140,16 +142,18 @@ banco:
 	python3 tools/gerar_banco_ptbr.py
 
 # ── Regras de compilação de objetos ───────────────────────────────────────────
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+ALL_HEADERS := $(wildcard include/*.h include/*.hpp)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(ALL_HEADERS) | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(ALL_HEADERS) | $(OBJ_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(ASAN_DIR)/%.o: $(SRC_DIR)/%.c | $(ASAN_DIR)
+$(ASAN_DIR)/%.o: $(SRC_DIR)/%.c $(ALL_HEADERS) | $(ASAN_DIR)
 	$(CC) $(CFLAGS) $(SANFLAGS) -c $< -o $@
 
-$(ASAN_DIR)/%.o: $(SRC_DIR)/%.cpp | $(ASAN_DIR)
+$(ASAN_DIR)/%.o: $(SRC_DIR)/%.cpp $(ALL_HEADERS) | $(ASAN_DIR)
 	$(CXX) $(CXXFLAGS) $(SANFLAGS) -c $< -o $@
 
 $(OBJ_DIR) $(ASAN_DIR):
