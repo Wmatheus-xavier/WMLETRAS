@@ -172,3 +172,55 @@ static int aguardar_enter(int largura, const char *mensagem) {
 }
 
 /* ── Passo a passo 1: Busca Binária ─────────────────────────────────────── */
+
+static void demo_busca_binaria(int largura) {
+    /* Lista pequena, fixa e já ordenada alfabeticamente para fins didáticos */
+    static const char *const PALAVRAS[] = {
+        "AGUA", "AMOR", "ARCO", "ATOR", "CAMA", "CARO",
+        "CELA", "CRIA", "CURA", "DRAMA", "FALA", "LIMA",
+        "LUPA", "NOIVA", "PIANO", "RATO", "ROTA", "VELA"
+    };
+    const int n = (int)(sizeof(PALAVRAS) / sizeof(PALAVRAS[0]));
+
+    int marg = (largura - 72) / 2;
+    if (marg < 2) marg = 2;
+
+    clear();
+    printw("\n");
+    attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+    printw("%*s========================================================================\n", marg, "");
+    printw("%*s  PASSO A PASSO: BUSCA BINARIA (lista ordenada com %d palavras)\n", marg, "", n);
+    printw("%*s========================================================================\n\n", marg, "");
+    attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+    attron(COLOR_PAIR(PAR_VERDE));
+    printw("%*sLista ordenada (indices 0 a %d):\n", marg, "", n - 1);
+    for (int i = 0; i < n; i++) {
+        if (i % 6 == 0) printw("%*s  ", marg, "");
+        printw("[%2d] %-6s ", i, PALAVRAS[i]);
+        if (i % 6 == 5 || i == n - 1) printw("\n");
+    }
+    attroff(COLOR_PAIR(PAR_VERDE));
+
+    printw("\n");
+    attron(COLOR_PAIR(PAR_NORMAL));
+    printw("%*sDigite a palavra a buscar (Enter vazio usa \"PIANO\"): ", marg, "");
+    attroff(COLOR_PAIR(PAR_NORMAL));
+    refresh();
+
+    char alvo[MAX_PALAVRA];
+    if (!ui_ler_linha(alvo, MAX_PALAVRA - 1)) return;
+    if (alvo[0] == '\0') {
+        strncpy(alvo, "PIANO", sizeof(alvo) - 1);
+        alvo[sizeof(alvo) - 1] = '\0';
+    }
+    for (int i = 0; alvo[i]; i++) {
+        alvo[i] = (char)toupper((unsigned char)alvo[i]);
+    }
+
+    PassoBuscaBinaria passos[MAX_PASSOS_BUSCA];
+    int qtd_passos = 0;
+    int encontrado = didatico_busca_binaria(PALAVRAS, n, alvo,
+                                            passos, MAX_PASSOS_BUSCA, &qtd_passos);
+    (void)alvo;
+}
