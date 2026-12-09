@@ -222,5 +222,68 @@ static void demo_busca_binaria(int largura) {
     int qtd_passos = 0;
     int encontrado = didatico_busca_binaria(PALAVRAS, n, alvo,
                                             passos, MAX_PASSOS_BUSCA, &qtd_passos);
-    (void)alvo;
+
+    for (int p = 0; p < qtd_passos; p++) {
+        const PassoBuscaBinaria *st = &passos[p];
+        clear();
+        printw("\n");
+        attron(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+        printw("%*s=== BUSCA BINARIA | Alvo: \"%s\" | Passo %d de %d ===\n\n",
+               marg, "", alvo, p + 1, qtd_passos);
+        attroff(COLOR_PAIR(PAR_CIANO) | A_BOLD);
+
+        /* Mostra a lista destacando o intervalo ativo [inicio, fim] e o meio */
+        for (int i = 0; i < n; i++) {
+            if (i % 6 == 0) printw("%*s", marg, "");
+            if (i == st->meio) {
+                attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
+                printw("[%2d:%-5s]", i, PALAVRAS[i]);
+                attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD | A_REVERSE);
+                printw(" ");
+            } else if (i >= st->inicio && i <= st->fim) {
+                attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+                printw(" %2d:%-5s  ", i, PALAVRAS[i]);
+                attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+            } else {
+                attron(COLOR_PAIR(PAR_NORMAL));
+                printw("  . .....  ");
+                attroff(COLOR_PAIR(PAR_NORMAL));
+            }
+            if (i % 6 == 5 || i == n - 1) printw("\n");
+        }
+
+        printw("\n");
+        attron(COLOR_PAIR(PAR_NORMAL));
+        printw("%*sIntervalo atual : [inicio=%d, fim=%d] (%d elementos restantes)\n",
+               marg, "", st->inicio, st->fim, st->fim - st->inicio + 1);
+        printw("%*sMeio calculado  : meio = %d + (%d - %d) / 2 = %d -> \"%s\"\n",
+               marg, "", st->inicio, st->fim, st->inicio, st->meio, st->palavra_meio);
+        attroff(COLOR_PAIR(PAR_NORMAL));
+
+        if (st->comparacao == 0) {
+            attron(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+            printw("%*sDecisao         : \"%s\" == \"%s\" -> ENCONTRADA no indice %d!\n",
+                   marg, "", st->palavra_meio, alvo, st->meio);
+            attroff(COLOR_PAIR(PAR_VERDE) | A_BOLD);
+        } else if (st->comparacao < 0) {
+            attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+            printw("%*sDecisao         : \"%s\" < \"%s\" -> descarta esquerda, inicio = %d\n",
+                   marg, "", st->palavra_meio, alvo, st->meio + 1);
+            attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+        } else {
+            attron(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+            printw("%*sDecisao         : \"%s\" > \"%s\" -> descarta direita, fim = %d\n",
+                   marg, "", st->palavra_meio, alvo, st->meio - 1);
+            attroff(COLOR_PAIR(PAR_AMARELO) | A_BOLD);
+        }
+
+        const char *prompt = (p + 1 < qtd_passos)
+            ? "Pressione ENTER para o proximo passo (ou 'q' para sair)..."
+            : "Pressione ENTER para ver o resumo final...";
+        if (!aguardar_enter(largura, prompt)) return;
+    }
+
+    /* Resumo final */
+        if (!aguardar_enter(largura, "ENTER...")) return;
+    }
 }
