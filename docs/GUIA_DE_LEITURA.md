@@ -39,3 +39,13 @@ Este guia propõe uma **ordem progressiva de leitura** do projeto, começando pe
 
 ---
 
+## Nível 3 — Arquivos Binários e Ordenação
+
+### 5. [`include/ranking.h`](../include/ranking.h) e [`src/ranking.c`](../src/ranking.c)
+**O que observar:**
+- Diferença entre arquivo texto (`"r"`) e arquivo binário (`"rb"` / `"wb"`).
+- `escrever_int()` e `ler_int()`: escrita explícita byte a byte em *little-endian* (evita problemas de *padding* de structs).
+- `ranking_ordenar()`: algoritmo **Bubble Sort** ordenando as pontuações do maior para o menor.
+
+---
+
