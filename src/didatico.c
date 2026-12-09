@@ -61,3 +61,43 @@ int didatico_busca_binaria(const char *const  lista[],
 /* Gerador pseudoaleatório linear congruente simples (não altera rand() global) */
 static unsigned int proximo_aleatorio(unsigned int *estado) {
     *estado = (*estado) * 1103515245u + 12345u;
+    return (*estado >> 16) & 0x7FFFu;
+}
+
+int didatico_fisher_yates(const char       *letras_originais,
+                          unsigned int      semente,
+                          char             *resultado,
+                          size_t            tam_resultado,
+                          PassoFisherYates *passos,
+                          int               max_passos) {
+    if (!letras_originais || !resultado || tam_resultado == 0) return 0;
+
+    /* Copia com limite seguro para não invadir memória */
+    size_t n = strlen(letras_originais);
+    if (n >= tam_resultado) n = tam_resultado - 1;
+    if (n >= MAX_LETRAS)    n = MAX_LETRAS - 1;
+    memcpy(resultado, letras_originais, n);
+    resultado[n] = '\0';
+
+    if (n <= 1) return 0;
+
+    unsigned int rng = (semente == 0) ? 1u : semente;
+    int total = 0;
+
+    /* Percorre do último índice (n - 1) até 1, sorteando j em [0..i] */
+    for (int i = (int)n - 1; i > 0; i--) {
+        int j = (int)(proximo_aleatorio(&rng) % (unsigned int)(i + 1));
+
+        if (passos && total < max_passos) {
+            passos[total].i = i;
+            passos[total].j = j;
+            memcpy(passos[total].antes, resultado, n + 1);
+        }
+
+        /* Troca os elementos nas posições i e j */
+        char tmp     = resultado[i];
+        resultado[i] = resultado[j];
+        resultado[j] = tmp;
+
+        if (passos && total < max_passos) {
+            memcpy(passos[total].depois, resultado, n + 1);
